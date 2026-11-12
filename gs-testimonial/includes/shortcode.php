@@ -36,7 +36,8 @@ class Shortcode {
             return __( 'No shortcode ID found', 'gs-testimonial' );
         }
         $shortcode_id = sanitize_key( $atts['id'] );
-        $is_preview = !empty( $atts['preview'] );
+        // Preview reads unsaved settings from a transient, so it is for admins only.
+        $is_preview = !empty( $atts['preview'] ) && current_user_can( 'manage_options' );
         $settings = (array) $this->get_shortcode_settings( $shortcode_id, $is_preview );
         // By default force mode
         $force_asset_load = true;
@@ -95,11 +96,93 @@ class Shortcode {
                 'operator' => 'NOT IN',
             ];
         }
+        // Pro query filters. They also run in the builder preview, so free users can try them.
+        if ( can_preview_pro_option() ) {
+            $excludeTags = (array) $shortcode_settings['excludeTags'];
+            $excludeTags = array_filter( $excludeTags );
+            $excludeTags = array_diff( $excludeTags, $tags );
+            if ( !empty( $excludeTags ) ) {
+                $queryArgs['tax_query'][] = [
+                    'taxonomy' => 'gs_testimonial_tag',
+                    'field'    => 'term_id',
+                    'terms'    => $excludeTags,
+                    'operator' => 'NOT IN',
+                ];
+            }
+            $authors = (array) $shortcode_settings['authors'];
+            $authors = array_filter( $authors );
+            if ( !empty( $authors ) ) {
+                $queryArgs['meta_query'][] = [
+                    'key'     => 'gs_t_client_name',
+                    'value'   => $authors,
+                    'compare' => 'IN',
+                ];
+            }
+            $excludeAuthors = (array) $shortcode_settings['excludeAuthors'];
+            $excludeAuthors = array_filter( $excludeAuthors );
+            $excludeAuthors = array_diff( $excludeAuthors, $authors );
+            if ( !empty( $excludeAuthors ) ) {
+                $queryArgs['meta_query'][] = [
+                    'key'     => 'gs_t_client_name',
+                    'value'   => $excludeAuthors,
+                    'compare' => 'NOT IN',
+                ];
+            }
+            $ratings = ( isset( $shortcode_settings['ratings'] ) ? (array) $shortcode_settings['ratings'] : [] );
+            $ratings = array_filter( $ratings );
+            if ( !empty( $ratings ) ) {
+                $rating_query = [
+                    'relation' => 'OR',
+                ];
+                foreach ( $ratings as $r ) {
+                    $range = gstm_rating_query_range( (int) $r );
+                    $rating_query[] = [
+                        'key'     => 'gs_t_rating',
+                        'value'   => $range,
+                        'compare' => 'BETWEEN',
+                        'type'    => 'DECIMAL',
+                    ];
+                }
+                $queryArgs['meta_query'][] = $rating_query;
+            }
+            $excludeRatings = ( isset( $shortcode_settings['excludeRatings'] ) ? (array) $shortcode_settings['excludeRatings'] : [] );
+            $excludeRatings = array_filter( $excludeRatings );
+            $excludeRatings = array_diff( $excludeRatings, $ratings );
+            if ( !empty( $excludeRatings ) ) {
+                $exclude_query = [
+                    'relation' => 'AND',
+                ];
+                foreach ( $excludeRatings as $r ) {
+                    $range = gstm_rating_query_range( (int) $r );
+                    $exclude_query[] = [
+                        'key'     => 'gs_t_rating',
+                        'value'   => $range,
+                        'compare' => 'NOT BETWEEN',
+                        'type'    => 'DECIMAL',
+                    ];
+                }
+                $queryArgs['meta_query'][] = $exclude_query;
+            }
+        }
         $gs_t_loop = new \WP_Query($queryArgs);
+        // Picked reviewers show in the order they were arranged in the builder (Pro, previewable).
+        $gstm_reviewer_order = array_values( array_filter( (array) ($shortcode_settings['authors'] ?? []) ) );
+        if ( count( $gstm_reviewer_order ) > 1 && can_preview_pro_option() && !empty( $gs_t_loop->posts ) ) {
+            $gstm_reviewer_rank = array_flip( array_map( 'strval', $gstm_reviewer_order ) );
+            $gstm_posts = $gs_t_loop->posts;
+            $gstm_positions = array_flip( wp_list_pluck( $gstm_posts, 'ID' ) );
+            usort( $gstm_posts, function ( $a, $b ) use($gstm_reviewer_rank, $gstm_positions) {
+                $rank_a = $gstm_reviewer_rank[(string) get_post_meta( $a->ID, 'gs_t_client_name', true )] ?? PHP_INT_MAX;
+                $rank_b = $gstm_reviewer_rank[(string) get_post_meta( $b->ID, 'gs_t_client_name', true )] ?? PHP_INT_MAX;
+                // Same reviewer: keep the shortcode's own order.
+                return ( $rank_a <=> $rank_b ?: $gstm_positions[$a->ID] <=> $gstm_positions[$b->ID] );
+            } );
+            $gs_t_loop->posts = $gstm_posts;
+            $gs_t_loop->post = $gstm_posts[0];
+        }
         require_once ABSPATH . 'wp-admin/includes/template.php';
         ob_start();
         extract( $shortcode_settings );
-        // print_r( $shortcode_settings['typography_company_phone'] );
         if ( !gstm_fs()->can_use_premium_code() ) {
             if ( !in_array( $theme, ['grid_style1', 'grid_style2', 'grid_style3'] ) ) {
                 $theme = 'grid_style1';
@@ -113,6 +196,8 @@ class Shortcode {
             $isProActivated = 'gs-pro-active';
         }
         $is_popup_enabled = true;
+        $gstm_link_type = gstm_get_link_type( $shortcode_settings );
+        $is_popup_enabled = 'popup' === $gstm_link_type;
         $container_classes = [
             'gs_testimonial_container',
             $isProActivated,
@@ -123,7 +208,12 @@ class Shortcode {
             'image-style-' . $image_style
         ];
         $gs_row_classes = ['gs-roow'];
-        $container_classes[] = 'gstm-has-popup';
+        if ( $is_popup_enabled ) {
+            $container_classes[] = 'gstm-has-popup';
+        }
+        if ( 'single_page' === $gstm_link_type ) {
+            $container_classes[] = 'gstm-has-single-page';
+        }
         if ( $theme == 'grid_style7' ) {
             $container_classes[] = 'gstm-has-video-popup';
         }
@@ -158,6 +248,7 @@ class Shortcode {
         if ( $shortcode_settings['gs_box_bg_color'] == 'gradient-bg-color' ) {
             $box_bg_color = ' gstm-box-' . $shortcode_settings['gs_box_bg_color'];
         }
+        $carousel_settings = get_carousel_settings( $shortcode_settings, $view_type === 'ticker' );
         if ( $view_type === 'masonry' ) {
             $gs_tm_details_contl = '';
         }
@@ -167,11 +258,11 @@ class Shortcode {
 			id="gs_tstm_area_<?php 
         echo esc_attr( $shortcode_id );
         ?>"
-			class="<?php 
+			class="gs_tstm_area <?php 
         echo esc_attr( join( ' ', $container_classes ) );
         ?>"
 			data-carousel-settings='<?php 
-        echo json_encode( get_carousel_settings( $shortcode_settings ) );
+        echo json_encode( $carousel_settings );
         ?>'
 		>
 
@@ -193,7 +284,7 @@ class Shortcode {
         if ( $this->should_custom_script_render() || $force_asset_load ) {
             gsTestimonialAssetGenerator()->force_enqueue_assets( $settings );
             wp_add_inline_script( 'gs-testimonial-public', "jQuery(document).trigger( 'gstm:scripts:reprocess' );jQuery(function() { jQuery(document).trigger( 'gstm:scripts:reprocess' ) })" );
-            $css = gsTestimonialAssetGenerator()->generateCustomCss( $settings, $settings['id'], gstm_fs()->can_use_premium_code() );
+            $css = gsTestimonialAssetGenerator()->generateCustomCss( $shortcode_settings, $shortcode_id );
             if ( !empty( $css ) ) {
                 minimize_css_simple( $css );
                 echo "<style>" . $css . "</style>";
@@ -211,13 +302,16 @@ class Shortcode {
             'is_preview' => $is_preview,
         ], plugin()->builder->get_shortcode_default_settings() );
         if ( $is_preview ) {
-            return shortcode_atts( $default_settings, get_transient( $id ) );
+            $settings = shortcode_atts( $default_settings, (array) get_transient( $id ) );
+            $settings['id'] = $id;
+            $settings['is_preview'] = true;
+            return normalize_query_filters( $settings );
         }
         $shortcode = plugin()->builder->_get_shortcode( $id );
         if ( !is_array( $shortcode ) || empty( $shortcode['shortcode_settings'] ) || !is_array( $shortcode['shortcode_settings'] ) ) {
             return shortcode_atts( $default_settings, [] );
         }
-        return shortcode_atts( $default_settings, $shortcode['shortcode_settings'] );
+        return normalize_query_filters( shortcode_atts( $default_settings, $shortcode['shortcode_settings'] ) );
     }
 
     public function should_custom_script_render() {

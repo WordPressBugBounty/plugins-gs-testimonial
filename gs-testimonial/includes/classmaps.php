@@ -22,7 +22,9 @@ $classmaps = [
 	'Integrations'       => 'includes/integrations/integrations.php',
 	'Shortcode'          => 'includes/shortcode.php',
 	'Hooks'              => 'includes/hooks.php',
-	'Import_Export'      => 'includes/import-export.php'
+	'Import_Export'      => 'includes/import-export.php',
+	'Welcome'            => 'includes/welcome/welcome.php',
+	'Bulk_Importer'      => 'includes/bulk-importer/bulk-importer.php'
 ];
 
 return $classmaps;

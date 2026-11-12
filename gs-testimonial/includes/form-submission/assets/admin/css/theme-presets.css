@@ -1,0 +1,63 @@
+/* ============================================================
+   GS Testimonial — Theme Preset Toast Notifications (Admin)
+   ============================================================ */
+
+.gstm-preset-toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: #333;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    z-index: 99999;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    max-width: 380px;
+    line-height: 1.5;
+}
+.gstm-preset-toast--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.gstm-preset-toast--success { background: #1e7e34; }
+.gstm-preset-toast--info    { background: #0c5460; }
+.gstm-preset-toast--error   { background: #721c24; }
+.gstm-undo-link {
+    display: inline-block;
+    margin-left: 8px;
+    color: #ffe082;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 600;
+}
+.gstm-undo-link:hover { color: #fff176; }
+
+/* ============================================================
+   Theme Preset: reset-to-preset / revert buttons
+   ============================================================ */
+.gstm-preset-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+.gstm-preset-actions a {
+    font-size: 12px;
+    line-height: 1;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid currentColor;
+    transition: background 0.2s, color 0.2s;
+}
+#gstm-reset-to-preset  { color: #7B2FBE; }
+#gstm-revert-to-prev   { color: #555; }
+#gstm-reset-to-preset:hover  { background: #7B2FBE; color: #fff; border-color: #7B2FBE; }
+#gstm-revert-to-prev:hover   { background: #555; color: #fff; }

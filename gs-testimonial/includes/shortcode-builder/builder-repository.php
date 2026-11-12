@@ -1,0 +1,412 @@
+<?php
+
+namespace GSTM;
+
+if ( !defined( 'ABSPATH' ) ) {
+    exit;
+}
+trait Builder_Repository
+{
+    public function validate_preference( $settings ) {
+        $defaults = $this->get_shortcode_default_prefs();
+        $settings = shortcode_atts( $defaults, $settings );
+        $settings['enable_single_page'] = wp_validate_boolean( $settings['enable_single_page'] );
+        $settings['single_page_style'] = sanitize_key( $settings['single_page_style'] ?? 'default' );
+        if ( !in_array( $settings['single_page_style'], array('default', 'style-one', 'style-two'), true ) ) {
+            $settings['single_page_style'] = 'default';
+        }
+        // Style 1 and Style 2 are Pro.
+        if ( 'default' !== $settings['single_page_style'] && !gstm_fs()->can_use_premium_code() ) {
+            $settings['single_page_style'] = 'default';
+        }
+        $settings['read_more_text'] = sanitize_text_field( $settings['read_more_text'] );
+        $settings['gstm_custom_css'] = wp_strip_all_tags( $settings['gstm_custom_css'] );
+        if ( isset( $settings['single_page_visibility_settings'] ) ) {
+            unset($settings['single_page_visibility_settings']);
+        }
+        return $settings;
+    }
+
+    public function _save_shortcode_pref( $settings, $is_ajax ) {
+        $settings = $this->validate_preference( $settings );
+        update_option( 'gstm_shortcode_prefs', $settings );
+        do_action( 'gstm_preference_update' );
+        do_action( 'gsp_preference_update' );
+        delete_option( 'gs_testimonial_plugin_permalinks_flushed' );
+        if ( $is_ajax ) {
+            wp_send_json_success( __( 'Preference saved', 'gs-testimonial' ) );
+        }
+    }
+
+    /**
+     * Returns option based on the option key.
+     * 
+     * @since  2.0.12
+     * 
+     * @param string $option  The option key.
+     * @param string $default The default value incase doesn't get the actual value.
+     * 
+     * @return mixed option value.
+     */
+    public function get( $option, $default = '' ) {
+        $options = $this->_get_shortcode_pref( false );
+        if ( isset( $options[$option] ) ) {
+            return $options[$option];
+        }
+        return $default;
+    }
+
+    public function _get_shortcode_pref( $is_ajax ) {
+        $pref = get_option( 'gstm_shortcode_prefs', [] );
+        $pref = $this->validate_preference( $pref );
+        if ( $is_ajax ) {
+            wp_send_json_success( $pref );
+        }
+        return $pref;
+    }
+
+    public static function get_wpdb() {
+        global $wpdb;
+        if ( wp_doing_ajax() ) {
+            $wpdb->show_errors = false;
+        }
+        return $wpdb;
+    }
+
+    /**
+     * Checks for database errors.
+     * 
+     * @since  1.10.14
+     * @return bool true/false based on the error status.
+     */
+    public function gstm_check_db_error() {
+        $wpdb = self::get_wpdb();
+        if ( '' === $wpdb->last_error ) {
+            return false;
+        }
+        return true;
+    }
+
+    public function validate_shortcode_settings( $shortcode_settings ) {
+        $shortcode_id = absint( $_GET['id'] ?? 0 );
+        if ( !is_array( $shortcode_settings ) ) {
+            $shortcode_settings = [];
+        }
+        // Legacy: old JSON had filter_cat_pos (cat_*) but no filters_tab_align — map once before defaults merge.
+        $filters_tab_align_legacy_map = [
+            'cat_left'   => 'left',
+            'cat_center' => 'center',
+            'cat_right'  => 'right',
+        ];
+        if ( !array_key_exists( 'filters_tab_align', $shortcode_settings ) || $shortcode_settings['filters_tab_align'] === '' || $shortcode_settings['filters_tab_align'] === null ) {
+            $cat_pos = ( isset( $shortcode_settings['filter_cat_pos'] ) ? (string) $shortcode_settings['filter_cat_pos'] : 'cat_center' );
+            $shortcode_settings['filters_tab_align'] = ( isset( $filters_tab_align_legacy_map[$cat_pos] ) ? $filters_tab_align_legacy_map[$cat_pos] : 'center' );
+        }
+        $shortcode_settings = shortcode_atts( $this->get_shortcode_default_settings(), $shortcode_settings );
+        $shortcode_settings = normalize_query_filters( $shortcode_settings );
+        $shortcode_settings['count'] = intval( $shortcode_settings['count'] );
+        $shortcode_settings['theme'] = sanitize_text_field( $shortcode_settings['theme'] );
+        $shortcode_settings['image_style'] = sanitize_text_field( $shortcode_settings['image_style'] );
+        $shortcode_settings['desktop_columns'] = sanitize_text_field( $shortcode_settings['desktop_columns'] );
+        $shortcode_settings['tablet_columns'] = sanitize_text_field( $shortcode_settings['tablet_columns'] );
+        $shortcode_settings['columns_mobile'] = sanitize_text_field( $shortcode_settings['columns_mobile'] );
+        $shortcode_settings['columns_small_mobile'] = sanitize_text_field( $shortcode_settings['columns_small_mobile'] );
+        $shortcode_settings['speed'] = intval( $shortcode_settings['speed'] );
+        $shortcode_settings['allow_html'] = wp_validate_boolean( $shortcode_settings['allow_html'] );
+        $shortcode_settings['show_popup_rating'] = wp_validate_boolean( $shortcode_settings['show_popup_rating'] );
+        $shortcode_settings['show_published_date'] = wp_validate_boolean( $shortcode_settings['show_published_date'] );
+        $shortcode_settings['isAutoplay'] = wp_validate_boolean( $shortcode_settings['isAutoplay'] );
+        $shortcode_settings['autoplay_delay'] = intval( $shortcode_settings['autoplay_delay'] );
+        $shortcode_settings['filter_all_text'] = sanitize_text_field( $shortcode_settings['filter_all_text'] );
+        $shortcode_settings['carousel_navs_enabled'] = wp_validate_boolean( $shortcode_settings['carousel_navs_enabled'] );
+        $shortcode_settings['carousel_dots_enabled'] = wp_validate_boolean( $shortcode_settings['carousel_dots_enabled'] );
+        $shortcode_settings['dynamic_dots_enabled'] = wp_validate_boolean( $shortcode_settings['dynamic_dots_enabled'] );
+        $shortcode_settings['carousel_navs_style'] = sanitize_text_field( $shortcode_settings['carousel_navs_style'] );
+        $shortcode_settings['carousel_dots_style'] = sanitize_text_field( $shortcode_settings['carousel_dots_style'] );
+        $shortcode_settings['carousel_dots_position'] = sanitize_text_field( $shortcode_settings['carousel_dots_position'] );
+        $shortcode_settings['gs_slider_nav_color'] = sanitize_text_field( $shortcode_settings['gs_slider_nav_color'] );
+        $shortcode_settings['gs_slider_nav_bg_color'] = sanitize_text_field( $shortcode_settings['gs_slider_nav_bg_color'] );
+        $shortcode_settings['gs_slider_nav_hover_color'] = sanitize_text_field( $shortcode_settings['gs_slider_nav_hover_color'] );
+        $shortcode_settings['gs_slider_nav_hover_bg_color'] = sanitize_text_field( $shortcode_settings['gs_slider_nav_hover_bg_color'] );
+        $shortcode_settings['gs_slider_dot_color'] = sanitize_text_field( $shortcode_settings['gs_slider_dot_color'] );
+        $shortcode_settings['gs_slider_dot_hover_color'] = sanitize_text_field( $shortcode_settings['gs_slider_dot_hover_color'] );
+        $shortcode_settings['filters_tab_style'] = sanitize_text_field( $shortcode_settings['filters_tab_style'] );
+        $shortcode_settings['filter_color'] = sanitize_text_field( $shortcode_settings['filter_color'] );
+        $shortcode_settings['filter_color_hover'] = sanitize_text_field( $shortcode_settings['filter_color_hover'] );
+        $shortcode_settings['filter_bg_color'] = sanitize_text_field( $shortcode_settings['filter_bg_color'] );
+        $shortcode_settings['filter_bg_color_hover'] = sanitize_text_field( $shortcode_settings['filter_bg_color_hover'] );
+        $shortcode_settings['filter_border_color'] = sanitize_text_field( $shortcode_settings['filter_border_color'] );
+        $shortcode_settings['filter_color_active'] = sanitize_text_field( $shortcode_settings['filter_color_active'] );
+        $shortcode_settings['filter_bg_color_active'] = sanitize_text_field( $shortcode_settings['filter_bg_color_active'] );
+        $shortcode_settings['filter_border_color_active'] = sanitize_text_field( $shortcode_settings['filter_border_color_active'] );
+        $allowed_filter_hover_on_active = ['keep_active', 'use_hover'];
+        $raw_filter_hover_on_active = ( isset( $shortcode_settings['filter_hover_on_active'] ) ? $shortcode_settings['filter_hover_on_active'] : 'keep_active' );
+        $shortcode_settings['filter_hover_on_active'] = ( in_array( $raw_filter_hover_on_active, $allowed_filter_hover_on_active, true ) ? $raw_filter_hover_on_active : 'keep_active' );
+        $shortcode_settings['ratings_color'] = sanitize_text_field( $shortcode_settings['ratings_color'] );
+        $shortcode_settings['rating_distribution_bar_color'] = ( isset( $shortcode_settings['rating_distribution_bar_color'] ) ? sanitize_text_field( $shortcode_settings['rating_distribution_bar_color'] ) : '' );
+        $shortcode_settings['rating_distribution_track_color'] = ( isset( $shortcode_settings['rating_distribution_track_color'] ) ? sanitize_text_field( $shortcode_settings['rating_distribution_track_color'] ) : '' );
+        $raw_track_h = ( isset( $shortcode_settings['rating_distribution_track_height'] ) ? trim( (string) $shortcode_settings['rating_distribution_track_height'] ) : '' );
+        $shortcode_settings['rating_distribution_track_height'] = ( '' === $raw_track_h ? '' : (string) max( 2, min( 48, absint( $raw_track_h ) ) ) );
+        $shortcode_settings['item_bg_color'] = sanitize_text_field( $shortcode_settings['item_bg_color'] );
+        $shortcode_settings['info_color'] = sanitize_text_field( $shortcode_settings['info_color'] );
+        $shortcode_settings['info_icon_color'] = sanitize_text_field( $shortcode_settings['info_icon_color'] );
+        $shortcode_settings['imageMode'] = sanitize_text_field( $shortcode_settings['imageMode'] );
+        $shortcode_settings['imageSize'] = sanitize_text_field( $shortcode_settings['imageSize'] );
+        $allowed_orderby = wp_list_pluck( $this->get_order_by(), 'value' );
+        $orderby = sanitize_text_field( $shortcode_settings['orderby'] );
+        $shortcode_settings['orderby'] = ( in_array( $orderby, $allowed_orderby, true ) ? $orderby : 'date' );
+        $order = strtoupper( sanitize_text_field( $shortcode_settings['order'] ) );
+        $shortcode_settings['order'] = ( in_array( $order, array('ASC', 'DESC'), true ) ? $order : 'DESC' );
+        $shortcode_settings['filter_cat_pos'] = sanitize_text_field( $shortcode_settings['filter_cat_pos'] );
+        $allowed_filters_tab_align = ['left', 'center', 'right'];
+        $shortcode_settings['filters_tab_align'] = ( in_array( $shortcode_settings['filters_tab_align'], $allowed_filters_tab_align, true ) ? $shortcode_settings['filters_tab_align'] : 'center' );
+        $shortcode_settings['gs_tm_details_contl'] = max( 0, absint( $shortcode_settings['gs_tm_details_contl'] ) );
+        $shortcode_settings['gs_tm_readmore'] = wp_validate_boolean( $shortcode_settings['gs_tm_readmore'] );
+        $shortcode_settings['gs_tm_line_contl'] = max( 0, absint( $shortcode_settings['gs_tm_line_contl'] ) );
+        $shortcode_settings['popup_visibility_settings'] = $this->validate_popup_fields_visibility_settings( $shortcode_settings['popup_visibility_settings'] ?? [], $shortcode_id );
+        $shortcode_settings['single_page_visibility_settings'] = $this->validate_single_page_fields_visibility_settings( $shortcode_settings['single_page_visibility_settings'] ?? [], $shortcode_id );
+        $shortcode_settings['card_visibility_settings'] = $this->validate_card_fields_visibility_settings( $shortcode_settings['card_visibility_settings'], $shortcode_settings['theme'], $shortcode_id );
+        $shortcode_settings['gs_filter_by'] = sanitize_text_field( $shortcode_settings['gs_filter_by'] );
+        $shortcode_settings['gs_average_ratings'] = sanitize_text_field( $shortcode_settings['gs_average_ratings'] );
+        $shortcode_settings['gs_rating_show_distribution'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_distribution'] ?? true );
+        $shortcode_settings['gs_rating_show_chips'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_chips'] ?? true );
+        $shortcode_settings['typography_title'] = (object) (array) $shortcode_settings['typography_title'];
+        $shortcode_settings['typography_testimonial'] = (object) (array) $shortcode_settings['typography_testimonial'];
+        $shortcode_settings['typography_read_more'] = (object) (array) $shortcode_settings['typography_read_more'];
+        $shortcode_settings['typography_reviewer_name'] = (object) (array) $shortcode_settings['typography_reviewer_name'];
+        $shortcode_settings['typography_designation'] = (object) (array) $shortcode_settings['typography_designation'];
+        $shortcode_settings['typography_company_name'] = (object) (array) $shortcode_settings['typography_company_name'];
+        $shortcode_settings['typography_company_email'] = (object) (array) $shortcode_settings['typography_company_email'];
+        $shortcode_settings['typography_company_phone'] = (object) (array) $shortcode_settings['typography_company_phone'];
+        $shortcode_settings['gs_box_bg_color'] = sanitize_text_field( $shortcode_settings['gs_box_bg_color'] );
+        $shortcode_settings['gs_box_gradient_bg'] = sanitize_text_field( $shortcode_settings['gs_box_gradient_bg'] );
+        $shortcode_settings['gs_slider_move_items'] = sanitize_text_field( $shortcode_settings['gs_slider_move_items'] );
+        $shortcode_settings['social_icon_style'] = sanitize_text_field( $shortcode_settings['social_icon_style'] );
+        $shortcode_settings['gstm_social_icon_bg_color'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_bg_color'] );
+        $shortcode_settings['gstm_social_icon_color'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_color'] );
+        $shortcode_settings['gstm_social_icon_hover_bg_color'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_hover_bg_color'] );
+        $shortcode_settings['gstm_social_icon_hover_color'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_hover_color'] );
+        $shortcode_settings['gstm_social_icon_font_size'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_font_size'] );
+        $shortcode_settings['gstm_social_icon_width'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_width'] );
+        $shortcode_settings['gstm_social_icon_height'] = sanitize_text_field( $shortcode_settings['gstm_social_icon_height'] );
+        $shortcode_settings['popup_hover_icon_font_size'] = sanitize_text_field( $shortcode_settings['popup_hover_icon_font_size'] );
+        $shortcode_settings['popup_style'] = sanitize_key( $shortcode_settings['popup_style'] );
+        $shortcode_settings['gstm_link_type'] = sanitize_key( $shortcode_settings['gstm_link_type'] ?? 'popup' );
+        if ( !in_array( $shortcode_settings['gstm_link_type'], array('popup', 'single_page', 'none'), true ) ) {
+            $shortcode_settings['gstm_link_type'] = 'popup';
+        }
+        return (array) $shortcode_settings;
+    }
+
+    static function maybe_create_shortcodes_table() {
+        global $wpdb;
+        $gstm_db_version = '1.0';
+        if ( get_option( "{$wpdb->prefix}gstm_db_version" ) == $gstm_db_version ) {
+            return;
+        }
+        $charset = get_charset();
+        $sql = "CREATE TABLE {$wpdb->prefix}gstm_shortcodes (\n        id BIGINT(20) unsigned NOT NULL AUTO_INCREMENT,\n            shortcode_name TEXT NOT NULL,\n            shortcode_settings LONGTEXT NOT NULL,\n            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n            PRIMARY KEY (id)\n        )" . $charset . ";";
+        if ( get_option( "{$wpdb->prefix}gstm_db_version" ) < $gstm_db_version ) {
+            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+            dbDelta( $sql );
+        }
+        update_option( "{$wpdb->prefix}gstm_db_version", $gstm_db_version );
+    }
+
+    public function maybe_heal_shortcodes_settings_once() {
+        if ( !current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        $healer_key = 'gstm_shortcodes_settings_healed_v2';
+        if ( get_option( $healer_key ) ) {
+            return;
+        }
+        $legacy_prefs = get_option( 'gstm_shortcode_prefs', [] );
+        $legacy_single_visibility = [];
+        if ( is_array( $legacy_prefs ) && !empty( $legacy_prefs['single_page_visibility_settings'] ) && is_array( $legacy_prefs['single_page_visibility_settings'] ) ) {
+            $legacy_single_visibility = $this->validate_single_page_fields_visibility_settings( $legacy_prefs['single_page_visibility_settings'] );
+        }
+        global $wpdb;
+        $table_name = $wpdb->prefix . 'gstm_shortcodes';
+        // Ignore if table is unavailable for any reason.
+        $table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) );
+        if ( $table_exists !== $table_name ) {
+            update_option( $healer_key, 1, false );
+            return;
+        }
+        $rows = $wpdb->get_results( "SELECT id, shortcode_settings FROM {$table_name}", ARRAY_A );
+        if ( empty( $rows ) ) {
+            update_option( $healer_key, 1, false );
+            return;
+        }
+        foreach ( $rows as $row ) {
+            $shortcode_id = absint( $row['id'] ?? 0 );
+            if ( !$shortcode_id ) {
+                continue;
+            }
+            $raw_settings = $row['shortcode_settings'] ?? '';
+            $decoded = json_decode( $raw_settings, true );
+            if ( !is_array( $decoded ) ) {
+                $decoded = [];
+            }
+            if ( !empty( $legacy_single_visibility ) && empty( $decoded['single_page_visibility_settings'] ) ) {
+                $decoded['single_page_visibility_settings'] = $legacy_single_visibility;
+            }
+            $existing_get_id = $_GET['id'] ?? null;
+            $_GET['id'] = $shortcode_id;
+            $normalized = $this->validate_shortcode_settings( $decoded );
+            if ( $existing_get_id === null ) {
+                unset($_GET['id']);
+            } else {
+                $_GET['id'] = $existing_get_id;
+            }
+            $normalized_json = wp_json_encode( $normalized );
+            if ( $normalized_json === false || $normalized_json === $raw_settings ) {
+                continue;
+            }
+            $wpdb->update(
+                $table_name,
+                [
+                    'shortcode_settings' => $normalized_json,
+                ],
+                [
+                    'id' => $shortcode_id,
+                ],
+                ['%s'],
+                ['%d']
+            );
+        }
+        wp_cache_delete( 'gstm_shortcodes', 'gs_testimonials' );
+        update_option( $healer_key, 1, false );
+    }
+
+    public function create_dummy_shortcodes() {
+        $Dummy_Data = new Dummy_Data();
+        $demo_file = GSTM_PLUGIN_DIR . 'includes/demo-data/shortcodes.json';
+        if ( !is_readable( $demo_file ) ) {
+            return false;
+        }
+        $shortcodes = json_decode( file_get_contents( $demo_file ), true );
+        $wpdb = self::get_wpdb();
+        if ( !$shortcodes || !count( $shortcodes ) ) {
+            return;
+        }
+        foreach ( $shortcodes as $shortcode ) {
+            $shortcode_settings = $shortcode['shortcode_settings'];
+            $shortcode_settings = ( is_string( $shortcode_settings ) ? json_decode( $shortcode_settings, true ) : $shortcode_settings );
+            $shortcode_settings['gstm-demo_data'] = true;
+            if ( !empty( $categories = $shortcode_settings['categories'] ?? [] ) ) {
+                $shortcode_settings['categories'] = (array) $Dummy_Data->get_taxonomy_ids_by_slugs( 'gs_testimonial_category', $categories );
+            }
+            if ( !empty( $tags = $shortcode_settings['tags'] ?? [] ) ) {
+                $shortcode_settings['tags'] = (array) $Dummy_Data->get_taxonomy_ids_by_slugs( 'gs_testimonial_tag', $tags );
+            }
+            if ( !empty( $excludeCategories = $shortcode_settings['excludeCategories'] ?? [] ) ) {
+                $shortcode_settings['excludeCategories'] = (array) $Dummy_Data->get_taxonomy_ids_by_slugs( 'gs_testimonial_category', $excludeCategories );
+            }
+            $data = array(
+                "shortcode_name"     => $shortcode['shortcode_name'],
+                "shortcode_settings" => json_encode( $shortcode_settings ),
+                "created_at"         => current_time( 'mysql' ),
+                "updated_at"         => current_time( 'mysql' ),
+            );
+            $wpdb->insert( table_name(), $data, $this->get_db_columns() );
+        }
+        wp_cache_delete( 'gstm_shortcodes', 'gs_testimonials' );
+    }
+
+    public function delete_dummy_shortcodes() {
+        $wpdb = self::get_wpdb();
+        $table = table_name();
+        $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE shortcode_settings LIKE %s", '%"gstm-demo_data":true%' ) );
+        // Delete the shortcode cache
+        wp_cache_delete( 'gstm_shortcodes', 'gs_testimonials' );
+    }
+
+    /**
+     * Get defined database columns.
+     * 
+     * @since  1.10.14
+     * @return array Shortcode table database columns.
+     */
+    public function get_db_columns() {
+        return array(
+            'shortcode_name'     => '%s',
+            'shortcode_settings' => '%s',
+            'created_at'         => '%s',
+            'updated_at'         => '%s',
+        );
+    }
+
+    /**
+     * Returns the shortcode by given id.
+     * 
+     * @since  2.0.12
+     * 
+     * @param mixed $shortcode_id The shortcode id.
+     * @param bool  $is_ajax       Ajax status.
+     * 
+     * @return array|JSON The shortcode.
+     */
+    public function _get_shortcode( $shortcode_id, $is_ajax = false ) {
+        if ( empty( $shortcode_id ) ) {
+            if ( $is_ajax ) {
+                wp_send_json_error( __( 'Shortcode ID missing', 'gs-testimonial' ), 400 );
+            }
+            return false;
+        }
+        $shortcode = wp_cache_get( 'gstm_shortcode' . $shortcode_id, 'gs_testimonials' );
+        // Return the cache if found
+        if ( $shortcode !== false ) {
+            if ( $is_ajax ) {
+                wp_send_json_success( $shortcode );
+            }
+            return $shortcode;
+        }
+        $wpdb = self::get_wpdb();
+        $tableName = table_name();
+        $shortcode = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$tableName} WHERE id = %d LIMIT 1", absint( $shortcode_id ) ), ARRAY_A );
+        if ( $shortcode ) {
+            $shortcode["shortcode_settings"] = json_decode( $shortcode["shortcode_settings"], true );
+            $shortcode["shortcode_settings"] = $this->validate_shortcode_settings( $shortcode["shortcode_settings"] );
+            wp_cache_add( 'gstm_shortcode' . $shortcode_id, $shortcode, 'gs_testimonials' );
+            if ( $is_ajax ) {
+                wp_send_json_success( $shortcode );
+            }
+            return $shortcode;
+        }
+        if ( $is_ajax ) {
+            wp_send_json_error( __( 'No shortcode found', 'gs-testimonial' ), 404 );
+        }
+        return false;
+    }
+
+    public function fetch_shortcodes( $shortcode_ids = [], $is_ajax = false, $minimal = false ) {
+        global $wpdb;
+        $wpdb = self::get_wpdb();
+        $fields = ( $minimal ? 'id, shortcode_name' : '*' );
+        $tableName = table_name();
+        if ( empty( $shortcode_ids ) ) {
+            $shortcodes = wp_cache_get( 'gstm_shortcodes', 'gs_testimonials' );
+            if ( $shortcodes === false ) {
+                $shortcodes = $wpdb->get_results( "SELECT {$fields} FROM {$tableName} ORDER BY id DESC", ARRAY_A );
+                wp_cache_add( 'gstm_shortcodes', $shortcodes, 'gs_testimonials' );
+            }
+        } else {
+            $how_many = count( $shortcode_ids );
+            $placeholders = array_fill( 0, $how_many, '%d' );
+            $format = implode( ', ', $placeholders );
+            $query = "SELECT {$fields} FROM {$tableName} WHERE id IN({$format})";
+            $shortcodes = $wpdb->get_results( $wpdb->prepare( $query, $shortcode_ids ), ARRAY_A );
+        }
+        // check for database gstm_check_db_error
+        if ( $this->gstm_check_db_error() ) {
+            wp_send_json_error( sprintf( __( 'Database Error: %s' ), $wpdb->last_error ) );
+        }
+        if ( $is_ajax ) {
+            wp_send_json_success( $shortcodes );
+        }
+        return $shortcodes;
+    }
+
+}

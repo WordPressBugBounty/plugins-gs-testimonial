@@ -1,13 +1,16 @@
 <?php
 
-namespace GSPLUGINS;
+namespace GSTM;
 
 /**
  * Protect direct access
  */
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
+// This class used to be shared with other GS plugins as GSPLUGINS\GS_Asset_Generator_Base.
+// Whichever plugin loaded first supplied the class, so an older copy from another
+// plugin could replace this one. It now lives in this plugin's own namespace.
+if ( ! class_exists('GSTM\GS_Asset_Generator_Base') ) {
 
     abstract class GS_Asset_Generator_Base {
         
@@ -33,6 +36,18 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
             add_action( 'gsp_shortcode_updated', [ $this, 'assets_purge_all' ] );
             add_action( 'gsp_shortcode_deleted', [ $this, 'assets_purge_all' ] );
             add_action( 'gsp_preference_update', [ $this, 'assets_purge_all' ] );
+            add_filter( 'is_protected_meta', [ $this, 'protect_assets_meta' ], 10, 2 );
+        }
+
+        /**
+         * Keep the generated assets meta out of reach of the custom fields UI and REST API,
+         * so users can't plant their own value there.
+         */
+        public function protect_assets_meta( $protected, $meta_key ) {
+            if ( is_string( $meta_key ) && 0 === strpos( $meta_key, 'gsp--' ) && '--assets' === substr( $meta_key, -8 ) ) {
+                return true;
+            }
+            return $protected;
         }
     
         public function get_assets_model() {
@@ -61,10 +76,44 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
                 return get_option( $this->get_save_option_key( $main_post_id ) );
             } else {
                 $data = get_post_meta( $main_post_id, $this->get_save_key(), true );
-                if ( !empty($data) ) return maybe_unserialize($data);
+
+                // The value is stored serialized. Never create objects from it.
+                if ( is_string( $data ) && is_serialized( $data ) ) {
+                    $data = @unserialize( $data, [ 'allowed_classes' => false ] );
+                }
+
+                // Only accept data this site signed itself. Anything else (old format,
+                // a value planted by a user) is ignored and generated again.
+                if ( ! is_array( $data ) || empty( $data['assets'] ) || empty( $data['sig'] ) || ! is_string( $data['sig'] ) ) return '';
+
+                $assets = $data['assets'];
+
+                if ( ! $this->is_plain_data( $assets ) || ! hash_equals( $this->sign_assets( $assets ), $data['sig'] ) ) return '';
+
+                return $assets;
             }
 
             return '';
+        }
+
+        /**
+         * Signature for a generated assets array, keyed with the site's secret salts.
+         */
+        private function sign_assets( $assets ) {
+            return wp_hash( $this->get_save_key() . '|' . serialize( $assets ), 'nonce' );
+        }
+
+        /**
+         * True for arrays that hold only arrays and scalar values (no objects).
+         */
+        private function is_plain_data( $value ) {
+            if ( is_array( $value ) ) {
+                foreach ( $value as $item ) {
+                    if ( ! $this->is_plain_data( $item ) ) return false;
+                }
+                return true;
+            }
+            return is_scalar( $value ) || is_null( $value );
         }
 
         final public function get_current_page_id() {
@@ -191,7 +240,10 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
             if ( in_array( $this->main_post_id, $this->get_backward_ids() ) ) {
                 update_option( $this->get_save_option_key( $this->main_post_id ), $this->assets );
             } else {
-                update_post_meta( $this->main_post_id, $this->get_save_key(), maybe_serialize( $this->assets ) );
+                update_post_meta( $this->main_post_id, $this->get_save_key(), maybe_serialize( [
+                    'sig'    => $this->sign_assets( $this->assets ),
+                    'assets' => $this->assets,
+                ] ) );
             }
     
         }

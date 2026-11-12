@@ -10,9 +10,9 @@
  *
  * @wordpress-plugin
  * Plugin Name:			Solid Testimonials
- * Plugin URI:			https://www.gsplugins.com/wordpress-plugins/
+ * Plugin URI:			https://www.gsplugins.com/product/gs-testimonial-slider/
  * Description:       	Discover the Ultimate Responsive Testimonials Slider for Showcasing Client Testimonials and Recommendations. Easily Display Anywhere on Your Site using the Simple Shortcode [gs_testimonial id=1]. Explore <a href="https://testimonial.gsplugins.com/">Solid Testimonials Demo</a> and Comprehensive <a href="https://docs.gsplugins.com/gs-testimonial-slider/">Documentation</a>.
- * Version:           	3.3.10
+ * Version:           	3.3.11
  * Author:       		GS Plugins
  * Author URI:       	https://www.gsplugins.com/
  * Text Domain:       	gs-testimonial
@@ -28,7 +28,7 @@ if ( !defined( 'WPINC' ) ) {
  * Defining constants
  */
 if ( !defined( 'GSTM_VERSION' ) ) {
-    define( 'GSTM_VERSION', '3.3.10' );
+    define( 'GSTM_VERSION', '3.3.11' );
 }
 if ( !defined( 'GSTM_MENU_POSITION' ) ) {
     define( 'GSTM_MENU_POSITION', 39 );
@@ -72,7 +72,7 @@ if ( function_exists( 'gstm_fs' ) ) {
                     ),
                     'menu'             => array(
                         'slug'       => 'edit.php?post_type=gs_testimonial',
-                        'first-path' => 'edit.php?post_type=gs_testimonial&page=gs-testimonial-plugins-help',
+                        'first-path' => 'edit.php?post_type=gs_testimonial&page=gs-testimonial-welcome',
                     ),
                     'is_live'          => true,
                     'is_org_compliant' => true,

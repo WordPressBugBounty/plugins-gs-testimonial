@@ -68,11 +68,12 @@ class Scripts {
             [],
             GSTM_VERSION
         );
+        $public_css_ver = ( file_exists( GSTM_PLUGIN_DIR . 'assets/css/public.min.css' ) ? filemtime( GSTM_PLUGIN_DIR . 'assets/css/public.min.css' ) : GSTM_VERSION );
         $this->add_style(
             'gs-testimonial-public',
             GSTM_PLUGIN_URI . '/assets/css/public.min.css',
             ['gs-font-awesome-5', 'gs-bootstrap-grid'],
-            GSTM_VERSION
+            $public_css_ver
         );
         // Scripts
         $this->add_script(
@@ -98,7 +99,7 @@ class Scripts {
         );
         $this->add_script(
             'gs-ticker',
-            GSTM_PLUGIN_URI . '/assets/libs/carousel-ticker/carouselTicker.min.js',
+            GSTM_PLUGIN_URI . '/assets/libs/carouselTicker/carouselTicker.min.js',
             ['jquery'],
             GSTM_VERSION,
             true
@@ -420,6 +421,7 @@ class Scripts {
             $this->add_dependency_scripts( 'gs-testimonial-public', ['gs-magnific-popup'] );
             // }
             wp_enqueue_style( 'gs-testimonial-public' );
+            wp_enqueue_script( 'gs-testimonial-public' );
         }
         // if (gstm_fs()->can_use_premium_code__premium_only()) {
         $this->add_dependency_styles( 'gs-testimonial-public', ['gs-magnific-popup'] );
@@ -433,6 +435,8 @@ class Scripts {
     public function admin_enqueue_scripts( $hook ) {
         global $post;
         $load_script = false;
+        $post_type = ( $post instanceof \WP_Post ? $post->post_type : '' );
+        $taxonomy = ( isset( $_GET['taxonomy'] ) ? sanitize_key( wp_unslash( $_GET['taxonomy'] ) ) : '' );
         if ( $hook == 'gs_testimonial_page_sort_group_gs_testimonial' ) {
             $load_script = true;
         }
@@ -440,37 +444,40 @@ class Scripts {
             $load_script = true;
         }
         // Allow scripts loading in new gs_testimonial member page
-        if ( $hook == 'post-new.php' && $post->post_type == 'gs_testimonial' ) {
+        if ( $hook == 'post-new.php' && $post_type == 'gs_testimonial' ) {
             $load_script = true;
         }
         // Allow scripts loading in gs_testimonial member edit page
-        if ( $hook == 'post.php' && $post->post_type == 'gs_testimonial' ) {
+        if ( $hook == 'post.php' && $post_type == 'gs_testimonial' ) {
             $load_script = true;
         }
         // Allow scripts loading in gs_testimonial member edit page
-        if ( $hook == 'edit-tags.php' && $_GET['taxonomy'] == 'gs_testimonial_category' ) {
+        if ( $hook == 'edit-tags.php' && $taxonomy == 'gs_testimonial_category' ) {
             $load_script = true;
         }
-        if ( $hook == 'term.php' && $_GET['taxonomy'] == 'gs_testimonial_category' ) {
+        if ( $hook == 'term.php' && $taxonomy == 'gs_testimonial_category' ) {
             $load_script = true;
         }
         // Abort load script if not allowed
         if ( !$load_script ) {
             return;
         }
-        wp_enqueue_script(
-            'gstm-star-rating',
-            GSTM_PLUGIN_URI . '/assets/rateit-js/jquery.rateit.min.js',
-            array('jquery'),
-            GSTM_VERSION,
-            true
-        );
-        wp_enqueue_style(
-            'gstm-star-rating',
-            GSTM_PLUGIN_URI . '/assets/rateit-js/rateit.css',
-            [],
-            GSTM_VERSION
-        );
+        // The star rating input is only on the testimonial edit screen, not in the shortcode builder.
+        if ( $hook !== 'gs_testimonial_page_gst-shortcodes' ) {
+            wp_enqueue_script(
+                'gstm-star-rating',
+                GSTM_PLUGIN_URI . '/assets/rateit-js/jquery.rateit.min.js',
+                array('jquery'),
+                GSTM_VERSION,
+                true
+            );
+            wp_enqueue_style(
+                'gstm-star-rating',
+                GSTM_PLUGIN_URI . '/assets/rateit-js/rateit.css',
+                [],
+                GSTM_VERSION
+            );
+        }
         wp_enqueue_style(
             'gs-font-awesome-5',
             GSTM_PLUGIN_URI . '/assets/libs/font-awesome/css/font-awesome.min.css',

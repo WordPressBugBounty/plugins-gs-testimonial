@@ -1,6 +1,20 @@
 <?php
-
 namespace GSTM;
+defined('ABSPATH') || exit;
+
+if ( empty( $is_popup_enabled ) ) {
+    return;
+}
+
+if ( gstm_fs()->can_use_premium_code__premium_only() && ! empty( $shortcode_settings['popup_style'] ) && preg_match( '/^[a-z0-9_-]+$/', $shortcode_settings['popup_style'] ) ) {
+    $popup_style_template = Template_Loader::locate_template( 'pro/popup/gs-' . $shortcode_settings['popup_style'] . '.php' );
+
+    // A missing style file falls through to the default popup below.
+    if ( ! is_wp_error( $popup_style_template ) ) {
+        include $popup_style_template;
+        return;
+    }
+}
 
 $popup_visibility_orders = $shortcode_settings['popup_visibility_settings'] ?? [];
 
@@ -124,7 +138,7 @@ if (! empty($company)) {
 
 if (! empty($client_address)) {
     $all_fields[] = [
-        'html'     => '<div class="gs-tai-contact ' . esc_attr( $get_visibility_class('gstm_address') ) . '"><i class="fas fa-map-marker-alt"></i>' . esc_html($client_address) . '</div>',
+        'html'     => '<div class="gs-tai-contact gs-tai-contact--address ' . esc_attr( $get_visibility_class('gstm_address') ) . '"><span class="gstm-popup-icon"><i class="fas fa-map-marker-alt"></i></span><span class="gstm-popup-text">' . esc_html($client_address) . '</span></div>',
         'position' => $get_pos('gstm_address'),
     ];
 }
@@ -132,7 +146,7 @@ if (! empty($client_address)) {
 
 if (! empty($client_phone)) {
     $all_fields[] = [
-        'html'     => '<div class="gs-tai-contact ' . esc_attr( $get_visibility_class('gstm_mobile') ) . '"><a href="tel:' . esc_attr($client_phone) . '"><i class="fas fa-phone"></i>' . esc_html($client_phone) . '</a></div>',
+        'html'     => '<div class="gs-tai-contact gs-tai-contact--phone ' . esc_attr( $get_visibility_class('gstm_mobile') ) . '"><a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $client_phone ) ) . '"><span class="gstm-popup-icon"><i class="fas fa-phone"></i></span><span class="gstm-popup-text">' . esc_html($client_phone) . '</span></a></div>',
         'position' => $get_pos('gstm_mobile'),
     ];
 }
@@ -140,7 +154,7 @@ if (! empty($client_phone)) {
 
 if (! empty($client_email)) {
     $all_fields[] = [
-        'html'     => '<div class="gs-tai-contact ' . esc_attr( $get_visibility_class('gstm_email') ) . '"><a href="mailto:' . esc_attr($client_email) . '"><i class="fas fa-envelope"></i>' . esc_html($client_email) . '</a></div>',
+        'html'     => '<div class="gs-tai-contact gs-tai-contact--email ' . esc_attr( $get_visibility_class('gstm_email') ) . '"><a href="mailto:' . esc_attr($client_email) . '"><span class="gstm-popup-icon"><i class="fas fa-envelope"></i></span><span class="gstm-popup-text">' . esc_html($client_email) . '</span></a></div>',
         'position' => $get_pos('gstm_email'),
     ];
 }
@@ -148,7 +162,7 @@ if (! empty($client_email)) {
 
 if (! empty($client_website)) {
     $all_fields[] = [
-        'html'     => '<div class="gs-tai-contact ' . esc_attr( $get_visibility_class('gstm_website') ) . '"><a href="' . esc_url($client_website) . '" target="_blank" rel="noopener noreferrer nofollow"><i class="fas fa-globe"></i>' . esc_html($client_website) . '</a></div>',
+        'html'     => '<div class="gs-tai-contact gs-tai-contact--website ' . esc_attr( $get_visibility_class('gstm_website') ) . '"><a href="' . esc_url($client_website) . '" target="_blank" rel="noopener noreferrer nofollow"><span class="gstm-popup-icon"><i class="fas fa-globe"></i></span><span class="gstm-popup-text">' . esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#i', '', $client_website ) ) ) . '</span></a></div>',
         'position' => $get_pos('gstm_website'),
     ];
 }
@@ -191,7 +205,7 @@ usort(
 <div id="gstm_popup_<?php echo get_the_ID(); ?>_<?php echo esc_attr($shortcode_id); ?>" class="gstm_popup_shortcode_<?php echo esc_attr($shortcode_id); ?> white-popup mfp-hide mfp-with-anim gstm_popup gstm_popup_details">
     <div class="mfp-content--container">
         <div class="gs-containeer" itemscope="" itemtype="http://schema.org/Person">
-            <div class="gstm-popup--content-area">
+            <div class="gstm-popup--content-area gstm-popup--modern">
 
                 <?php
                 foreach ($all_fields as $field) {

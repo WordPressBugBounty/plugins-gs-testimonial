@@ -7,7 +7,7 @@ namespace GSTM;
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 
-if ( ! class_exists( 'Template_Loader' ) ) {
+if ( ! class_exists( __NAMESPACE__ . '\\Template_Loader' ) ) {
 
     final class Template_Loader {
 
@@ -45,8 +45,16 @@ if ( ! class_exists( 'Template_Loader' ) ) {
             // Default path
             $path = self::$template_path;
 
-            // Check requested file exist
-            if ( ! file_exists( $path . $template_file ) ) return new \WP_Error( 'gs_testimonial_template_not_found', __( 'Template file not found - GS Plugins', 'gs_testimonial' ) );
+            // Check requested file exist and has content (fallback to default popup style for empty/missing Pro popup files)
+            $file_to_check = $path . $template_file;
+            if ( ! file_exists( $file_to_check ) || filesize( $file_to_check ) === 0 ) {
+                if ( preg_match( '/^pro\/popup\/gs-popup-style-\d+\.php$/', $template_file ) ) {
+                    $template_file = 'pro/popup/gs-popup-style-default.php';
+                    $file_to_check = $path . $template_file;
+                } else {
+                    return new \WP_Error( 'gs_testimonial_template_not_found', __( 'Template file not found - GS Plugins', 'gs-testimonial' ) );
+                }
+            }
 
             // Override default template if exist from theme
             if ( file_exists( self::$theme_path . $template_file ) ) $path = self::$theme_path;

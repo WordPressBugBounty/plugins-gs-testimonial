@@ -41,15 +41,18 @@ class Plugin {
         $this->builder           = new Builder();
         $this->integrations      = new Integrations();
 
+        new Bulk_Importer();
         new Import_Export();
         new Columns();
         new Meta_Fields();
         new Dummy_Data();
         new Hooks();
+        new Welcome();
         
         require_once GSTM_PLUGIN_DIR . 'includes/functions.php';
         require_once GSTM_PLUGIN_DIR . 'includes/asset-generator/gs-load-assets-generator.php';
         require_once GSTM_PLUGIN_DIR . 'includes/gs-common-pages/gs-testimonial-common-pages.php';
+        require_once GSTM_PLUGIN_DIR . 'includes/form-submission/root.php';
     }
 
     function getoption( $option, $default = '' ) {

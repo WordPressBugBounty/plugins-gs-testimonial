@@ -2,6 +2,7 @@
 
 namespace GSTM;
 
+defined( 'ABSPATH' ) || exit;
 ?>
 <div class="gs-containeer">
 
@@ -36,15 +37,14 @@ if ( $gs_t_loop->have_posts() ) {
         $client_email = get_post_meta( get_the_ID(), 'gs_t_client_email_address', true );
         $client_address = get_post_meta( get_the_ID(), 'gs_t_client_location', true );
         $client_website = get_post_meta( get_the_ID(), 'gs_t_website_url', true );
-        $filter_rating = ( intval( $rating ) == $rating ? (string) intval( $rating ) : str_replace( '.', '-', (string) $rating ) );
         if ( $view_type == 'filter' && $gs_filter_by == 'tags' ) {
             $classes[] = get_terms_slugs( 'gs_testimonial_tag' );
         }
         if ( $view_type == 'filter' && $gs_filter_by == 'cats' ) {
             $classes[] = get_terms_slugs( 'gs_testimonial_category' );
         }
-        if ( $view_type == 'filter' && $gs_filter_by == 'rats' ) {
-            $classes[] = 'gs-star-' . $filter_rating;
+        if ( $view_type == 'filter' && $gs_filter_by == 'rats' && null !== ($rating_bin = gstm_rating_integer_bin( $rating )) ) {
+            $classes[] = 'gs-star-' . $rating_bin;
         }
         ?>
 
@@ -173,7 +173,7 @@ if ( $gs_t_loop->have_posts() ) {
 } else {
     ?>
 		<?php 
-    echo esc_html__( 'No Testimonial Added!', 'gs-testimonial' );
+    include Template_Loader::locate_template( 'partials/gs-layout-no-testimonial.php' );
     ?>
 	<?php 
 }

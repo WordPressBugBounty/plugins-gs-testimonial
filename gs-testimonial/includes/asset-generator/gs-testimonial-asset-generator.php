@@ -2,7 +2,6 @@
 
 namespace GSTM;
 
-use GSPLUGINS\GS_Asset_Generator_Base;
 /**
  * Protect direct access
  */
@@ -53,11 +52,86 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
         ) );
     }
 
+    /**
+     * Output a social-icon CSS variable on grid, popup, and single-page wrappers.
+     */
+    private function generateSocialIconVar(
+        $selector,
+        $selector_divi,
+        $popupSelector,
+        $singleSelector,
+        $prop,
+        $value
+    ) {
+        $targets = array(' .gs-tai-socials-icon');
+        $this->generateStyle(
+            $selector,
+            $selector_divi,
+            $targets,
+            $prop,
+            $value
+        );
+        $this->generateStyle(
+            $popupSelector,
+            '',
+            $targets,
+            $prop,
+            $value
+        );
+        if ( $singleSelector ) {
+            $this->generateStyle(
+                $singleSelector,
+                '',
+                $targets,
+                $prop,
+                $value
+            );
+        }
+    }
+
+    /**
+     * Output a direct social-icon property so custom colors beat theme hard-codes.
+     */
+    private function generateSocialIconDirect(
+        $selector,
+        $selector_divi,
+        $popupSelector,
+        $singleSelector,
+        $target,
+        $prop,
+        $value
+    ) {
+        $this->generateStyle(
+            $selector,
+            $selector_divi,
+            $target,
+            $prop,
+            $value
+        );
+        $this->generateStyle(
+            $popupSelector,
+            '',
+            $target,
+            $prop,
+            $value
+        );
+        if ( $singleSelector ) {
+            $this->generateStyle(
+                $singleSelector,
+                '',
+                $target,
+                $prop,
+                $value
+            );
+        }
+    }
+
     public function generateCustomCss( $settings, $shortCodeId ) {
         ob_start();
         $selector = '#gs_tstm_area_' . $shortCodeId;
         $selector_divi = '#et-boc .et-l div ' . $selector;
         $popupSelector = '.gstm_popup_shortcode_' . $shortCodeId;
+        $singleSelector = '#gstm_single_testimonial';
         if ( !empty( $settings['item_bg_color'] ) ) {
             $this->generateStyle(
                 $selector,
@@ -137,6 +211,35 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 $settings['ratings_color']
             );
         }
+        if ( !empty( $settings['rating_distribution_bar_color'] ) ) {
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' .gs-rating-distribution__fill',
+                '--gstm-rating-distribution-fill',
+                $settings['rating_distribution_bar_color']
+            );
+        }
+        if ( !empty( $settings['rating_distribution_track_color'] ) ) {
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' .gs-rating-distribution__track',
+                '--gstm-rating-distribution-track',
+                $settings['rating_distribution_track_color']
+            );
+        }
+        $distribution_track_px = ( isset( $settings['rating_distribution_track_height'] ) ? absint( $settings['rating_distribution_track_height'] ) : 0 );
+        if ( $distribution_track_px >= 2 ) {
+            $distribution_track_px = min( $distribution_track_px, 48 );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' .gs-rating-distribution__track',
+                '--gstm-rating-distribution-track-height',
+                $distribution_track_px . 'px'
+            );
+        }
         if ( !empty( $settings['designation_color'] ) ) {
             $this->generateStyle(
                 $selector,
@@ -206,6 +309,29 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 '--filter-text-color',
                 $settings['filter_color']
             );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-text',
+                $settings['filter_color']
+            );
+        }
+        if ( !empty( $settings['filter_color_hover'] ) ) {
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--filter-text-hover-color',
+                $settings['filter_color_hover']
+            );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-text-hover',
+                $settings['filter_color_hover']
+            );
         }
         if ( !empty( $settings['filter_bg_color'] ) ) {
             $this->generateStyle(
@@ -215,6 +341,29 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 '--filter-bg-color',
                 $settings['filter_bg_color']
             );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-bg',
+                $settings['filter_bg_color']
+            );
+        }
+        if ( !empty( $settings['filter_bg_color_hover'] ) ) {
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--filter-bg-hover-color',
+                $settings['filter_bg_color_hover']
+            );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-bg-hover',
+                $settings['filter_bg_color_hover']
+            );
         }
         if ( !empty( $settings['filter_border_color'] ) ) {
             $this->generateStyle(
@@ -222,6 +371,13 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 $selector_divi,
                 ' ',
                 '--filter-border-color',
+                $settings['filter_border_color']
+            );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-border',
                 $settings['filter_border_color']
             );
         }
@@ -233,6 +389,13 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 '--filter-text-active-color',
                 $settings['filter_color_active']
             );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-text-active',
+                $settings['filter_color_active']
+            );
         }
         if ( !empty( $settings['filter_bg_color_active'] ) ) {
             $this->generateStyle(
@@ -240,6 +403,13 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 $selector_divi,
                 ' ',
                 '--filter-bg-active-color',
+                $settings['filter_bg_color_active']
+            );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-bg-active',
                 $settings['filter_bg_color_active']
             );
         }
@@ -251,11 +421,18 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 '--filter-border-active-color',
                 $settings['filter_border_color_active']
             );
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' ',
+                '--gstm-rats-border-active',
+                $settings['filter_border_color_active']
+            );
         }
         $gradient_1 = $settings['gs_box_gradient_bg_1'];
         $gradient_2 = $settings['gs_box_gradient_bg_2'];
         $gradient_3 = $settings['gs_box_gradient_bg_3'];
-        if ( is_pro_active() ) {
+        if ( can_preview_pro_option() ) {
             $gradient_1 = $settings['gs_box_gradient_bg_1'];
             $gradient_2 = $settings['gs_box_gradient_bg_2'];
             $gradient_3 = $settings['gs_box_gradient_bg_3'];
@@ -296,14 +473,14 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 );
             }
         }
-        $setting_title = (array) $settings['typography_title'];
-        $setting_testimonial = (array) $settings['typography_testimonial'];
-        $setting_reviewer_name = (array) $settings['typography_reviewer_name'];
-        $setting_designation = (array) $settings['typography_designation'];
-        $setting_read_more = (array) $settings['typography_read_more'];
-        $setting_company_name = (array) $settings['typography_company_name'];
-        $setting_company_email = (array) $settings['typography_company_email'];
-        $setting_company_phone = (array) $settings['typography_company_phone'];
+        $setting_title = (array) ($settings['typography_title'] ?? []);
+        $setting_testimonial = (array) ($settings['typography_testimonial'] ?? []);
+        $setting_reviewer_name = (array) ($settings['typography_reviewer_name'] ?? []);
+        $setting_designation = (array) ($settings['typography_designation'] ?? []);
+        $setting_read_more = (array) ($settings['typography_read_more'] ?? []);
+        $setting_company_name = (array) ($settings['typography_company_name'] ?? []);
+        $setting_company_email = (array) ($settings['typography_company_email'] ?? []);
+        $setting_company_phone = (array) ($settings['typography_company_phone'] ?? []);
         if ( !empty( $setting_title ) ) {
             if ( !empty( $setting_title['color'] ) ) {
                 $this->generateStyle(
@@ -1109,6 +1286,184 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                     $setting_read_more['size'] . 'px'
                 );
             }
+        }
+        $social_btn = ' .gs-tai-socials-icon .gstm-social-btn';
+        $social_icon = ' .gs-tai-socials-icon .gstm-social-btn i';
+        $social_btn_hover = ' .gs-tai-socials-icon .gstm-social-btn:hover';
+        $social_icon_hover = ' .gs-tai-socials-icon .gstm-social-btn:hover i';
+        // Icon Style 7: bg lives on <i>, ring on <a>, normal/hover states are swapped vs other styles.
+        $social_btn_s7 = ' .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn';
+        $social_icon_s7 = ' .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn i';
+        $social_btn_s7_hover = ' .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn:hover, .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn:focus';
+        $social_icon_s7_hover = ' .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn:hover i, .gs-tai-socials-icon.gstm-icon-style-7 .gstm-social-btn:focus i';
+        if ( !empty( $settings['gstm_social_icon_bg_color'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-bg-color',
+                $settings['gstm_social_icon_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_btn,
+                'background-color',
+                $settings['gstm_social_icon_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon_s7_hover,
+                'background-color',
+                $settings['gstm_social_icon_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_btn_s7_hover,
+                'border-color',
+                $settings['gstm_social_icon_bg_color']
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_color'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-icon-color',
+                $settings['gstm_social_icon_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon,
+                'color',
+                $settings['gstm_social_icon_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon_s7_hover,
+                'color',
+                $settings['gstm_social_icon_color']
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_hover_bg_color'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-hover-bg-color',
+                $settings['gstm_social_icon_hover_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_btn_hover,
+                'background-color',
+                $settings['gstm_social_icon_hover_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon_s7,
+                'background-color',
+                $settings['gstm_social_icon_hover_bg_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_btn_s7,
+                'border-color',
+                $settings['gstm_social_icon_hover_bg_color']
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_hover_color'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-icon--hover-color',
+                $settings['gstm_social_icon_hover_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon_hover,
+                'color',
+                $settings['gstm_social_icon_hover_color']
+            );
+            $this->generateSocialIconDirect(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                $social_icon_s7,
+                'color',
+                $settings['gstm_social_icon_hover_color']
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_font_size'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-icon-size',
+                $settings['gstm_social_icon_font_size'] . 'px'
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_width'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-width',
+                $settings['gstm_social_icon_width'] . 'px'
+            );
+        }
+        if ( !empty( $settings['gstm_social_icon_height'] ) ) {
+            $this->generateSocialIconVar(
+                $selector,
+                $selector_divi,
+                $popupSelector,
+                $singleSelector,
+                '--gstm-social-btn-height',
+                $settings['gstm_social_icon_height'] . 'px'
+            );
+        }
+        if ( !empty( $settings['popup_hover_icon_font_size'] ) ) {
+            $this->generateStyle(
+                $popupSelector,
+                '',
+                ' .gstm-social-btn',
+                '--gstm-popup-hover-icon-font-size',
+                $settings['popup_hover_icon_font_size'] . 'px'
+            );
         }
         return ob_get_clean();
     }

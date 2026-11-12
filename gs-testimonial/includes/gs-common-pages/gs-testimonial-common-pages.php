@@ -2,7 +2,7 @@
 
 require_once plugin_dir_path( __FILE__ ) . 'gs-plugins-common-pages.php';
 
-new GS_Plugins_Common_Pages([
+new GS_Testimonial_Common_Pages([
 	
 	'parent_slug' 	=> 'edit.php?post_type=gs_testimonial',
 	'lite_page_title' 	=> __('Lite Plugins by GS Plugins'),
@@ -13,8 +13,11 @@ new GS_Plugins_Common_Pages([
 	'pro_page_slug' 	=> 'gs-testimonial-plugins-premium',
 	'help_page_slug' 	=> 'gs-testimonial-plugins-help',
 
+	'utm_campaign' 	=> 'gs-testimonial',
+
 	'links' => [
 		'docs_link' 	=> 'https://docs.gsplugins.com/gs-testimonial-slider/',
-		'rating_link' 	=> 'https://wordpress.org/support/plugin/gs-testimonial/reviews/',
+		'demo_link' 	=> 'https://testimonial.gsplugins.com/',
+		'rating_link' 	=> 'https://wordpress.org/support/plugin/gs-testimonial/reviews/#new-post',
 	]
 ]);

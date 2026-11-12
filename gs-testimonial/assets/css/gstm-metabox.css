@@ -56,9 +56,48 @@
     padding: 5px;
 }
 
-.pro-only {
-    pointer-events: none;
-    opacity: .4;
+
+
+.sh-disabled {
+  position: relative;
+  cursor: pointer;
+}
+
+.sh-disabled:before {
+  content: "";
+  background: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  top: 0;
+  left: 0;
+}
+
+.sh-disabled:after {
+  content: "Pro Feature";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  background: rgba(93, 106, 227, 0.7);
+  color: #fff;
+  padding: 10px 30px;
+  width: 100%;
+  text-align: center;
+  border-radius: 34px;
+  white-space: nowrap;
+  -webkit-transform: translateX(-50%) translateY(-50%);
+  -ms-transform: translateX(-50%) translateY(-50%);
+  transform: translateX(-50%) translateY(-50%);
+  opacity: 0;
+  -webkit-transition: all 0.25s ease;
+  -o-transition: all 0.25s ease;
+  transition: all 0.25s ease;
+}
+
+.sh-disabled:hover:after {
+  opacity: 1;
 }
 
 #gstm_social_profiles select,
@@ -66,3 +105,377 @@
 #select2-gs_t_social_profilesicon-results {
 	text-transform: capitalize;
 }
+
+/* ------------------------------------------------------------------
+ * Testimonial edit screen: label / field rows
+ * ------------------------------------------------------------------ */
+#gs_testimonial_sectionid .inside,
+#gs_testimonial_sectionid_pro .inside,
+#gs_testimonial_social_profiles .inside,
+#company_logo .inside {
+    padding: 18px 20px 8px;
+    margin: 0;
+}
+
+.gstm-meta-row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 20px;
+    margin: 0 0 14px;
+}
+
+.gstm-meta-row > label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #3c434a;
+}
+
+.gstm-meta-row input.large-text {
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.gstm-meta-row input.large-text:focus {
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+    outline: 0;
+}
+
+@media (max-width: 782px) {
+    .gstm-meta-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ------------------------------------------------------------------
+ * Social profiles repeater
+ * ------------------------------------------------------------------ */
+#gs_testimonial_social_profiles .gstm-repeater-head,
+#gs_testimonial_social_profiles .gstm-repeater-item {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 2fr) minmax(0, 5fr) 90px;
+    align-items: center;
+    gap: 12px;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-head {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #3c434a;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-head-icon {
+    grid-column: 2;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-head-link {
+    grid-column: 3;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-item {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 10px;
+    border: 0;
+    background: transparent;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-content,
+#gs_testimonial_social_profiles .gstm-repeater-helper,
+#gs_testimonial_social_profiles .gstm-repeater-helper-inner {
+    display: contents;
+}
+
+#gs_testimonial_social_profiles .gstm-field {
+    padding: 0;
+    grid-row: 1;
+    min-width: 0;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-content .gstm-field:first-child {
+    grid-column: 2;
+}
+
+#gs_testimonial_social_profiles .gstm-field.social-url {
+    grid-column: 3;
+}
+
+#gs_testimonial_social_profiles .gstm-field select,
+#gs_testimonial_social_profiles .gstm-field input[type="text"] {
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: none;
+}
+
+#gs_testimonial_social_profiles .select2-container--default .select2-selection--single {
+    height: 38px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+}
+
+#gs_testimonial_social_profiles .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 36px;
+    padding-left: 12px;
+}
+
+#gs_testimonial_social_profiles .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 36px;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-sort {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    padding: 0;
+    color: #8c8f94;
+    cursor: move;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-remove {
+    grid-column: 4;
+    grid-row: 1;
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid #e2e4e7;
+    border-radius: 4px;
+    background: #fff;
+    color: #e2573d;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-remove:hover,
+#gs_testimonial_social_profiles .gstm-repeater-remove:focus {
+    background: #fdf2f0;
+    border-color: #f1c2b9;
+    outline: 0;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-add.button {
+    min-height: 36px;
+    padding: 0 24px;
+    border: 1px solid #3858e9;
+    border-radius: 4px;
+    background: #fff;
+    color: #3858e9;
+    line-height: 34px;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-add.button:hover,
+#gs_testimonial_social_profiles .gstm-repeater-add.button:focus {
+    background: #f3f5ff;
+    color: #2a47c9;
+    border-color: #2a47c9;
+}
+
+@media (max-width: 782px) {
+    #gs_testimonial_social_profiles .gstm-repeater-head,
+    #gs_testimonial_social_profiles .gstm-repeater-item {
+        grid-template-columns: 24px minmax(0, 1fr) 80px;
+    }
+    #gs_testimonial_social_profiles .gstm-repeater-head-icon,
+    #gs_testimonial_social_profiles .gstm-repeater-head-link {
+        display: none;
+    }
+    #gs_testimonial_social_profiles .gstm-repeater-content .gstm-field:first-child,
+    #gs_testimonial_social_profiles .gstm-field.social-url {
+        grid-column: 2;
+    }
+    #gs_testimonial_social_profiles .gstm-field.social-url {
+        grid-row: 2;
+    }
+    #gs_testimonial_social_profiles .gstm-repeater-remove {
+        grid-column: 3;
+    }
+}
+
+/* Equal control heights in the social profiles row */
+#gs_testimonial_social_profiles .gstm-repeater-item {
+    align-items: center;
+}
+
+#gs_testimonial_social_profiles .gstm-field select,
+#gs_testimonial_social_profiles .gstm-field input[type="text"],
+#gs_testimonial_social_profiles .gstm-repeater-remove,
+#gs_testimonial_social_profiles .select2-container .select2-selection--single {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 38px !important;
+}
+
+#gs_testimonial_social_profiles .gstm-field select,
+#gs_testimonial_social_profiles .gstm-field input[type="text"] {
+    padding: 0 12px !important;
+}
+
+#gs_testimonial_social_profiles .select2-container {
+    width: 100% !important;
+}
+
+#gs_testimonial_social_profiles .select2-container .select2-selection--single {
+    display: flex !important;
+    align-items: center;
+    padding: 0 !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 4px !important;
+}
+
+#gs_testimonial_social_profiles .select2-container .select2-selection--single .select2-selection__rendered {
+    flex: 1 1 auto;
+    height: auto !important;
+    padding: 0 30px 0 12px !important;
+    line-height: 38px !important;
+    font-size: 14px !important;
+}
+
+#gs_testimonial_social_profiles .select2-container .select2-selection--single .select2-selection__arrow {
+    top: 0 !important;
+    height: 38px !important;
+}
+
+#gs_testimonial_social_profiles .gstm-repeater-remove {
+    padding: 0 12px !important;
+}
+
+/* ------------------------------------------------------------------
+ * Locked pro preview (free version)
+ * ------------------------------------------------------------------ */
+.gstm-pro-lock {
+    position: relative;
+}
+
+.gstm-pro-lock-content {
+    filter: blur(1px);
+    opacity: 0.85;
+    pointer-events: none;
+    user-select: none;
+}
+
+.gstm-pro-lock-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transform: translate(-50%, -50%);
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #3858e9;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(56, 88, 233, 0.35);
+}
+
+.gstm-pro-lock-badge:hover,
+.gstm-pro-lock-badge:focus {
+    background: #2a47c9;
+    color: #fff;
+}
+
+.gstm-pro-lock-badge .dashicons {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+}
+
+/* Photo size note in the Reviewer Image box. */
+#postimagediv .gstm-img-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  background: rgba(94, 107, 229, 0.07);
+  border-left: 3px solid #5E6BE5;
+  border-radius: 4px;
+  color: #3c434a;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#postimagediv .gstm-img-note .dashicons {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  color: #5E6BE5;
+  font-size: 16px;
+}
+#postimagediv .gstm-img-note--warning {
+  background: #fcf9e8;
+  border-left-color: #dba617;
+}
+#postimagediv .gstm-img-note--warning .dashicons {
+  color: #b8860b;
+}
+
+/* Upgrade prompt above a locked box (free version). */
+.gstm-pro-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: #f0f2fe;
+  border-left: 4px solid #6472ef;
+  border-radius: 3px;
+}
+.gstm-pro-prompt p {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1d2327;
+}
+.gstm-pro-prompt .button {
+  flex: 0 0 auto;
+}
+
+/* X (Twitter) and Threads icons: see the note in dev/public/public.scss. */
+@font-face {
+  font-family: "GS Testimonial Brands";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../libs/font-awesome/webfonts/fa-brands-400.woff2") format("woff2"), url("../libs/font-awesome/webfonts/fa-brands-400.woff") format("woff");
+}
+.fab.fa-x-twitter::before,
+.fab.fa-x-twitter-square::before,
+.fab.fa-threads::before,
+.fab.fa-threads-square::before {
+  font-family: "GS Testimonial Brands";
+  font-weight: 400;
+}
+.fab.fa-x-twitter::before { content: "\e9ca"; }
+.fab.fa-x-twitter-square::before { content: "\e9c9"; }
+.fab.fa-threads::before { content: "\e9cb"; }
+.fab.fa-threads-square::before { content: "\e9cc"; }
+
+/* The hidden template row the "Add" button clones. screen-reader-text alone left it full
+   width, so its icon dropdown pushed the edit screen wider than a phone. */
+.gstm-repeater-item.screen-reader-text { display: none !important; }

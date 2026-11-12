@@ -37,9 +37,16 @@ class Import_Export
 
         // Check for valid nonce
         check_ajax_referer('_gstm_export_gstm_data_');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(esc_html__('Unauthorised Request', 'gs-testimonial'), 403);
+        }
 
         // Check for required data
-        if (empty($export_data = $_REQUEST['export_data'])) wp_send_json_error(esc_html__('No export data provided', 'gs-testimonial'), 400);
+        $payload = isset($_POST['export_data']) ? wp_unslash($_POST['export_data']) : [];
+        if (!is_array($payload)) {
+            wp_send_json_error(esc_html__('No export data provided', 'gs-testimonial'), 400);
+        }
+        $export_data = $payload;
 
         // Validate the export data
         $export_shortcodes  = wp_validate_boolean($export_data['shortcodes']);
@@ -82,22 +89,42 @@ class Import_Export
         $posts = get_posts([
             'posts_per_page'    => -1,
             'post_type'         => 'gs_testimonial',
+            'post_status'       => 'any',
         ]);
 
 
         // Add Posts Data to the zip file
         foreach ($posts as $post) {
 
-            extract((array) $post);
+            $post_data = array(
+                'ID'                  => $post->ID,
+                'post_date'           => $post->post_date,
+                'post_date_gmt'       => $post->post_date_gmt,
+                'post_content'        => $post->post_content,
+                'post_title'          => $post->post_title,
+                'post_excerpt'        => $post->post_excerpt,
+                'post_status'         => $post->post_status,
+                'comment_status'      => $post->comment_status,
+                'ping_status'         => $post->ping_status,
+                'post_password'       => $post->post_password,
+                'post_name'           => $post->post_name,
+                'post_modified'       => $post->post_modified,
+                'post_modified_gmt'   => $post->post_modified_gmt,
+                'post_parent'         => $post->post_parent,
+                'menu_order'          => $post->menu_order,
+                'post_type'           => $post->post_type,
+            );
 
-            $post_data = compact("ID", "post_date", "post_date_gmt", "post_content", "post_title", "post_excerpt", "post_status", "comment_status", "ping_status", "post_password", "post_name", "post_modified", "post_modified_gmt", "post_parent", "menu_order", "post_type");
-
-            $post_data['meta_input'] = get_post_meta($ID, '', true);
+            $post_data['meta_input'] = get_post_meta($post->ID, '', true);
 
             foreach ($post_data['meta_input'] as $meta_key => $meta_value) {
                 foreach ($meta_value as $key => $value) {
                     if (is_serialized($value)) {
-                        $meta_value[$key] = maybe_unserialize($value);
+                        // Never build objects from stored data; keep the raw string if it can't be read safely.
+                        $unserialized = @unserialize($value, ['allowed_classes' => false]);
+                        if (false !== $unserialized || 'b:0;' === $value) {
+                            $meta_value[$key] = $unserialized;
+                        }
                     }
                 }
                 $post_data['meta_input'][$meta_key] = $meta_value;
@@ -105,7 +132,8 @@ class Import_Export
 
             $post_data['tax_input'] = [];
             foreach ($this->get_taxonomy_list() as $taxonomy) {
-                $post_data['tax_input'][$taxonomy] = wp_get_post_terms($ID, $taxonomy, ['fields' => 'ids']);
+                $term_ids = wp_get_post_terms($post->ID, $taxonomy, ['fields' => 'ids']);
+                $post_data['tax_input'][$taxonomy] = is_wp_error($term_ids) ? [] : $term_ids;
             }
 
             unset($post_data['meta_input']['_edit_last']);
@@ -116,23 +144,28 @@ class Import_Export
         }
 
 
-        // Generate Attachments Data
+        // Generate Attachments Data (each image once, even when several posts share it)
+        $exported_attachments = [];
+
         foreach ($posts as $post) {
 
-            $thumbnail_id = get_post_thumbnail_id($post->ID);
-            $secondary_thumbnail_id = get_post_meta($post->ID, 'second_featured_img', true);
+            $attachment_ids = [
+                get_post_thumbnail_id($post->ID),
+                get_post_meta($post->ID, 'second_featured_img', true),
+                get_post_meta($post->ID, 'rudr_img', true),
+                get_post_meta($post->ID, 'company_logo', true),
+            ];
 
-            if ($thumbnail_id) {
-                $thumbnail_data = $this->get_attachment_export_data($thumbnail_id);
-                if (!empty($thumbnail_data)) {
-                    $json_data['attachments'][] = $thumbnail_data;
-                }
-            }
+            foreach ($attachment_ids as $attachment_id) {
+                $attachment_id = absint($attachment_id);
 
-            if ($secondary_thumbnail_id) {
-                $secondary_thumbnail_data = $this->get_attachment_export_data($secondary_thumbnail_id);
-                if (!empty($secondary_thumbnail_data)) {
-                    $json_data['attachments'][] = $secondary_thumbnail_data;
+                if (!$attachment_id || isset($exported_attachments[$attachment_id])) continue;
+
+                $exported_attachments[$attachment_id] = true;
+
+                $attachment_data = $this->get_attachment_export_data($attachment_id);
+                if (!empty($attachment_data)) {
+                    $json_data['attachments'][] = $attachment_data;
                 }
             }
         }
@@ -146,10 +179,11 @@ class Import_Export
         }
 
         // Add Terms Data to the zip file
-        $json_data['terms'] = get_terms([
+        $terms = get_terms([
             'taxonomy' => $this->get_taxonomy_list(),
             'hide_empty' => false
         ]);
+        $json_data['terms'] = is_wp_error( $terms ) ? [] : $terms;
 
 
         return $json_data;
@@ -157,7 +191,7 @@ class Import_Export
 
     public function get_taxonomy_list()
     {
-        $taxonomies = ['gs_testimonial_category', 'category'];
+        $taxonomies = ['gs_testimonial_category', 'gs_testimonial_tag'];
 
         return array_filter($taxonomies, 'taxonomy_exists');
     }
@@ -222,6 +256,9 @@ class Import_Export
     {
         // Check for valid nonce
         check_ajax_referer('_gstm_import_gstm_data_');
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(esc_html__('Unauthorised Request', 'gs-testimonial'), 403);
+        }
 
         // Check for required data
         if (empty($_FILES['import_file'])) wp_send_json_error(__('No import file provided', 'gs-testimonial'), 400);
@@ -289,7 +326,12 @@ class Import_Export
 
         foreach ($posts as $post) {
 
-            $meta_input = $post['meta_input'];
+            if (!is_array($post)) continue;
+
+            // Only testimonials come in through this importer, whatever the file says.
+            $post['post_type'] = 'gs_testimonial';
+
+            $meta_input = isset($post['meta_input']) && is_array($post['meta_input']) ? $post['meta_input'] : [];
 
             $meta_input = array_map(function ($value) {
                 if (!empty($value)) {
@@ -302,7 +344,7 @@ class Import_Export
                 return '';
             }, $meta_input);
 
-            $meta_input['_gs_tm_import_id'] = $post['ID'];
+            $meta_input['_gs_tm_import_id'] = isset($post['ID']) ? $post['ID'] : '';
 
             unset($post['ID']);
 
@@ -316,9 +358,29 @@ class Import_Export
             }
 
 
+            // Image ids point at the old site, so swap them for the imported copies.
+            foreach (['second_featured_img', 'rudr_img', 'company_logo'] as $image_key) {
+                if (empty($meta_input[$image_key])) continue;
+
+                $image_id = $this->get_imported_post_id($meta_input[$image_key]);
+                if ($image_id) {
+                    $meta_input[$image_key] = $image_id;
+                } else {
+                    unset($meta_input[$image_key]);
+                }
+            }
+
             $post['meta_input'] = $meta_input;
 
-            foreach ($post['tax_input'] as $taxonomy => $terms) {
+            $tax_input = isset($post['tax_input']) && is_array($post['tax_input']) ? $post['tax_input'] : [];
+            $post['tax_input'] = $tax_input;
+
+            foreach ($tax_input as $taxonomy => $terms) {
+
+                if (! is_array($terms)) {
+                    unset($post['tax_input'][$taxonomy]);
+                    continue;
+                }
 
                 if (! taxonomy_exists($taxonomy)) {
                     unset($post['tax_input'][$taxonomy]);
@@ -337,7 +399,8 @@ class Import_Export
                 $post['tax_input'][$taxonomy] = $terms;
             }
 
-            wp_insert_post($post);
+            // wp_insert_post() expects slashed data and removes the slashes again.
+            wp_insert_post(wp_slash($post));
         }
     }
 
@@ -351,9 +414,13 @@ class Import_Export
 
         foreach ($attachments as $attachment) {
 
-            $file = $this->upload_dir . '/attachments/' . $attachment['file_name'];
+            $file_name = isset($attachment['file_name']) ? wp_basename((string) $attachment['file_name']) : '';
 
-            if (!file_exists($file)) continue;
+            if ($file_name === '') continue;
+
+            $file = $this->upload_dir . '/attachments/' . $file_name;
+
+            if (!is_file($file)) continue;
 
             $mirror = wp_upload_bits(basename($file), null, file_get_contents($file));
 
@@ -386,17 +453,30 @@ class Import_Export
     public function import__terms($terms)
     {
 
+        // Parents first, so a child can find its imported parent.
+        usort($terms, function ($a, $b) {
+            return (int) ($a['parent'] ?? 0) <=> (int) ($b['parent'] ?? 0);
+        });
+
         foreach ($terms as $term) {
 
+            if (empty($term['name']) || empty($term['taxonomy']) || !taxonomy_exists($term['taxonomy'])) continue;
+
             $term_data = array(
-                'slug' => $term['slug'],
-                'description' => $term['description'],
-                'parent' => $term['parent']
+                'slug' => isset($term['slug']) ? $term['slug'] : '',
+                'description' => isset($term['description']) ? $term['description'] : '',
+                'parent' => (int) $this->get_imported_term_id(isset($term['parent']) ? $term['parent'] : 0)
             );
 
             $inserted_term = wp_insert_term($term['name'], $term['taxonomy'], $term_data);
 
-            if (is_wp_error($inserted_term)) continue;
+            if (is_wp_error($inserted_term)) {
+                // The term is already on this site: use it instead of dropping it from the posts.
+                $existing_term_id = (int) $inserted_term->get_error_data('term_exists');
+                if (!$existing_term_id) continue;
+
+                $inserted_term = ['term_id' => $existing_term_id];
+            }
 
             add_term_meta($inserted_term['term_id'], '_gs_tm_import_id', $term['term_id']);
         }
@@ -460,7 +540,7 @@ class Import_Export
         if (move_uploaded_file($file_tmp_path, $dest_file_path)) {
             $zip = new \ZipArchive;
             if ($zip->open($dest_file_path) === true) {
-                $zip->extractTo($upload_file_dir);
+                $this->extract_zip_safely($zip, $upload_file_dir);
                 $zip->close();
                 unlink($dest_file_path);
             } else {
@@ -471,6 +551,46 @@ class Import_Export
         }
 
         return $upload_file_dir;
+    }
+
+    private function extract_zip_safely($zip, $target_dir)
+    {
+        $allowed_prefixes = ['data.json', 'attachments/'];
+
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $entry_name = $zip->getNameIndex($i);
+            if (!$this->is_valid_import_entry($entry_name, $allowed_prefixes)) {
+                $zip->close();
+                wp_send_json_error(esc_html__('Invalid file content', 'gs-testimonial'), 400);
+            }
+        }
+
+        $zip->extractTo($target_dir);
+    }
+
+    private function is_valid_import_entry($entry_name, $allowed_prefixes)
+    {
+        if (!is_string($entry_name) || $entry_name === '') {
+            return false;
+        }
+
+        $entry_name = str_replace('\\', '/', $entry_name);
+
+        if (strpos($entry_name, '../') !== false || strpos($entry_name, '/..') !== false || strpos($entry_name, "\0") !== false) {
+            return false;
+        }
+
+        if (substr($entry_name, -1) === '/') {
+            return strpos($entry_name, 'attachments/') === 0;
+        }
+
+        foreach ($allowed_prefixes as $prefix) {
+            if ($entry_name === $prefix || strpos($entry_name, $prefix) === 0) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function import__shortcodes($shortcodes)

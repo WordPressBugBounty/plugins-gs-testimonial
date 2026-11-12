@@ -89,6 +89,138 @@ class Meta_Fields {
     }
 
     /**
+     * Prints one label + text input row of the metabox.
+     *
+     * @since 3.3.11
+     *
+     * @param string $label  Field label (a trailing colon is dropped).
+     * @param string $name   Input name, also used as the id.
+     * @param string $value  Current value.
+     * @param bool   $is_url Escape the value as a URL instead of plain text.
+     * @param bool   $disabled Print the input disabled (locked pro preview).
+     */
+    private function text_row(
+        $label,
+        $name,
+        $value = '',
+        $is_url = false,
+        $disabled = false
+    ) {
+        printf(
+            '<div class="gstm-meta-row"><label for="%1$s">%2$s</label><div class="gstm-meta-field"><input class="large-text" type="text" name="%1$s" id="%1$s" value="%3$s"%4$s /></div></div>',
+            esc_attr( $name ),
+            esc_html( rtrim( $label, ': ' ) ),
+            ( $is_url ? esc_url( $value ) : esc_attr( $value ) ),
+            ( $disabled ? ' disabled="disabled" tabindex="-1"' : '' )
+        );
+    }
+
+    /**
+     * Prints one social profile row.
+     *
+     * @since 3.3.11
+     *
+     * @param array|null $icons    Icon list, or null to print a disabled placeholder select.
+     * @param string     $selected Selected icon.
+     * @param string     $url      Profile URL.
+     * @param bool       $template Whether this is the hidden row that "Add Row" clones.
+     */
+    private function social_row(
+        $icons,
+        $selected = '',
+        $url = '',
+        $template = false
+    ) {
+        ?>
+		<li class="gstm-repeater-item<?php 
+        echo ( $template ? ' screen-reader-text' : '' );
+        ?>">
+			<div class="gstm-repeater-content">
+				<div class="gstm-field">
+					<?php 
+        if ( is_array( $icons ) ) {
+            ?>
+						<?php 
+            $this->build_select(
+                'gs_t_social_profiles[icon][]',
+                $icons,
+                esc_attr( $selected ),
+                __( 'Select icon', 'gs-testimonial' ),
+                'widefat gstm-icon-select'
+            );
+            ?>
+					<?php 
+        } else {
+            ?>
+						<select name="" id="" class="widefat" disabled="disabled">
+							<option value=""><?php 
+            _e( 'Select icon', 'gs-testimonial' );
+            ?></option>
+						</select>
+					<?php 
+        }
+        ?>
+				</div>
+				<div class="gstm-field gstm-field-text social-url">
+					<input type="text" name="gs_t_social_profiles[url][]" id="" value="<?php 
+        echo esc_url( $url );
+        ?>"<?php 
+        echo ( is_array( $icons ) ? '' : ' disabled="disabled"' );
+        ?> />
+				</div>
+			</div>
+			<div class="gstm-repeater-helper">
+				<div class="gstm-repeater-helper-inner">
+					<i class="gstm-repeater-sort fas fa-arrows-alt"></i>
+					<span class="gstm-repeater-remove gstm-confirm" role="button" tabindex="0" data-confirm="<?php 
+        esc_attr_e( 'Are you sure to delete this item?', 'gs-testimonial' );
+        ?>"><?php 
+        _e( 'Remove', 'gs-testimonial' );
+        ?></span>
+				</div>
+			</div>
+		</li>
+		<?php 
+    }
+
+    /**
+     * Prints the column titles above the social profile rows.
+     *
+     * @since 3.3.11
+     */
+    private function social_head() {
+        ?>
+		<div class="gstm-repeater-head">
+			<span class="gstm-repeater-head-icon"><?php 
+        _e( 'Icon', 'gs-testimonial' );
+        ?></span>
+			<span class="gstm-repeater-head-link"><?php 
+        _e( 'Link', 'gs-testimonial' );
+        ?></span>
+		</div>
+		<?php 
+    }
+
+    /**
+     * Prints the upgrade prompt above a locked (free version) box.
+     *
+     * @since 3.3.11
+     *
+     * @param string $title  Bold first sentence, or empty.
+     * @param string $text   What Pro adds.
+     * @param string $button Button text.
+     */
+    private function pro_prompt( $title, $text, $button ) {
+        printf(
+            '<div class="gstm-pro-prompt"><p>%s%s</p><a class="button button-primary" href="%s" target="_blank" rel="noopener">%s</a></div>',
+            ( $title ? '<strong>' . esc_html( $title ) . '</strong> ' : '' ),
+            esc_html( $text ),
+            esc_url( pricing_url( 'reviewer-fields' ) ),
+            esc_html( $button )
+        );
+    }
+
+    /**
      * Displays upgrade to pro to get reviewer extra information.
      *
      * @since  1.0.0
@@ -97,95 +229,56 @@ class Meta_Fields {
      */
     public function get_reviewer_extra_information() {
         ?>
-        <p>
-            <a target="_blank" href="https://www.gsplugins.com/product/gs-testimonial-slider/#pricing">
-                <b><?php 
-        _e( 'Upgrade to PRO', 'gs-testimonial' );
-        ?></b>
-            </a><?php 
-        _e( ' to get these advanced features.', 'gs-testimonial' );
-        ?> 
-        </p>
-        <div class="pro-only">
-
-            <p><label for="email"><b><?php 
-        _e( 'Email:', 'gs-testimonial' );
-        ?></b></label></p>
-            <p>
-                <input
-                    class="large-text"
-                    type="text"
-                    name="email"
-                    id="email"
-                    value=""
-                />
-            </p>
-
-            <p><label for="address"><b><?php 
-        _e( 'Address:', 'gs-testimonial' );
-        ?></b></label></p>
-            <p>
-                <input
-                    class="large-text"
-                    type="text"
-                    name="address"
-                    name="address"
-                    id="address"
-                    value=""
-                />
-            </p>
-
-            <p><label for="phone"><b><?php 
-        _e( 'Phone/Mobile:', 'gs-testimonial' );
-        ?></b></label></p>
-            <p>
-                <input
-                    class="large-text"
-                    type="text"
-                    name="phone"
-                    id="phone"
-                    value=""
-                />
-            </p>
-
-            <p><label for="website"><b><?php 
-        _e( 'Website URL:', 'gs-testimonial' );
-        ?></b></label></p>
-            <p>
-                <input
-                    class="large-text"
-                    type="text"
-                    name="website"
-                    id="website"
-                    value=""
-                />
-            </p>
-
-			<p><label for="gs_t_client_company"><b><?php 
-        _e( 'Organization Name:', 'gs-testimonial' );
-        ?></b></label></p>
-			<p>
-				<input
-					class="large-text"
-					type="text"
-					name="gs_t_client_company"
-					id="gs_t_client_company"
-					value=""
-				/>
-			</p>
-
-            <p><label for="video"><b><?php 
-        _e( 'Video URL:', 'gs-testimonial' );
-        ?></b></label></p>
-            <p>
-                <input
-                    class="large-text"
-                    type="text"
-                    name="video"
-                    id="video"
-                    value=""
-                />
-            </p>
+        <?php 
+        $this->pro_prompt( __( 'Show that each review is real.', 'gs-testimonial' ), __( "Add the reviewer's organization, website, video, email, phone and address. Available in Pro.", 'gs-testimonial' ), __( 'Unlock reviewer details', 'gs-testimonial' ) );
+        ?>
+        <div class="gstm-pro-lock">
+            <div class="gstm-pro-lock-content gstm-meta-rows" inert aria-hidden="true">
+                <?php 
+        $this->text_row(
+            __( 'Email:', 'gs-testimonial' ),
+            'email',
+            '',
+            false,
+            true
+        );
+        $this->text_row(
+            __( 'Address:', 'gs-testimonial' ),
+            'address',
+            '',
+            false,
+            true
+        );
+        $this->text_row(
+            __( 'Phone/Mobile:', 'gs-testimonial' ),
+            'phone',
+            '',
+            false,
+            true
+        );
+        $this->text_row(
+            __( 'Website URL:', 'gs-testimonial' ),
+            'website',
+            '',
+            false,
+            true
+        );
+        $this->text_row(
+            __( 'Organization Name:', 'gs-testimonial' ),
+            'gs_t_client_company',
+            '',
+            false,
+            true
+        );
+        $this->text_row(
+            __( 'Video URL:', 'gs-testimonial' ),
+            'video',
+            '',
+            false,
+            true
+        );
+        ?>
+            </div>
         </div>
         <?php 
     }
@@ -200,40 +293,23 @@ class Meta_Fields {
      */
     public function get_social_profiles( $post ) {
         ?>
-        <p>
-            <a target="_blank" href="https://www.gsplugins.com/product/gs-testimonial-slider/#pricing">
-                <b><?php 
-        _e( 'Upgrade to PRO', 'gs-testimonial' );
-        ?></b>
-            </a><?php 
-        _e( ' to get these advanced features.', 'gs-testimonial' );
-        ?></p>
-        <div class="pro-only">
-            <ul id="gstm_social_profiles">
-                <li class="gstm-repeater-item">
-                    <div class="gstm-repeater-content">
-                        <div class="gstm-field">
-                            <select name="" id="">
-                                <option value=""><?php 
-        _e( 'Select icon', 'gs-testimonial' );
-        ?></option>
-                            </select>
-                            <div class="clear"></div>
-                        </div>
-                        <div class="gstm-field gstm-field-text social-url">
-                            <input type="text" name="gs_t_social_profiles[url][]" id="" value="" />
-                            <div class="clear"></div>
-                        </div>
-                    </div>
-                    <div class="gstm-repeater-helper">
-                        <div class="gstm-repeater-helper-inner">
-                            <i class="gstm-repeater-sort fas fa-arrows-alt"></i>
-                            <i class="gstm-repeater-remove gstm-confirm fas fa-times" data-confirm="Are you sure to delete this item?"></i>
-                        </div>
-                    </div>
-                </li>
-            </ul>
-            <a href="#" class="button button-primary gstm-repeater-add">Add Row</a>
+        <?php 
+        $this->pro_prompt( '', __( "Link each reviewer's social profiles, with more than 400 icons to choose from. Available in Pro.", 'gs-testimonial' ), __( 'Unlock social profiles', 'gs-testimonial' ) );
+        ?>
+        <div class="gstm-pro-lock">
+            <div class="gstm-pro-lock-content" inert aria-hidden="true">
+                <?php 
+        $this->social_head();
+        ?>
+                <ul id="gstm_social_profiles">
+                    <?php 
+        $this->social_row( null );
+        ?>
+                </ul>
+                <span class="button gstm-repeater-add"><?php 
+        _e( 'Add Row', 'gs-testimonial' );
+        ?></span>
+            </div>
         </div>
 	    <?php 
     }
@@ -252,61 +328,40 @@ class Meta_Fields {
         $rating = ( !empty( $rating ) ? $rating : 2 );
         ?>
 
-		<p><label for="gs_t_client_name"><b><?php 
-        _e( 'Reviewer Name:', 'gs-testimonial' );
-        ?></b></label></p>
-        <p>
-			<input
-				class="large-text"
-				type="text"
-				name="gs_t_client_name"
-				id="gs_t_client_name"
-				value="<?php 
-        echo esc_attr( get_post_meta( $post->ID, 'gs_t_client_name', true ) );
-        ?>"
-			/>
-		</p>
+		<div class="gstm-meta-rows">
+			<?php 
+        $this->text_row( __( 'Reviewer Name:', 'gs-testimonial' ), 'gs_t_client_name', get_post_meta( $post->ID, 'gs_t_client_name', true ) );
+        $this->text_row( __( 'Designation:', 'gs-testimonial' ), 'gs_t_client_design', get_post_meta( $post->ID, 'gs_t_client_design', true ) );
+        ?>
 
-		<p><label for="gs_t_client_design"><b><?php 
-        _e( 'Designation:', 'gs-testimonial' );
-        ?></b></label></p>
-        <p>
-			<input
-				class="large-text"
-				type="text"
-				name="gs_t_client_design"
-				id="gs_t_client_design"
-				value="<?php 
-        echo esc_attr( get_post_meta( $post->ID, 'gs_t_client_design', true ) );
-        ?>"
-			/>
-		</p>
-
-        <p><label for="gs_t_rating"><b><?php 
-        _e( 'Rating:', 'gs-testimonial' );
-        ?></b></label></p>
-        <p>
-            <input
-                name="gs_t_rating"
-                type="range"
-                value="<?php 
+			<div class="gstm-meta-row">
+				<label for="gs_t_rating"><?php 
+        echo esc_html( rtrim( __( 'Rating:', 'gs-testimonial' ), ': ' ) );
+        ?></label>
+				<div class="gstm-meta-field">
+					<input
+						name="gs_t_rating"
+						type="range"
+						value="<?php 
         echo esc_attr( $rating );
         ?>"
-                step="0.25"
-                id="gs_t_rating"
-                style="display:none"
-            />
-            <div
-                class="rateit bigstars"
-                data-rateit-starwidth="32"
-                data-rateit-starheight="32"
-                data-rateit-backingfld="#gs_t_rating"
-                data-rateit-resetable="false"
-                data-rateit-ispreset="true"
-                data-rateit-min="0" data-rateit-max="5"
-            >
-            </div>
-        </p>
+						step="0.25"
+						id="gs_t_rating"
+						style="display:none"
+					/>
+					<div
+						class="rateit bigstars"
+						data-rateit-starwidth="32"
+						data-rateit-starheight="32"
+						data-rateit-backingfld="#gs_t_rating"
+						data-rateit-resetable="false"
+						data-rateit-ispreset="true"
+						data-rateit-min="0" data-rateit-max="5"
+					>
+					</div>
+				</div>
+			</div>
+		</div>
 		<?php 
         do_action( 'add_gstm_metabox', $post );
     }
@@ -346,8 +401,8 @@ class Meta_Fields {
         if ( isset( $_POST['gs_t_client_design'] ) ) {
             update_post_meta( $post_id, 'gs_t_client_design', sanitize_text_field( $_POST['gs_t_client_design'] ) );
         }
-        if ( isset( $_POST['gs_t_rating'] ) ) {
-            update_post_meta( $post_id, 'gs_t_rating', filter_var( $_POST['gs_t_rating'], FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION ) );
+        if ( isset( $_POST['gs_t_rating'] ) && '' !== $_POST['gs_t_rating'] ) {
+            update_post_meta( $post_id, 'gs_t_rating', gstm_normalize_rating( wp_unslash( $_POST['gs_t_rating'] ) ) );
         }
     }
 

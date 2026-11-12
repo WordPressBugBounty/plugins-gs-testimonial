@@ -69,6 +69,9 @@ final class Dummy_Data {
             // Add a track so we never duplicate the process
             update_option( 'gstm_dummy_items_data_created', 1 );
 
+            // Demo data is in place, so the install prompt is no longer needed
+            update_option( 'gstm_dismiss_demo_data_notice', 1 );
+
         });
         
         // Shortcodes
@@ -90,6 +93,9 @@ final class Dummy_Data {
             // Add a track so we never duplicate the process
             update_option( 'gstm_dummy_shortcode_data_created', 1 );
 
+            // Demo data is in place, so the install prompt is no longer needed
+            update_option( 'gstm_dismiss_demo_data_notice', 1 );
+
         });
         
     }
@@ -103,7 +109,7 @@ final class Dummy_Data {
     }
 
     public function get_taxonomy_list() {
-        return ['gs_testimonial_category'];
+        return ['gs_testimonial_category', 'gs_testimonial_tag'];
     }
 
     public function remove_dummy_indicator( $post_id ) {
@@ -360,20 +366,13 @@ final class Dummy_Data {
 
     public function get_taxonomy_ids_by_slugs( $taxonomy_group, $taxonomy_slugs = [] ) {
 
-        $_terms = $this->get_dummy_terms();
-
-        if ( empty($_terms) ) return [];
-        
-        $_terms = wp_filter_object_list( $_terms, [ 'taxonomy' => $taxonomy_group ] );
-        $_terms = array_values( $_terms );      // reset the keys
-        
-        if ( empty($_terms) ) return [];
-        
         $term_ids = [];
-        
-        foreach ( $taxonomy_slugs as $slug ) {
-            $key = array_search( $slug, array_column($_terms, 'slug') );
-            if ( $key !== false ) $term_ids[] = $_terms[$key]['term_id'];
+
+        // Look terms up by slug: a term that was already on the site before the
+        // import has no demo marker, but the testimonials should still get it.
+        foreach ( (array) $taxonomy_slugs as $slug ) {
+            $term = get_term_by( 'slug', $slug, $taxonomy_group );
+            if ( $term && ! is_wp_error( $term ) ) $term_ids[] = (int) $term->term_id;
         }
 
         return $term_ids;
@@ -386,11 +385,16 @@ final class Dummy_Data {
         
         if ( empty($attachments) ) return '';
         
-        $attachments = wp_filter_object_list( $attachments, [ 'post_name' => $filename ] );
+        // Match the title, which is always the plain file name. The slug is not: WordPress
+        // adds "-2" when an older image already uses it, so a slug match can miss.
+        $attachments = wp_filter_object_list( $attachments, [ 'post_title' => $filename ] );
         if ( empty($attachments) ) return '';
-        
-        $attachments = array_values( $attachments );
-        
+
+        // The newest import wins if older copies are still around.
+        usort( $attachments, function ( $a, $b ) {
+            return $b->ID <=> $a->ID;
+        } );
+
         return $attachments[0]->ID;
 
     }
@@ -453,18 +457,19 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-one', 'group-three']
+                'gs_testimonial_category' => ['it', 'marketing'],
+                'gs_testimonial_tag' => ['support', 'value']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
                 '_thumbnail_id' => 'gstm-client-1',
                 'rudr_img' => 'gstm-client-company-1',
 
-                'gs_t_client_name' => 'Haley Bennet',
+                'gs_t_client_name' => 'Henry Bennett',
                 'gs_t_client_design' => 'Designer',
                 'gs_t_rating' => '4.5',
 
-                'gs_t_client_email_address' => 'haleybennet@yelp.com',
+                'gs_t_client_email_address' => 'henry.bennett@example.com',
                 'gs_t_client_location' => '8490 Beverly Blvd, Los Angeles, California, US',
                 'gs_t_client_phone' => '(860) 073-7135',
                 'gs_t_website_url' => 'https://www.yelp.com',
@@ -487,7 +492,8 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-one', 'group-two'],
+                'gs_testimonial_category' => ['it', 'hr'],
+                'gs_testimonial_tag' => ['support', 'performance']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
@@ -498,7 +504,7 @@ final class Dummy_Data {
                 'gs_t_client_design' => 'Business Manager',
                 'gs_t_rating' => '5',
 
-                'gs_t_client_email_address' => 'janusazra@paypal.com',
+                'gs_t_client_email_address' => 'janus.azra@example.com',
                 'gs_t_client_location' => '610 Kildeer Drive, Virginia Beach, Virginia',
                 'gs_t_client_phone' => '(252) 258-3799',
                 'gs_t_website_url' => 'https://www.paypal.com',
@@ -521,18 +527,19 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-three'],
+                'gs_testimonial_category' => ['marketing'],
+                'gs_testimonial_tag' => ['ease-of-use', 'value']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
                 '_thumbnail_id' => 'gstm-client-3',
                 'rudr_img' => 'gstm-client-company-3',
 
-                'gs_t_client_name' => 'Effie Diana',
+                'gs_t_client_name' => 'Ethan Diaz',
                 'gs_t_client_design' => 'UX Designer',
                 'gs_t_rating' => '4.5',
 
-                'gs_t_client_email_address' => 'haleybennet@yelp.com',
+                'gs_t_client_email_address' => 'ethan.diaz@example.com',
                 'gs_t_client_location' => '8490 Beverly Blvd, Los Angeles, California, US',
                 'gs_t_client_phone' => '(860) 073-7135',
                 'gs_t_website_url' => 'https://www.airbnb.com',
@@ -555,7 +562,8 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-two']
+                'gs_testimonial_category' => ['hr'],
+                'gs_testimonial_tag' => ['performance']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
@@ -566,7 +574,7 @@ final class Dummy_Data {
                 'gs_t_client_design' => 'Web Developer',
                 'gs_t_rating' => '5',
 
-                'gs_t_client_email_address' => 'haleybennet@yelp.com',
+                'gs_t_client_email_address' => 'damjan.aparna@example.com',
                 'gs_t_client_location' => '8490 Beverly Blvd, Los Angeles, California, US',
                 'gs_t_client_phone' => '(860) 073-7135',
                 'gs_t_website_url' => 'https://www.webflow.com',
@@ -589,7 +597,8 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-two', 'group-three']
+                'gs_testimonial_category' => ['hr', 'marketing'],
+                'gs_testimonial_tag' => ['ease-of-use', 'support']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
@@ -600,7 +609,7 @@ final class Dummy_Data {
                 'gs_t_client_design' => 'Business Manager',
                 'gs_t_rating' => '4.5',
 
-                'gs_t_client_email_address' => 'haleybennet@yelp.com',
+                'gs_t_client_email_address' => 'thando.tudur@example.com',
                 'gs_t_client_location' => '8490 Beverly Blvd, Los Angeles, California, US',
                 'gs_t_client_phone' => '(860) 073-7135',
                 'gs_t_website_url' => 'https://www.payoneer.com',
@@ -623,18 +632,19 @@ final class Dummy_Data {
             'post_type' => $post_type,
             'post_date' => '2020-08-10 07:01:44',
             'tax_input' => $this->get_tax_inputs([
-                'gs_testimonial_category' => ['group-three']
+                'gs_testimonial_category' => ['marketing'],
+                'gs_testimonial_tag' => ['performance', 'ease-of-use']
             ]),
             'meta_input' => $this->get_meta_inputs([
 
                 '_thumbnail_id' => 'gstm-client-6',
                 'rudr_img' => 'gstm-client-company-6',
 
-                'gs_t_client_name' => 'Julia Roberts',
+                'gs_t_client_name' => 'Lucas Robertson',
                 'gs_t_client_design' => 'Content Creator',
                 'gs_t_rating' => '5',
 
-                'gs_t_client_email_address' => 'haleybennet@yelp.com',
+                'gs_t_client_email_address' => 'lucas.robertson@example.com',
                 'gs_t_client_location' => '8490 Beverly Blvd, Los Angeles, California, US',
                 'gs_t_client_phone' => '(860) 073-7135',
                 'gs_t_website_url' => 'https://www.lightspeed.com',
@@ -651,10 +661,21 @@ final class Dummy_Data {
         );
 
         foreach ( $items as $item ) {
+            // wp_insert_post() drops tax_input when no user can assign terms (e.g. the
+            // automatic import), so set the categories and tags after the insert.
+            $tax_input = $item['tax_input'] ?? [];
+            unset( $item['tax_input'] );
+
             // Insert the post into the database
             $post_id = wp_insert_post( $item );
+            if ( ! $post_id || is_wp_error( $post_id ) ) continue;
+
+            foreach ( $tax_input as $taxonomy => $term_ids ) {
+                if ( ! empty( $term_ids ) ) wp_set_object_terms( $post_id, $term_ids, $taxonomy );
+            }
+
             // Add meta value for demo
-            if ( $post_id ) add_post_meta( $post_id, 'gstm-demo_data', 1 );
+            add_post_meta( $post_id, 'gstm-demo_data', 1 );
         }
 
         do_action( 'gstm_dummy_items_process_finished' );
@@ -700,9 +721,7 @@ final class Dummy_Data {
     }
 
     public function http_request_args( $args ) {
-        
-        $args['sslverify'] = false;
-
+        $args['sslverify'] = true;
         return $args;
 
     }
@@ -738,17 +757,31 @@ final class Dummy_Data {
 
         add_filter( 'http_request_args', [ $this, 'http_request_args' ] );
 
+        // Some plugins (e.g. BFI Thumb, bundled with GS Logo Slider Pro) enlarge and crop every
+        // image size outside wp-admin, which turned the small company logos into cropped
+        // squares. Returning null last restores WordPress's own sizing for this import.
+        add_filter( 'image_resize_dimensions', '__return_null', PHP_INT_MAX );
+
         wp_raise_memory_limit( 'image' );
 
         foreach ( $attachment_files as $file ) {
 
-            $file = GSTM_PLUGIN_URI . '/assets/img/dummy-data/' . $file;
+            // Read the bundled file from disk. Fetching it over HTTP fails on sites with a
+            // self-signed certificate, which left the image without a type or sizes.
+            $path     = GSTM_PLUGIN_DIR . 'assets/img/dummy-data/' . $file;
+            $filename = basename( $path );
 
-            $filename = basename($file);
+            if ( ! is_readable( $path ) ) {
+                continue;
+            }
 
-            $get = wp_remote_get( $file );
-            $type = wp_remote_retrieve_header( $get, 'content-type' );
-            $mirror = wp_upload_bits( $filename, null, wp_remote_retrieve_body( $get ) );
+            $filetype = wp_check_filetype( $filename );
+            $type     = $filetype['type'];
+            $mirror   = wp_upload_bits( $filename, null, file_get_contents( $path ) );
+
+            if ( ! empty( $mirror['error'] ) ) {
+                continue;
+            }
             
             // Prepare an array of post data for the attachment.
             $attachment = array(
@@ -771,6 +804,7 @@ final class Dummy_Data {
         }
 
         remove_filter( 'http_request_args', [ $this, 'http_request_args' ] );
+        remove_filter( 'image_resize_dimensions', '__return_null', PHP_INT_MAX );
 
         do_action( 'gstm_dummy_attachments_process_finished' );
 
@@ -821,33 +855,44 @@ final class Dummy_Data {
         do_action( 'gstm_dummy_terms_process_start' );
         
         $terms = [
-            // 3 Groups
+            // 3 categories
             [
-                'name' => 'Group One',
-                'slug' => 'group-one',
+                'name' => 'IT',
+                'slug' => 'it',
                 'group' => 'gs_testimonial_category'
             ],
             [
-                'name' => 'Group Two',
-                'slug' => 'group-two',
+                'name' => 'HR',
+                'slug' => 'hr',
                 'group' => 'gs_testimonial_category'
             ],
             [
-                'name' => 'Group Three',
-                'slug' => 'group-three',
+                'name' => 'Marketing',
+                'slug' => 'marketing',
                 'group' => 'gs_testimonial_category'
-            ]
+            ],
+            // 4 tags
+            [ 'name' => 'Support',     'slug' => 'support',     'group' => 'gs_testimonial_tag' ],
+            [ 'name' => 'Performance', 'slug' => 'performance', 'group' => 'gs_testimonial_tag' ],
+            [ 'name' => 'Ease of Use', 'slug' => 'ease-of-use', 'group' => 'gs_testimonial_tag' ],
+            [ 'name' => 'Value',       'slug' => 'value',       'group' => 'gs_testimonial_tag' ],
         ];
 
-        foreach( $terms as $term ) {
+        foreach( $terms as $position => $term ) {
 
             $response = wp_insert_term( $term['name'], $term['group'], array('slug' => $term['slug']) );
 
+            // A term already on the site is reused as is (and not removed with the demo data).
             if ( ! is_wp_error($response) ) {
                 add_term_meta( $response['term_id'], 'gstm-demo_data', 1 );
+                // Keep the categories in this order wherever they are listed.
+                update_term_meta( $response['term_id'], 'gstm_term_order', $position + 1 );
             }
 
         }
+
+        // The cached list is stale now that the terms exist.
+        delete_transient( 'gstm_dummy_terms' );
 
         do_action( 'gstm_dummy_terms_process_finished' );
 
@@ -915,11 +960,24 @@ final class Dummy_Data {
     // Notice
     function gstm_dummy_data_admin_notice() {
 
+        // Only people who can import the demo data should see the prompt
+        if ( ! current_user_can( 'manage_options' ) ) return false;
+
         $is_alreasy_imported = get_option('gstm_dismiss_demo_data_notice');
 
         if ( $is_alreasy_imported ) return false;
 
-        if ( get_current_screen()->id == 'gs_testimonial_page_gst-shortcode' ) return;
+        // Demo data may have been created without the dismiss flag (e.g. the automatic first-run import)
+        if (
+            get_option('gstm_dummy_items_data_created') !== false ||
+            get_option('gstm_dummy_shortcode_data_created') !== false ||
+            get_transient('gstm_dummy_items_data_creating') !== false ||
+            get_transient('gstm_dummy_shortcode_data_creating') !== false
+        ) return false;
+
+        $screen = get_current_screen();
+
+        if ( $screen && $screen->id == 'gs_testimonial_page_gst-shortcode' ) return;
 
         ?>
         <div id="gstm-dummy-data-install--notice" class="notice notice-success is-dismissible">
