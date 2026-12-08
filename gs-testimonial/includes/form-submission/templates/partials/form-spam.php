@@ -1,4 +1,4 @@
-<?php   namespace GSTMFORM; ?>
+<?php namespace GSTMFORM; defined( 'ABSPATH' ) || exit; ?>
 
 <div class="form-spam" data-tab="form-spam">
 

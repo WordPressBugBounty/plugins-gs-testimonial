@@ -132,7 +132,8 @@ function gstm_get_client_ip() {
  */
 function gstm_is_active_form( $form_id ) {
 	$form_id = absint( $form_id );
-	return $form_id && 'gs_testimonial_form' === get_post_type( $form_id ) && 'publish' === get_post_status( $form_id );
+	// Testimonial Forms are a Pro feature: no form is active without it (covers AJAX and non-AJAX submits).
+	return gstm_forms_enabled() && $form_id && 'gs_testimonial_form' === get_post_type( $form_id ) && 'publish' === get_post_status( $form_id );
 }
 
 /**
@@ -2124,11 +2125,15 @@ function gstm_get_theme_presets() {
 function gstm_ajax_get_theme_preset() {
     check_ajax_referer( 'gstm_theme_preset_nonce', 'nonce' );
 
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_send_json_error( [ 'message' => 'Unauthorised request.' ], 403 );
+    }
+
     $theme = isset( $_POST['theme'] ) ? sanitize_text_field( wp_unslash( $_POST['theme'] ) ) : '';
     $presets = gstm_get_theme_presets();
 
     if ( ! array_key_exists( $theme, $presets ) ) {
-        wp_send_json_error( [ 'message' => 'Unknown theme: ' . $theme ] );
+        wp_send_json_error( [ 'message' => 'Unknown theme.' ] );
     }
 
     wp_send_json_success( $presets[ $theme ] );

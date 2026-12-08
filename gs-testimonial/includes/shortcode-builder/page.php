@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 $routes = [
 	[
 		'slug'  => '/',

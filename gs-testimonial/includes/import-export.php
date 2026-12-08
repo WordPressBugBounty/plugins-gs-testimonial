@@ -294,28 +294,28 @@ class Import_Export
     {
 
         // Import the Settings Data
-        if (!empty($json_data['settings'])) {
+        if (!empty($json_data['settings']) && is_array($json_data['settings'])) {
             plugin()->builder->_save_shortcode_pref($json_data['settings'], false);
         }
 
         // Import the Shortcodes Data
-        if (!empty($json_data['shortcodes'])) {
+        if (!empty($json_data['shortcodes']) && is_array($json_data['shortcodes'])) {
             $this->import__shortcodes($json_data['shortcodes']);
         }
  
         // Import the Attachments Data
-        if (!empty($json_data['attachments'])) {
+        if (!empty($json_data['attachments']) && is_array($json_data['attachments'])) {
             $this->import__attachments($json_data['attachments']);
         }
 
         // Import the Terms Data
-        if (!empty($json_data['terms'])) {
+        if (!empty($json_data['terms']) && is_array($json_data['terms'])) {
             plugin()->cpt->register_taxonomies();
             $this->import__terms($json_data['terms']);
         }
 
         // Import the Posts Data
-        if (!empty($json_data['posts'])) {
+        if (!empty($json_data['posts']) && is_array($json_data['posts'])) {
             $this->import__posts($json_data['posts']);
         }
     }
@@ -328,8 +328,8 @@ class Import_Export
 
             if (!is_array($post)) continue;
 
-            // Only testimonials come in through this importer, whatever the file says.
-            $post['post_type'] = 'gs_testimonial';
+            // Only known post fields are taken from the file; author, parent, guid etc. are ignored.
+            $post = $this->sanitize_import_post($post);
 
             $meta_input = isset($post['meta_input']) && is_array($post['meta_input']) ? $post['meta_input'] : [];
 
@@ -344,9 +344,12 @@ class Import_Export
                 return '';
             }, $meta_input);
 
-            $meta_input['_gs_tm_import_id'] = isset($post['ID']) ? $post['ID'] : '';
+            // Only this plugin's own meta keys are imported, each cleaned like the edit screen does.
+            $meta_input = $this->sanitize_import_meta($meta_input);
 
-            unset($post['ID']);
+            $meta_input['_gs_tm_import_id'] = isset($post['ID']) ? absint($post['ID']) : '';
+
+            unset($post['ID'], $post['import_id']);
 
             if (isset($meta_input['_thumbnail_id'])) {
                 $thumbnail_id = $this->get_imported_post_id($meta_input['_thumbnail_id']);
@@ -405,6 +408,71 @@ class Import_Export
     }
 
 
+    /**
+     * Keep only the post fields an export file is expected to carry.
+     */
+    private function sanitize_import_post($post)
+    {
+        $clean = array(
+            'post_type'      => 'gs_testimonial',
+            'post_title'     => sanitize_text_field($post['post_title'] ?? ''),
+            'post_content'   => current_user_can('unfiltered_html') ? (string) ($post['post_content'] ?? '') : wp_kses_post($post['post_content'] ?? ''),
+            'post_excerpt'   => wp_kses_post($post['post_excerpt'] ?? ''),
+            'post_name'      => sanitize_title($post['post_name'] ?? ''),
+            'menu_order'     => (int) ($post['menu_order'] ?? 0),
+            'comment_status' => ('open' === ($post['comment_status'] ?? '')) ? 'open' : 'closed',
+            'ping_status'    => ('open' === ($post['ping_status'] ?? '')) ? 'open' : 'closed',
+            'post_status'    => in_array($post['post_status'] ?? '', array('publish', 'draft', 'pending', 'private'), true) ? $post['post_status'] : 'draft',
+        );
+
+        foreach (array('post_date', 'post_date_gmt') as $date_key) {
+            if (!empty($post[$date_key]) && is_string($post[$date_key]) && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $post[$date_key])) {
+                $clean[$date_key] = $post[$date_key];
+            }
+        }
+
+        foreach (array('ID', 'meta_input', 'tax_input') as $keep) {
+            if (isset($post[$keep])) $clean[$keep] = $post[$keep];
+        }
+
+        return $clean;
+    }
+
+    /**
+     * Allow-list and clean imported testimonial meta.
+     */
+    private function sanitize_import_meta($meta_input)
+    {
+        $text  = array('gs_t_client_name', 'gs_t_client_design', 'gs_t_client_company', 'gs_t_client_location', 'gs_t_client_phone', 'gs_t_publish_testi');
+        $urls  = array('gs_t_website_url', 'gs_t_video_url');
+        $ids   = array('_thumbnail_id', 'rudr_img', 'company_logo', 'second_featured_img', '_gstm_form_id');
+        $clean = array();
+
+        foreach ($meta_input as $key => $value) {
+            if (in_array($key, $text, true)) {
+                $clean[$key] = sanitize_text_field(is_scalar($value) ? (string) $value : '');
+            } elseif (in_array($key, $urls, true)) {
+                $clean[$key] = esc_url_raw(is_scalar($value) ? (string) $value : '');
+            } elseif (in_array($key, $ids, true)) {
+                $clean[$key] = absint($value);
+            } elseif ('gs_t_client_email_address' === $key) {
+                $clean[$key] = sanitize_email(is_scalar($value) ? (string) $value : '');
+            } elseif ('gs_t_rating' === $key) {
+                $clean[$key] = ('' === $value || null === $value) ? '' : gstm_normalize_rating($value);
+            } elseif ('gs_t_social_profiles' === $key) {
+                $profiles = array();
+                foreach ((array) $value as $icon => $url) {
+                    if (is_scalar($icon) && is_scalar($url) && '' !== (string) $icon && '' !== (string) $url) {
+                        $profiles[sanitize_text_field((string) $icon)] = esc_url_raw((string) $url);
+                    }
+                }
+                $clean[$key] = $profiles;
+            }
+        }
+
+        return $clean;
+    }
+
     public function import__attachments($attachments)
     {
 
@@ -429,13 +497,13 @@ class Import_Export
             $attachment_data = array(
                 'guid'           => $mirror['url'],
                 'post_mime_type' => $mirror['type'],
-                'post_title'     => $attachment['title'],
-                'post_content'   => $attachment['description'],
+                'post_title'     => sanitize_text_field($attachment['title'] ?? ''),
+                'post_content'   => wp_kses_post($attachment['description'] ?? ''),
                 'post_status'    => 'inherit',
-                'post_excerpt'   => $attachment['caption'],
+                'post_excerpt'   => wp_kses_post($attachment['caption'] ?? ''),
                 'meta_input'     => array(
-                    '_wp_attachment_image_alt' => $attachment['alt_text'],
-                    '_gs_tm_import_id' => $attachment['ID']
+                    '_wp_attachment_image_alt' => sanitize_text_field($attachment['alt_text'] ?? ''),
+                    '_gs_tm_import_id' => absint($attachment['ID'] ?? 0)
                 )
             );
 
@@ -463,12 +531,12 @@ class Import_Export
             if (empty($term['name']) || empty($term['taxonomy']) || !taxonomy_exists($term['taxonomy'])) continue;
 
             $term_data = array(
-                'slug' => isset($term['slug']) ? $term['slug'] : '',
-                'description' => isset($term['description']) ? $term['description'] : '',
+                'slug' => isset($term['slug']) ? sanitize_title($term['slug']) : '',
+                'description' => isset($term['description']) ? wp_kses_post($term['description']) : '',
                 'parent' => (int) $this->get_imported_term_id(isset($term['parent']) ? $term['parent'] : 0)
             );
 
-            $inserted_term = wp_insert_term($term['name'], $term['taxonomy'], $term_data);
+            $inserted_term = wp_insert_term(sanitize_text_field($term['name']), $term['taxonomy'], $term_data);
 
             if (is_wp_error($inserted_term)) {
                 // The term is already on this site: use it instead of dropping it from the posts.
@@ -478,7 +546,7 @@ class Import_Export
                 $inserted_term = ['term_id' => $existing_term_id];
             }
 
-            add_term_meta($inserted_term['term_id'], '_gs_tm_import_id', $term['term_id']);
+            add_term_meta($inserted_term['term_id'], '_gs_tm_import_id', absint($term['term_id'] ?? 0));
         }
     }
 
@@ -523,7 +591,7 @@ class Import_Export
 
         $import_file     = $_FILES['import_file'];
         $file_tmp_path   = $import_file['tmp_name'];
-        $file_name       = $import_file['name'];
+        $file_name       = sanitize_file_name( wp_basename( wp_unslash( $import_file['name'] ) ) );
         $file_name_cmps  = explode(".", $file_name);
         $file_extension  = strtolower(end($file_name_cmps));
 
@@ -535,7 +603,7 @@ class Import_Export
 
         wp_mkdir_p($upload_file_dir);
 
-        $dest_file_path  = $upload_file_dir . '/' . $file_name;
+        $dest_file_path  = $upload_file_dir . '/' . ( '' !== $file_name ? $file_name : 'import.zip' );
 
         if (move_uploaded_file($file_tmp_path, $dest_file_path)) {
             $zip = new \ZipArchive;
@@ -603,7 +671,10 @@ class Import_Export
         foreach ($shortcodes as $shortcode) {
 
             // Validate the shortcode settings
-            $shortcode_settings = json_decode($shortcode['shortcode_settings'], true);
+            if (!is_array($shortcode)) continue;
+
+            $raw_settings       = $shortcode['shortcode_settings'] ?? '';
+            $shortcode_settings = is_array($raw_settings) ? $raw_settings : json_decode((string) $raw_settings, true);
             $shortcode_settings = $builder->validate_shortcode_settings($shortcode_settings);
 
             // Replace the old term IDs with the new term IDs
@@ -620,11 +691,14 @@ class Import_Export
             // $shortcode_settings['include_extra_four']   = $this->replace_with_imported_terms($shortcode_settings['include_extra_four']);
             // $shortcode_settings['include_extra_five']   = $this->replace_with_imported_terms($shortcode_settings['include_extra_five']);
 
-            // Set the new shortcode settings
-            $shortcode['shortcode_settings'] = json_encode($shortcode_settings);
-
-            // Unset the ID
-            unset($shortcode['id']);
+            // Build the row from known columns only: keys from the file must never reach the SQL.
+            $now       = current_time('mysql');
+            $shortcode = array(
+                'shortcode_name'     => sanitize_text_field($shortcode['shortcode_name'] ?? __('Untitled', 'gs-testimonial')),
+                'shortcode_settings' => wp_json_encode($shortcode_settings),
+                'created_at'         => $now,
+                'updated_at'         => $now,
+            );
 
             // Insert the shortcode
             $wpdb->insert($wpdb->prefix . 'gstm_shortcodes', $shortcode, [

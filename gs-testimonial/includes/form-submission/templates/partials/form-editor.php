@@ -2,6 +2,8 @@
 
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <div class="gsp-testimonial-form form-editor" data-tab="form-editor">

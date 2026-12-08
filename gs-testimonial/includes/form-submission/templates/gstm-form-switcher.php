@@ -2,6 +2,8 @@
 
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 // Visibility values come from the parent template scope (gstm-form-template.php).
 $gstm_switcher_fields = array(
     'gstm_title'           => array('label' => __('Testimonial Title', 'gs-testimonial'), 'icon' => 'dashicons-edit-page'),

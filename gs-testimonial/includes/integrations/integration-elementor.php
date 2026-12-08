@@ -221,7 +221,7 @@ function load_elementor_widget_class() {
                     printf( '<div class="gstm-elementor-no-shortcode" style="padding:20px;background:rgba(115, 113, 124, 0.3);color:#1a1828;font-size:18px;border-radius:4px;font-weight:500;">%s</div>', 'Solid Testimonials: ' . __('Please select a shortcode', 'gs-testimonial') );
                 }
             } else {
-                echo do_shortcode( "[gs_testimonial id={$shortcode_id}]" );
+                echo do_shortcode( sprintf( '[gs_testimonial id="%d"]', absint( $shortcode_id ) ) );
             }
 
         }

@@ -37,7 +37,8 @@ class Shortcode {
         }
         $shortcode_id = sanitize_key( $atts['id'] );
         // Preview reads unsaved settings from a transient, so it is for admins only.
-        $is_preview = !empty( $atts['preview'] ) && current_user_can( 'manage_options' );
+        // Only the builder's own preview request may read a temporary key (gstm_<random>).
+        $is_preview = !empty( $atts['preview'] ) && current_user_can( 'manage_options' ) && 0 === strpos( $shortcode_id, 'gstm_' ) && plugin()->builder->is_gstm_shortcode_preview();
         $settings = (array) $this->get_shortcode_settings( $shortcode_id, $is_preview );
         // By default force mode
         $force_asset_load = true;
@@ -262,7 +263,7 @@ class Shortcode {
         echo esc_attr( join( ' ', $container_classes ) );
         ?>"
 			data-carousel-settings='<?php 
-        echo json_encode( $carousel_settings );
+        echo esc_attr( wp_json_encode( $carousel_settings ) );
         ?>'
 		>
 
@@ -287,7 +288,7 @@ class Shortcode {
             $css = gsTestimonialAssetGenerator()->generateCustomCss( $shortcode_settings, $shortcode_id );
             if ( !empty( $css ) ) {
                 minimize_css_simple( $css );
-                echo "<style>" . $css . "</style>";
+                echo '<style>' . preg_replace( '#</style#i', '', $css ) . '</style>';
             }
             ?>
 		

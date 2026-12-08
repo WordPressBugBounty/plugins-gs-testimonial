@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 class td_gs_testimonial extends \td_block {
     
     function render($atts, $content = null) {

@@ -87,6 +87,71 @@ trait Builder_Repository
         return true;
     }
 
+    /**
+     * Clean one typography group. Every value ends up inside generated CSS.
+     *
+     * @param mixed $typography Raw typography settings.
+     * @return array
+     */
+    public function sanitize_typography( $typography ) {
+        $typography = (array) $typography;
+        $clean = array();
+        $color_re = '/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\\(\\s*[\\d.]+%?\\s*[,\\s]\\s*[\\d.]+%?\\s*[,\\s]\\s*[\\d.]+%?\\s*([,\\/]\\s*[\\d.]+%?\\s*)?\\)|[a-z]{3,30})$/i';
+        foreach ( array('color', 'hoverColor') as $key ) {
+            $value = ( isset( $typography[$key] ) && is_scalar( $typography[$key] ) ? trim( (string) $typography[$key] ) : '' );
+            if ( '' !== $value && preg_match( $color_re, $value ) ) {
+                $clean[$key] = $value;
+            }
+        }
+        $font = ( isset( $typography['fontFamily'] ) && is_scalar( $typography['fontFamily'] ) ? trim( (string) $typography['fontFamily'] ) : '' );
+        if ( '' !== $font && preg_match( '/^[A-Za-z0-9 _-]{1,80}$/', $font ) ) {
+            $clean['fontFamily'] = $font;
+        }
+        foreach ( array('size', 'lineHeight', 'letterSpacing') as $key ) {
+            if ( isset( $typography[$key] ) && is_scalar( $typography[$key] ) && is_numeric( $typography[$key] ) ) {
+                $clean[$key] = (string) (0 + $typography[$key]);
+            }
+        }
+        $lists = array(
+            'weight'     => array(
+                '100',
+                '200',
+                '300',
+                '400',
+                '500',
+                '600',
+                '700',
+                '800',
+                '900',
+                'normal',
+                'bold',
+                'bolder',
+                'lighter'
+            ),
+            'transform'  => array(
+                'none',
+                'uppercase',
+                'lowercase',
+                'capitalize',
+                'normal'
+            ),
+            'style'      => array('normal', 'italic', 'oblique'),
+            'decoration' => array(
+                'none',
+                'underline',
+                'overline',
+                'line-through'
+            ),
+        );
+        foreach ( $lists as $key => $allowed ) {
+            $value = ( isset( $typography[$key] ) && is_scalar( $typography[$key] ) ? strtolower( (string) $typography[$key] ) : '' );
+            if ( in_array( $value, $allowed, true ) ) {
+                $clean[$key] = $value;
+            }
+        }
+        return $clean;
+    }
+
     public function validate_shortcode_settings( $shortcode_settings ) {
         $shortcode_id = absint( $_GET['id'] ?? 0 );
         if ( !is_array( $shortcode_settings ) ) {
@@ -170,14 +235,43 @@ trait Builder_Repository
         $shortcode_settings['gs_average_ratings'] = sanitize_text_field( $shortcode_settings['gs_average_ratings'] );
         $shortcode_settings['gs_rating_show_distribution'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_distribution'] ?? true );
         $shortcode_settings['gs_rating_show_chips'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_chips'] ?? true );
-        $shortcode_settings['typography_title'] = (object) (array) $shortcode_settings['typography_title'];
-        $shortcode_settings['typography_testimonial'] = (object) (array) $shortcode_settings['typography_testimonial'];
-        $shortcode_settings['typography_read_more'] = (object) (array) $shortcode_settings['typography_read_more'];
-        $shortcode_settings['typography_reviewer_name'] = (object) (array) $shortcode_settings['typography_reviewer_name'];
-        $shortcode_settings['typography_designation'] = (object) (array) $shortcode_settings['typography_designation'];
-        $shortcode_settings['typography_company_name'] = (object) (array) $shortcode_settings['typography_company_name'];
-        $shortcode_settings['typography_company_email'] = (object) (array) $shortcode_settings['typography_company_email'];
-        $shortcode_settings['typography_company_phone'] = (object) (array) $shortcode_settings['typography_company_phone'];
+        foreach ( array(
+            'typography_title',
+            'typography_testimonial',
+            'typography_read_more',
+            'typography_reviewer_name',
+            'typography_designation',
+            'typography_company_name',
+            'typography_company_email',
+            'typography_company_phone'
+        ) as $typography_key ) {
+            $shortcode_settings[$typography_key] = (object) $this->sanitize_typography( $shortcode_settings[$typography_key] ?? array() );
+        }
+        // Values below end up in CSS classes, file names or query args, so keep them to safe characters.
+        foreach ( array(
+            'theme',
+            'view_type',
+            'image_style',
+            'imageMode',
+            'imageSize',
+            'border_style',
+            'carousel_navs_style',
+            'carousel_dots_style',
+            'carousel_dots_position',
+            'filters_tab_style',
+            'gs_filter_by',
+            'social_icon_style',
+            'gs_box_bg_color',
+            'filter_cat_pos'
+        ) as $slug_key ) {
+            $shortcode_settings[$slug_key] = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) (( is_scalar( $shortcode_settings[$slug_key] ?? '' ) ? $shortcode_settings[$slug_key] : '' )) );
+        }
+        // The rating filter style is used to build a template path: only the shipped styles are allowed.
+        $allowed_rats_styles = wp_list_pluck( $this->get_filters_rats_tab_styles(), 'value' );
+        $shortcode_settings['filters_rats_tab_style'] = ( in_array( $shortcode_settings['filters_rats_tab_style'], $allowed_rats_styles, true ) ? $shortcode_settings['filters_rats_tab_style'] : 'rating-temp-01' );
+        $shortcode_settings['pause_on_hover'] = wp_validate_boolean( $shortcode_settings['pause_on_hover'] );
+        $shortcode_settings['categories'] = array_values( array_filter( array_map( 'absint', (array) $shortcode_settings['categories'] ) ) );
+        $shortcode_settings['tags'] = array_values( array_filter( array_map( 'absint', (array) $shortcode_settings['tags'] ) ) );
         $shortcode_settings['gs_box_bg_color'] = sanitize_text_field( $shortcode_settings['gs_box_bg_color'] );
         $shortcode_settings['gs_box_gradient_bg'] = sanitize_text_field( $shortcode_settings['gs_box_gradient_bg'] );
         $shortcode_settings['gs_slider_move_items'] = sanitize_text_field( $shortcode_settings['gs_slider_move_items'] );

@@ -59,7 +59,7 @@ class Columns {
             $image = get_featured_image( $postId );
 
             if ( $image ) {
-                echo '<img src="' . $image . '" width="34"/>';
+                echo '<img src="' . esc_url( $image ) . '" width="34"/>';
             }
         }
 

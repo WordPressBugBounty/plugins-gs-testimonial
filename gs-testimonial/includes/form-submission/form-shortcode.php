@@ -47,6 +47,21 @@ class Form_Shortcode
 				'query_var'           => false,
 				'supports'            => array('title'),
 				'capability_type'     => 'post',
+				// Forms send emails and redirect visitors, so only administrators manage them.
+				'map_meta_cap'        => true,
+				'capabilities'        => array(
+					'create_posts'           => 'manage_options',
+					'edit_posts'             => 'manage_options',
+					'edit_others_posts'      => 'manage_options',
+					'edit_private_posts'     => 'manage_options',
+					'edit_published_posts'   => 'manage_options',
+					'publish_posts'          => 'manage_options',
+					'read_private_posts'     => 'manage_options',
+					'delete_posts'           => 'manage_options',
+					'delete_private_posts'   => 'manage_options',
+					'delete_published_posts' => 'manage_options',
+					'delete_others_posts'    => 'manage_options',
+				),
 				'labels'              => array(
 					'name'               => esc_html__('Testimonial Forms', 'gs-testimonial'),
 					'singular_name'      => esc_html__('Testimonial Form', 'gs-testimonial'),

@@ -2,6 +2,8 @@
 
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! isset( $toggle_switch ) || $toggle_switch !== 'on' ) {
 	return;
 }

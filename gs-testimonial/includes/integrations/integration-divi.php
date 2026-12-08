@@ -138,7 +138,7 @@ function divi_widget_class() {
     
             $args = wp_parse_args( $args, $defaults );
     
-            return do_shortcode( sprintf( '[gs_testimonial id="%s" /]', esc_attr($args['shortcode']) ) );
+            return do_shortcode( sprintf( '[gs_testimonial id="%d" /]', absint( $args['shortcode'] ) ) );
     
         }
     

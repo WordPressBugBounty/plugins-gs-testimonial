@@ -1,4 +1,4 @@
-<?php   namespace GSTMFORM; ?>
+<?php namespace GSTMFORM; defined( 'ABSPATH' ) || exit; ?>
 
 <div class="form-msg-container form-messages" data-tab="form-messages">
 

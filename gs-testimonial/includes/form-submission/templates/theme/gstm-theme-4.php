@@ -2,6 +2,8 @@
 
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <div id="gstm_popup_form_<?php echo esc_attr( $form_id ); ?>" class="gsp-form-wrapper-div <?php echo esc_attr( $preview_class ?? '' ); ?><?php echo ( isset( $display_mode ) && 'popup' === $display_mode ) ? ' mfp-hide' : ''; ?>">

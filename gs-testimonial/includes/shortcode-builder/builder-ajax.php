@@ -332,7 +332,8 @@ trait Builder_Ajax
         $temp_key           = isset($_POST['temp_key']) ? sanitize_key( wp_unslash( $_POST['temp_key'] ) ) : null;
         $shortcode_settings = isset($_POST['shortcode_settings']) ? wp_unslash($_POST['shortcode_settings']) : [];
 
-        if (empty($temp_key)) {
+        // Preview keys are created by the builder as gstm_<random>; never let this overwrite other transients.
+        if (empty($temp_key) || 0 !== strpos($temp_key, 'gstm_') || strlen($temp_key) > 40) {
             wp_send_json_error(__('No temp key provided', 'gs-testimonial'), 400);
         }
 
@@ -340,7 +341,7 @@ trait Builder_Ajax
             wp_send_json_error(__('No temp settings provided', 'gs-testimonial'), 400);
         }
 
-        set_transient($temp_key, $shortcode_settings, DAY_IN_SECONDS); // save the transient for 1 day
+        set_transient($temp_key, $this->validate_shortcode_settings((array) $shortcode_settings), DAY_IN_SECONDS); // save the transient for 1 day
         wp_send_json_success(__('Temp data saved', 'gs-testimonial'));
     }
 

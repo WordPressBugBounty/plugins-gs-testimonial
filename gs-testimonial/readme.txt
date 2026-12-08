@@ -5,7 +5,7 @@ Tags: testimonials, testimonial slider, customer reviews, social proof, testimon
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.3.11
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -194,77 +194,22 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 
 == Changelog ==
 
+= Version 3.4.0 - Dec 8, 2026 =
+* [Fixed]: Security fixes for the shortcode preview, settings, imports and forms.
+* [Updated]: Only administrators can manage testimonial forms.
+* [Updated]: Magnific Popup 1.2.0 and Select2 4.0.13.
+
 = Version 3.3.11 - Nov 12, 2026 =
-* [Added]: Welcome page with usage steps, FAQ and changelog, opened after activation.
-* [Added]: Redesigned Shortcodes, Preferences, Bulk Import, Demo Data, Export & Import, Sort Order, and the Help, GS Plugins Pro and GS Plugins Lite pages.
-* [Added]: Shortcodes list shows the pages that use each shortcode, with search and pagination.
-* [Added]: Go Pro page with a Free vs Pro comparison.
-* [Added]: Plugin version, and Pro or trial status, in the shortcode builder header.
-* [Added]: Upgrade prompts for Pro designs and views, popup styles, social icon styles, rating icons, image styles, Allow HTML, reverse direction, gradient backgrounds, typography and query filters. Pro options can be tried in the live preview; saving them needs Pro.
-* [Added]: Display order for the reviewers picked in the Query tab: drag to change the order.
-* [Added]: Notes for every setting in the shortcode builder.
-* [Added]: Ratings Color picker under the rating icons.
-* [Added]: Photo size guidance in the Reviewer Image box.
-* [Added]: A clear message, with next steps for site editors, when a shortcode has no testimonials to show.
-* [Added]: Bulk Import guide link; the sample CSV is on the documentation page.
-* [Added]: Reset to default for each typography setting in the shortcode builder.
-* [Added]: Demo data includes four tags, and each demo testimonial comes with categories and tags.
-* [Updated]: Public video uploads require a nonce, accept video files only, and are limited by size and rate.
-* [Updated]: Bulk import and shortcode reads require a nonce and the manage_options capability.
-* [Updated]: Form rate limiting uses the visitor IP behind Cloudflare or a private proxy.
-* [Updated]: reCAPTCHA blocks the submission when it is enabled but the secret or token is missing.
-* [Updated]: Removed debug logs from the plugin directory.
-* [Updated]: Testimonial thumbnails no longer replace the theme's own thumbnail support.
-* [Updated]: Shortcode previews and temporary shortcode lookups are limited to administrators.
-* [Updated]: Form rate limiting is on by default.
-* [Updated]: Form scripts and styles load only on pages that show a form.
-* [Updated]: Testimonial Forms is now a Pro feature. The free version shows the form builder locked.
-* [Updated]: Group order is stored in term meta instead of altering the core terms table. Existing order is migrated automatically.
-* [Updated]: Redesigned testimonial edit screen fields; Pro-only fields show as a locked preview in the free version.
-* [Updated]: Form builder scripts and styles load only on the form edit screen.
-* [Updated]: New plugin logo and admin menu icon.
-* [Updated]: Redesigned the default testimonial popup and its close button.
-* [Updated]: Upgrade links go to the pricing page with UTM tags, so each placement can be measured.
-* [Updated]: In the free version, the Testimonial Forms menu opens the locked form builder.
-* [Updated]: Shortcode builder settings show the label and field on one line on every tab, with larger tab labels.
-* [Updated]: Details Control defaults to 200 characters.
-* [Updated]: Categories in the shortcode builder follow the order set on the Sort Order page.
-* [Updated]: Demo data uses 600 × 600 reviewer photos, IT, HR and Marketing categories, and one email per reviewer.
-* [Updated]: Shortcode builder text can be translated.
-* [Updated]: Single page Style 1 and Style 2 are Pro. The free version uses the Default style, and administrators can preview the Pro styles.
-* [Updated]: New shortcodes start with 3 columns on desktop.
-* [Updated]: Freemius SDK updated to 2.13.5.
-* [Fixed]: Frontend form submissions now save the selected categories.
-* [Fixed]: A non-AJAX submission redirects after save, so a refresh does not create a duplicate.
-* [Fixed]: Shortcode update returns the real shortcode ID.
-* [Fixed]: Bulk import maps testimonial fields, ratings, categories, and tags.
-* [Fixed]: Ratings above 5 no longer break the star display on PHP 8.
-* [Fixed]: Exclude Tags filters tags instead of categories.
-* [Fixed]: Company logo uploads generate attachment metadata.
-* [Fixed]: Security: PHP object injection (CVE-2026-78527). Stored asset data is no longer unserialized into objects, and its meta key is protected from user edits.
-* [Fixed]: Import/export keeps category parents, remaps image fields, and no longer fails on missing data.
-* [Fixed]: Video recorder starts once, releases the camera, picks a supported format and shows clear errors.
-* [Fixed]: Form font family now applies to buttons, file inputs and selects.
-* [Fixed]: Warning in the shortcode builder preview on current WordPress versions.
-* [Fixed]: The demo data notice no longer shows after demo data has been imported.
-* [Fixed]: JavaScript error on the form screen when the select library is not loaded.
-* [Fixed]: X (Twitter) and Threads icons were missing when another GS plugin loaded an older Font Awesome.
-* [Fixed]: A carousel collapsed when fewer testimonials matched than its columns.
-* [Fixed]: Carousel Speed, Autoplay and Reverse Direction showed twice in the shortcode builder.
-* [Fixed]: The hand holding a heart rating icon drew incorrectly.
-* [Fixed]: Popup styles 1 to 3 and the Pro views were offered as free options.
-* [Fixed]: Empty color settings showed as black.
-* [Fixed]: Demo images were imported without image sizes on some sites, and demo photos could be skipped when older copies existed.
-* [Fixed]: The Demo Data page saved the import state under the wrong name.
-* [Fixed]: The locked form builder upgrade card lost its styles.
-* [Fixed]: The admin menu scrolled away on long shortcode builder pages.
-* [Fixed]: The "Select at least one shortcode" message showed its internal key.
-* [Fixed]: Demo testimonials were imported without their categories.
-* [Fixed]: Demo shortcodes showed only 1 star testimonials by default.
-* [Fixed]: Demo company logos were cropped on sites where another plugin resizes images.
-* [Fixed]: The testimonial edit screen was wider than the screen on phones.
-* [Fixed]: PHP warnings when a shortcode had no typography settings.
-* [Fixed]: PHP deprecation notice on the Pricing page on PHP 8.1 and later.
+* [Added]: Welcome and Go Pro pages.
+* [Added]: Shortcodes list shows where each shortcode is used.
+* [Added]: Reviewer display order, typography reset and setting notes in the builder.
+* [Added]: New demo data with categories and tags.
+* [Updated]: Redesigned admin pages, edit screen and default popup.
+* [Updated]: Pro options can be tried in the live preview.
+* [Updated]: Testimonial Forms and single page Styles 1 and 2 are now Pro.
+* [Updated]: New logo and Freemius SDK 2.13.5.
+* [Fixed]: Security fix for PHP object injection (CVE-2026-78527) and hardening for forms, uploads and imports.
+* [Fixed]: Form submissions, bulk import, import/export, X and Threads icons, carousel layout and PHP 8 warnings.
 
 = Version 3.3.10 - Mar 29, 2026 =
 * [Added]: Control for number of testimonials per slide transition.
@@ -544,6 +489,9 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 * Initial release
 
 == Upgrade Notice ==
+
+= 3.4.0 =
+Security release: fixes a cross-site scripting issue in the shortcode preview and hardens settings, imports and forms. Please update as soon as possible.
 
 = 3.3.11 =
 Fixes form submissions, bulk import, and shortcode reads. Video uploads, reCAPTCHA, and rate limiting are locked down. Please keep the plugin up to date.

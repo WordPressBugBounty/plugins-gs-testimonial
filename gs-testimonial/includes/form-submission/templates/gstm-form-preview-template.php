@@ -2,6 +2,8 @@
 
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 ?>
 
 <div class="gsp-form-wrapper-div gsp-preview-form-wrapper">

@@ -2,6 +2,8 @@
 
 namespace GSTMFORM; 
 
+defined( 'ABSPATH' ) || exit;
+
 use GSTM\Builder;
 
 $shortcode_builder = new Builder();

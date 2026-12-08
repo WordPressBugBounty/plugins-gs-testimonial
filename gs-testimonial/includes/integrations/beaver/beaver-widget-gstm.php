@@ -1,5 +1,7 @@
 <?php
 namespace GSTM;
+
+defined( 'ABSPATH' ) || exit;
 use FLBuilderModule;
 
 class Beaver extends FLBuilderModule {

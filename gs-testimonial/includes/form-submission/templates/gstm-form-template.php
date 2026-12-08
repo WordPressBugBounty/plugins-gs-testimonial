@@ -1,6 +1,8 @@
 <?php
 namespace GSTMFORM;
 
+defined( 'ABSPATH' ) || exit;
+
 $form_id         = get_the_ID();
 $raw_form_meta   = get_post_meta( $form_id, 'gstm_form_data', true );
 $saved_form_data = get_form_settings( $form_id );

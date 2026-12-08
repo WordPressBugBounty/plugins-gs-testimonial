@@ -600,11 +600,17 @@ if (!class_exists('Term_Sort')) :
 			foreach ($order as $post_id) {
 				$post_id = intval($post_id);
 
+				// Only testimonials can be reordered from this screen.
+				if ( ! $post_id || 'gs_testimonial' !== get_post_type( $post_id ) ) {
+					continue;
+				}
+
 				$update = $wpdb->update(
 					$wpdb->posts,
 					array('menu_order' => $counter),
 					array('ID' => $post_id)
 				);
+				clean_post_cache($post_id);
 				$counter++;
 			}
 

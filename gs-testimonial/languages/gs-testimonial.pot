@@ -13,11 +13,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../includes/columns.php:36, ../includes/cpt.php:54, ../includes/shortcode-builder/builder-options.php:1525, ../includes/shortcode-builder/builder-options.php:1534, ../includes/form-submission/templates/gstm-form-switcher.php:21, ../includes/form-submission/templates/partials/form-editor.php:862
+#: ../includes/columns.php:36, ../includes/cpt.php:54, ../includes/shortcode-builder/builder-options.php:1525, ../includes/shortcode-builder/builder-options.php:1534, ../includes/form-submission/templates/gstm-form-switcher.php:23, ../includes/form-submission/templates/partials/form-editor.php:864
 msgid "Reviewer Image"
 msgstr ""
 
-#: ../includes/columns.php:37, ../includes/shortcode-builder/builder-options.php:1517, ../includes/shortcode-builder/builder-options.php:1535, ../includes/form-submission/templates/gstm-form-switcher.php:9, ../includes/form-submission/templates/partials/form-editor.php:161
+#: ../includes/columns.php:37, ../includes/shortcode-builder/builder-options.php:1517, ../includes/shortcode-builder/builder-options.php:1535, ../includes/form-submission/templates/gstm-form-switcher.php:11, ../includes/form-submission/templates/partials/form-editor.php:163
 msgid "Reviewer Name"
 msgstr ""
 
@@ -25,11 +25,11 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
-#: ../includes/columns.php:39, ../includes/shortcode-builder/builder-options.php:1240, ../includes/shortcode-builder/builder-options.php:1528, ../includes/shortcode-builder/builder-options.php:1531, ../includes/shortcode-builder/builder-options.php:1564, ../includes/form-submission/templates/gstm-form-switcher.php:14, ../includes/form-submission/templates/partials/form-editor.php:437
+#: ../includes/columns.php:39, ../includes/shortcode-builder/builder-options.php:1240, ../includes/shortcode-builder/builder-options.php:1528, ../includes/shortcode-builder/builder-options.php:1531, ../includes/shortcode-builder/builder-options.php:1564, ../includes/form-submission/templates/gstm-form-switcher.php:16, ../includes/form-submission/templates/partials/form-editor.php:439
 msgid "Designation"
 msgstr ""
 
-#: ../includes/columns.php:40, ../includes/form-submission/templates/gstm-form-switcher.php:10, ../includes/form-submission/templates/partials/form-editor.php:217
+#: ../includes/columns.php:40, ../includes/form-submission/templates/gstm-form-switcher.php:12, ../includes/form-submission/templates/partials/form-editor.php:219
 msgid "Rating"
 msgstr ""
 
@@ -116,7 +116,7 @@ msgctxt "Taxonomy Singular Name"
 msgid "Testimonial Category"
 msgstr ""
 
-#: ../includes/cpt.php:158, ../includes/term-sort.php:137, ../includes/shortcode-builder/builder-options.php:1308, ../includes/form-submission/templates/gstm-form-switcher.php:20, ../includes/form-submission/templates/partials/form-editor.php:807
+#: ../includes/cpt.php:158, ../includes/term-sort.php:137, ../includes/shortcode-builder/builder-options.php:1308, ../includes/form-submission/templates/gstm-form-switcher.php:22, ../includes/form-submission/templates/partials/form-editor.php:809
 msgid "Categories"
 msgstr ""
 
@@ -255,7 +255,7 @@ msgstr ""
 msgid "This image is %1$s. A square photo of at least %2$s looks best and lines up with other reviewers."
 msgstr ""
 
-#: ../includes/import-export.php:41, ../includes/import-export.php:260, ../includes/term-sort.php:542, ../includes/term-sort.php:546, ../includes/term-sort.php:589, ../includes/term-sort.php:593, ../includes/bulk-importer/bulk-importer.php:69, ../includes/demo-data/dummy-data.php:174, ../includes/demo-data/dummy-data.php:193, ../includes/demo-data/dummy-data.php:212, ../includes/demo-data/dummy-data.php:225, ../includes/demo-data/dummy-data.php:238, ../includes/demo-data/dummy-data.php:251, ../includes/demo-data/dummy-data.php:1010, ../includes/shortcode-builder/builder-ajax.php:114, ../includes/shortcode-builder/builder-ajax.php:158, ../includes/shortcode-builder/builder-ajax.php:212, ../includes/shortcode-builder/builder-ajax.php:222, ../includes/shortcode-builder/builder-ajax.php:232, ../includes/shortcode-builder/builder-ajax.php:296, ../includes/shortcode-builder/builder-ajax.php:329, ../includes/shortcode-builder/builder-ajax.php:350, ../includes/shortcode-builder/builder-ajax.php:362, ../includes/shortcode-builder/builder-usage.php:26
+#: ../includes/import-export.php:41, ../includes/import-export.php:260, ../includes/term-sort.php:542, ../includes/term-sort.php:546, ../includes/term-sort.php:589, ../includes/term-sort.php:593, ../includes/bulk-importer/bulk-importer.php:69, ../includes/demo-data/dummy-data.php:174, ../includes/demo-data/dummy-data.php:193, ../includes/demo-data/dummy-data.php:212, ../includes/demo-data/dummy-data.php:225, ../includes/demo-data/dummy-data.php:238, ../includes/demo-data/dummy-data.php:251, ../includes/demo-data/dummy-data.php:1012, ../includes/shortcode-builder/builder-ajax.php:114, ../includes/shortcode-builder/builder-ajax.php:158, ../includes/shortcode-builder/builder-ajax.php:212, ../includes/shortcode-builder/builder-ajax.php:222, ../includes/shortcode-builder/builder-ajax.php:232, ../includes/shortcode-builder/builder-ajax.php:296, ../includes/shortcode-builder/builder-ajax.php:329, ../includes/shortcode-builder/builder-ajax.php:351, ../includes/shortcode-builder/builder-ajax.php:363, ../includes/shortcode-builder/builder-usage.php:26
 msgid "Unauthorised Request"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "Invalid file"
 msgstr ""
 
-#: ../includes/import-export.php:281, ../includes/import-export.php:564
+#: ../includes/import-export.php:281, ../includes/import-export.php:632
 msgid "Invalid file content"
 msgstr ""
 
@@ -279,12 +279,16 @@ msgstr ""
 msgid "Data imported successfully"
 msgstr ""
 
-#: ../includes/import-export.php:530
+#: ../includes/import-export.php:598
 msgid "Invalid file type"
 msgstr ""
 
-#: ../includes/import-export.php:550, ../includes/import-export.php:547
+#: ../includes/import-export.php:618, ../includes/import-export.php:615
 msgid "File upload failed"
+msgstr ""
+
+#: ../includes/import-export.php:697, ../includes/shortcode-builder/builder-ajax.php:117
+msgid "Untitled"
 msgstr ""
 
 #: ../includes/meta-fields.php:38
@@ -295,19 +299,19 @@ msgstr ""
 msgid "Reviewer Extra Information"
 msgstr ""
 
-#: ../includes/meta-fields.php:62, ../includes/shortcode-builder/builder-options.php:1516, ../includes/shortcode-builder/builder-options.php:1538, ../includes/form-submission/templates/gstm-form-switcher.php:16, ../includes/form-submission/templates/partials/form-editor.php:547
+#: ../includes/meta-fields.php:62, ../includes/shortcode-builder/builder-options.php:1516, ../includes/shortcode-builder/builder-options.php:1538, ../includes/form-submission/templates/gstm-form-switcher.php:18, ../includes/form-submission/templates/partials/form-editor.php:549
 msgid "Company Logo"
 msgstr ""
 
-#: ../includes/meta-fields.php:71, ../includes/meta-fields.php:97, ../includes/form-submission/templates/gstm-form-switcher.php:19, ../includes/form-submission/templates/partials/form-editor.php:752
+#: ../includes/meta-fields.php:71, ../includes/meta-fields.php:97, ../includes/form-submission/templates/gstm-form-switcher.php:21, ../includes/form-submission/templates/partials/form-editor.php:754
 msgid "Social Profiles"
 msgstr ""
 
-#: ../includes/meta-fields.php:145, ../includes/meta-fields.php:142, ../includes/form-submission/templates/gstm-form-preview-template.php:510, ../includes/form-submission/templates/gstm-form-preview-template.php:521, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:18, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:34
+#: ../includes/meta-fields.php:145, ../includes/meta-fields.php:142, ../includes/form-submission/templates/gstm-form-preview-template.php:512, ../includes/form-submission/templates/gstm-form-preview-template.php:523, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:18, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:34
 msgid "Select icon"
 msgstr ""
 
-#: ../includes/meta-fields.php:156, ../includes/form-submission/templates/gstm-form-preview-template.php:530, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:27, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:42
+#: ../includes/meta-fields.php:156, ../includes/form-submission/templates/gstm-form-preview-template.php:532, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:27, ../includes/form-submission/templates/partials/fields/gstm_social_profiles.php:42
 msgid "Are you sure to delete this item?"
 msgstr ""
 
@@ -367,7 +371,7 @@ msgstr ""
 msgid "Unlock social profiles"
 msgstr ""
 
-#: ../includes/meta-fields.php:274, ../includes/meta-fields.php:307, ../includes/form-submission/templates/gstm-form-preview-template.php:536
+#: ../includes/meta-fields.php:274, ../includes/meta-fields.php:307, ../includes/form-submission/templates/gstm-form-preview-template.php:538
 msgid "Add Row"
 msgstr ""
 
@@ -557,7 +561,7 @@ msgstr ""
 msgid "Invalid form."
 msgstr ""
 
-#: ../includes/form-submission/ajax-handler.php:59, ../includes/form-submission/functions.php:1104, ../includes/form-submission/hooks.php:105
+#: ../includes/form-submission/ajax-handler.php:59, ../includes/form-submission/functions.php:1105, ../includes/form-submission/hooks.php:105
 msgid "Could not save your testimonial. Please try again."
 msgstr ""
 
@@ -598,7 +602,7 @@ msgstr ""
 msgid "Video Uploaded Successfully"
 msgstr ""
 
-#: ../includes/form-submission/class-field-renderer.php:176, ../includes/form-submission/templates/gstm-form-preview-template.php:35, ../includes/form-submission/templates/gstm-form-preview-template.php:68, ../includes/form-submission/templates/gstm-form-preview-template.php:102, ../includes/form-submission/templates/gstm-form-preview-template.php:134, ../includes/form-submission/templates/gstm-form-preview-template.php:183, ../includes/form-submission/templates/gstm-form-preview-template.php:217, ../includes/form-submission/templates/gstm-form-preview-template.php:251, ../includes/form-submission/templates/gstm-form-preview-template.php:283, ../includes/form-submission/templates/gstm-form-preview-template.php:313, ../includes/form-submission/templates/gstm-form-preview-template.php:346, ../includes/form-submission/templates/gstm-form-preview-template.php:400, ../includes/form-submission/templates/gstm-form-preview-template.php:435, ../includes/form-submission/templates/gstm-form-preview-template.php:499, ../includes/form-submission/templates/gstm-form-preview-template.php:557, ../includes/form-submission/templates/gstm-form-preview-template.php:594
+#: ../includes/form-submission/class-field-renderer.php:176, ../includes/form-submission/templates/gstm-form-preview-template.php:37, ../includes/form-submission/templates/gstm-form-preview-template.php:70, ../includes/form-submission/templates/gstm-form-preview-template.php:104, ../includes/form-submission/templates/gstm-form-preview-template.php:136, ../includes/form-submission/templates/gstm-form-preview-template.php:185, ../includes/form-submission/templates/gstm-form-preview-template.php:219, ../includes/form-submission/templates/gstm-form-preview-template.php:253, ../includes/form-submission/templates/gstm-form-preview-template.php:285, ../includes/form-submission/templates/gstm-form-preview-template.php:315, ../includes/form-submission/templates/gstm-form-preview-template.php:348, ../includes/form-submission/templates/gstm-form-preview-template.php:402, ../includes/form-submission/templates/gstm-form-preview-template.php:437, ../includes/form-submission/templates/gstm-form-preview-template.php:501, ../includes/form-submission/templates/gstm-form-preview-template.php:559, ../includes/form-submission/templates/gstm-form-preview-template.php:596
 msgid "*"
 msgstr ""
 
@@ -626,11 +630,11 @@ msgstr ""
 msgid "Duplicate this form now?"
 msgstr ""
 
-#: ../includes/form-submission/form-scripts.php:87, ../includes/form-submission/form-shortcode.php:432
+#: ../includes/form-submission/form-scripts.php:87, ../includes/form-submission/form-shortcode.php:447
 msgid "Form duplicated successfully."
 msgstr ""
 
-#: ../includes/form-submission/form-scripts.php:88, ../includes/form-submission/form-shortcode.php:479
+#: ../includes/form-submission/form-scripts.php:88, ../includes/form-submission/form-shortcode.php:494
 msgid "Style settings reset successfully."
 msgstr ""
 
@@ -666,265 +670,265 @@ msgstr ""
 msgid "Generate forms for Frontend."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:51, ../includes/form-submission/form-shortcode.php:53
+#: ../includes/form-submission/form-shortcode.php:66, ../includes/form-submission/form-shortcode.php:68
 msgid "Testimonial Forms"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:52, ../includes/form-submission/form-shortcode.php:419
+#: ../includes/form-submission/form-shortcode.php:67, ../includes/form-submission/form-shortcode.php:434
 msgid "Testimonial Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:54
+#: ../includes/form-submission/form-shortcode.php:69
 msgid "Add New"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:55
+#: ../includes/form-submission/form-shortcode.php:70
 msgid "Add New Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:56, ../includes/integrations/integration-elementor.php:178, ../includes/integrations/integration-gutenberg.php:50, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder-options.php:1349
+#: ../includes/form-submission/form-shortcode.php:71, ../includes/integrations/integration-elementor.php:178, ../includes/integrations/integration-gutenberg.php:50, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder-options.php:1349
 msgid "Edit"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:57
+#: ../includes/form-submission/form-shortcode.php:72
 msgid "Form updated"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:58
+#: ../includes/form-submission/form-shortcode.php:73
 msgid "Edit Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:59
+#: ../includes/form-submission/form-shortcode.php:74
 msgid "New Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:60
+#: ../includes/form-submission/form-shortcode.php:75
 msgid "Search Forms"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:61
+#: ../includes/form-submission/form-shortcode.php:76
 msgid "No Form Found"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:62
+#: ../includes/form-submission/form-shortcode.php:77
 msgid "No Form Found in Trash"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:63
+#: ../includes/form-submission/form-shortcode.php:78
 msgid "Parent Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:74
+#: ../includes/form-submission/form-shortcode.php:89
 msgid "form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:84, ../includes/shortcode-builder/builder-options.php:1358, ../includes/form-submission/templates/gstm-form-template.php:118
+#: ../includes/form-submission/form-shortcode.php:99, ../includes/shortcode-builder/builder-options.php:1358, ../includes/form-submission/templates/gstm-form-template.php:120
 msgid "Live Preview"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:158, ../includes/form-submission/templates/gstm-form-template.php:140
+#: ../includes/form-submission/form-shortcode.php:173, ../includes/form-submission/templates/gstm-form-template.php:142
 msgid "Unlock the Testimonial Form Builder"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:159, ../includes/form-submission/templates/gstm-form-template.php:141
+#: ../includes/form-submission/form-shortcode.php:174, ../includes/form-submission/templates/gstm-form-template.php:143
 msgid "Let customers send you testimonials from a form on your site. Review and publish them in one click."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:161, ../includes/form-submission/templates/gstm-form-template.php:143
+#: ../includes/form-submission/form-shortcode.php:176, ../includes/form-submission/templates/gstm-form-template.php:145
 msgid "Drag and drop form fields"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:162, ../includes/form-submission/templates/gstm-form-template.php:144
+#: ../includes/form-submission/form-shortcode.php:177, ../includes/form-submission/templates/gstm-form-template.php:146
 msgid "Video testimonials and recording"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:163, ../includes/form-submission/templates/gstm-form-template.php:145
+#: ../includes/form-submission/form-shortcode.php:178, ../includes/form-submission/templates/gstm-form-template.php:147
 msgid "Ready-made themes and styling"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:164, ../includes/form-submission/templates/gstm-form-template.php:146
+#: ../includes/form-submission/form-shortcode.php:179, ../includes/form-submission/templates/gstm-form-template.php:148
 msgid "Email notifications and approval"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:165, ../includes/form-submission/templates/gstm-form-template.php:147
+#: ../includes/form-submission/form-shortcode.php:180, ../includes/form-submission/templates/gstm-form-template.php:149
 msgid "reCAPTCHA and spam protection"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:167, ../includes/shortcode-builder/builder-options.php:1219, ../includes/shortcode-builder/builder-options.php:1490, ../includes/form-submission/templates/gstm-form-template.php:149
+#: ../includes/form-submission/form-shortcode.php:182, ../includes/shortcode-builder/builder-options.php:1219, ../includes/shortcode-builder/builder-options.php:1490, ../includes/form-submission/templates/gstm-form-template.php:151
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:168
+#: ../includes/form-submission/form-shortcode.php:183
 msgid "Look inside the form builder"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:294, ../includes/form-submission/form-shortcode.php:358, ../includes/form-submission/form-shortcode.php:397, ../includes/form-submission/form-shortcode.php:445
+#: ../includes/form-submission/form-shortcode.php:309, ../includes/form-submission/form-shortcode.php:373, ../includes/form-submission/form-shortcode.php:412, ../includes/form-submission/form-shortcode.php:460
 msgid "The Testimonial Form Builder is a Pro feature. Please upgrade to use it."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:302, ../includes/form-submission/form-shortcode.php:366, ../includes/form-submission/form-shortcode.php:404, ../includes/form-submission/form-shortcode.php:452
+#: ../includes/form-submission/form-shortcode.php:317, ../includes/form-submission/form-shortcode.php:381, ../includes/form-submission/form-shortcode.php:419, ../includes/form-submission/form-shortcode.php:467
 msgid "Invalid testimonial form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:308, ../includes/form-submission/form-shortcode.php:372, ../includes/form-submission/form-shortcode.php:408, ../includes/form-submission/form-shortcode.php:456
+#: ../includes/form-submission/form-shortcode.php:323, ../includes/form-submission/form-shortcode.php:387, ../includes/form-submission/form-shortcode.php:423, ../includes/form-submission/form-shortcode.php:471
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:314
+#: ../includes/form-submission/form-shortcode.php:329
 msgid "You do not have permission to edit this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:339, ../includes/form-submission/templates/gstm-form-template.php:21, ../includes/form-submission/templates/partials/form-status.php:32
+#: ../includes/form-submission/form-shortcode.php:354, ../includes/form-submission/templates/gstm-form-template.php:23, ../includes/form-submission/templates/partials/form-status.php:32
 msgid "Draft"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:342
+#: ../includes/form-submission/form-shortcode.php:357
 msgid "Form settings saved successfully."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:378
+#: ../includes/form-submission/form-shortcode.php:393
 msgid "You do not have permission to preview this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:386
+#: ../includes/form-submission/form-shortcode.php:401
 msgid "Preview updated from unsaved changes."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:412
+#: ../includes/form-submission/form-shortcode.php:427
 msgid "You do not have permission to duplicate this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:419
+#: ../includes/form-submission/form-shortcode.php:434
 msgid "%s Copy"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:423
+#: ../includes/form-submission/form-shortcode.php:438
 msgid "Could not duplicate the form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:460
+#: ../includes/form-submission/form-shortcode.php:475
 msgid "You do not have permission to reset this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:500, ../includes/form-submission/form-shortcode.php:610
+#: ../includes/form-submission/form-shortcode.php:515, ../includes/form-submission/form-shortcode.php:625
 msgid "Please select a theme under Form Styles → Select Theme to see the live preview."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:519
+#: ../includes/form-submission/form-shortcode.php:534
 msgid "The selected form theme could not be loaded."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:530, ../includes/form-submission/templates/partials/form-status.php:26
+#: ../includes/form-submission/form-shortcode.php:545, ../includes/form-submission/templates/partials/form-status.php:26
 msgid "Testimonial Status"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:531, ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder-options.php:1342
+#: ../includes/form-submission/form-shortcode.php:546, ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder-options.php:1342
 msgid "Shortcode"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:532, ../includes/shortcode-builder/builder-options.php:862
+#: ../includes/form-submission/form-shortcode.php:547, ../includes/shortcode-builder/builder-options.php:862
 msgid "Date"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:630
+#: ../includes/form-submission/form-shortcode.php:645
 msgid "To display the Testimonial Form, copy and paste this shortcode.<br><br>"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:632
+#: ../includes/form-submission/form-shortcode.php:647
 msgid "copy"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:643
+#: ../includes/form-submission/form-shortcode.php:658
 msgid "Testimonial Forms is a Pro feature. Upgrade to Pro to show this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:656
+#: ../includes/form-submission/form-shortcode.php:671
 msgid "This testimonial form is not published, so visitors cannot see it."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:665, ../includes/form-submission/functions.php:1282
+#: ../includes/form-submission/functions.php:666, ../includes/form-submission/functions.php:1283
 msgid "Thank you for your submission."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:685
+#: ../includes/form-submission/functions.php:686
 msgid "Spam protection check failed. Please refresh and try again."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:704
+#: ../includes/form-submission/functions.php:705
 msgid "Unable to reach reCAPTCHA server."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:714
+#: ../includes/form-submission/functions.php:715
 msgid "Spam detected by reCAPTCHA. Submission blocked."
 msgstr ""
 
 #. translators: %d: minutes
-#: ../includes/form-submission/functions.php:732
+#: ../includes/form-submission/functions.php:733
 msgid "Too many submissions. Please try again after %d minutes."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:756
+#: ../includes/form-submission/functions.php:757
 msgid "The uploaded file is not valid."
 msgstr ""
 
 #. translators: 1: file name, 2: max MB
-#: ../includes/form-submission/functions.php:765
+#: ../includes/form-submission/functions.php:766
 msgid "File \"%1$s\" is too large. Max allowed size is %2$sMB."
 msgstr ""
 
 #. translators: 1: extension, 2: allowed list
-#: ../includes/form-submission/functions.php:779
+#: ../includes/form-submission/functions.php:780
 msgid "File type \"%1$s\" is not allowed. Allowed types: %2$s."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:801
+#: ../includes/form-submission/functions.php:802
 msgid "Please agree to publish the testimonial on the website."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:895
+#: ../includes/form-submission/functions.php:896
 msgid "This field"
 msgstr ""
 
 #. translators: %s: field label
-#: ../includes/form-submission/functions.php:914
+#: ../includes/form-submission/functions.php:915
 msgid "%s is required."
 msgstr ""
 
 #. translators: %s: field label
-#: ../includes/form-submission/functions.php:921
+#: ../includes/form-submission/functions.php:922
 msgid "%s is too long."
 msgstr ""
 
 #. translators: %s: field label
-#: ../includes/form-submission/functions.php:926
+#: ../includes/form-submission/functions.php:927
 msgid "%s is not a valid email address."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:941
+#: ../includes/form-submission/functions.php:942
 msgid "Please fill in the form before submitting."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1312, ../includes/shortcode-builder/builder-options.php:354, ../includes/shortcode-builder/builder-options.php:541, ../includes/shortcode-builder/builder-options.php:602, ../includes/shortcode-builder/builder-options.php:796, ../includes/shortcode-builder/builder-options.php:992, ../includes/shortcode-builder/builder-options.php:1018, ../includes/shortcode-builder/builder-options.php:1214, ../includes/shortcode-builder/builder-options.php:1408, ../includes/form-submission/templates/partials/form-styles.php:88
+#: ../includes/form-submission/functions.php:1313, ../includes/shortcode-builder/builder-options.php:354, ../includes/shortcode-builder/builder-options.php:541, ../includes/shortcode-builder/builder-options.php:602, ../includes/shortcode-builder/builder-options.php:796, ../includes/shortcode-builder/builder-options.php:992, ../includes/shortcode-builder/builder-options.php:1018, ../includes/shortcode-builder/builder-options.php:1214, ../includes/shortcode-builder/builder-options.php:1408, ../includes/form-submission/templates/partials/form-styles.php:90
 msgid "Default"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1313, ../includes/form-submission/templates/partials/form-styles.php:93
+#: ../includes/form-submission/functions.php:1314, ../includes/form-submission/templates/partials/form-styles.php:95
 msgid "Theme 1"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1314, ../includes/form-submission/templates/partials/form-styles.php:98
+#: ../includes/form-submission/functions.php:1315, ../includes/form-submission/templates/partials/form-styles.php:100
 msgid "Theme 2"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1315, ../includes/form-submission/templates/partials/form-styles.php:103
+#: ../includes/form-submission/functions.php:1316, ../includes/form-submission/templates/partials/form-styles.php:105
 msgid "Theme 3"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1316, ../includes/form-submission/templates/partials/form-styles.php:108
+#: ../includes/form-submission/functions.php:1317, ../includes/form-submission/templates/partials/form-styles.php:110
 msgid "Theme 4"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1317, ../includes/form-submission/templates/partials/form-styles.php:113
+#: ../includes/form-submission/functions.php:1318, ../includes/form-submission/templates/partials/form-styles.php:115
 msgid "Theme 5"
 msgstr ""
 
@@ -980,12 +984,8 @@ msgstr ""
 msgid "Testimonial Shortcodes"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-admin.php:18, ../includes/shortcode-builder/builder-options.php:1341, ../includes/shortcode-builder/page.php:6
+#: ../includes/shortcode-builder/builder-admin.php:18, ../includes/shortcode-builder/builder-options.php:1341, ../includes/shortcode-builder/page.php:8
 msgid "Shortcodes"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder-ajax.php:117
-msgid "Untitled"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-ajax.php:121
@@ -1012,7 +1012,7 @@ msgstr ""
 msgid "Shortcode cloned successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:238, ../includes/shortcode-builder/builder-repository.php:442
+#: ../includes/shortcode-builder/builder-ajax.php:238, ../includes/shortcode-builder/builder-repository.php:498
 msgid "Shortcode ID missing"
 msgstr ""
 
@@ -1038,27 +1038,27 @@ msgid_plural "Shortcodes have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:336
+#: ../includes/shortcode-builder/builder-ajax.php:337
 msgid "No temp key provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:340
+#: ../includes/shortcode-builder/builder-ajax.php:341
 msgid "No temp settings provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:344
+#: ../includes/shortcode-builder/builder-ajax.php:345
 msgid "Temp data saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:366
+#: ../includes/shortcode-builder/builder-ajax.php:367
 msgid "No preferences provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:386
+#: ../includes/shortcode-builder/builder-ajax.php:387
 msgid "Shortcode Preview"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:142, ../includes/shortcode-builder/builder-options.php:1417, ../includes/shortcode-builder/builder-options.php:1422, ../includes/form-submission/templates/partials/form-styles.php:226
+#: ../includes/shortcode-builder/builder-options.php:142, ../includes/shortcode-builder/builder-options.php:1417, ../includes/shortcode-builder/builder-options.php:1422, ../includes/form-submission/templates/partials/form-styles.php:228
 msgid "BG Color"
 msgstr ""
 
@@ -1363,7 +1363,7 @@ msgstr ""
 msgid "Single Page"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:579, ../includes/form-submission/templates/partials/form-styles.php:371
+#: ../includes/shortcode-builder/builder-options.php:579, ../includes/form-submission/templates/partials/form-styles.php:373
 msgid "None"
 msgstr ""
 
@@ -1471,7 +1471,7 @@ msgstr ""
 msgid "Circle"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:811, ../includes/form-submission/templates/partials/form-styles.php:231, ../includes/form-submission/templates/partials/form-styles.php:345
+#: ../includes/shortcode-builder/builder-options.php:811, ../includes/form-submission/templates/partials/form-styles.php:233, ../includes/form-submission/templates/partials/form-styles.php:347
 msgid "Radius"
 msgstr ""
 
@@ -1523,15 +1523,15 @@ msgstr ""
 msgid "Always Gray"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:955, ../includes/shortcode-builder/builder-options.php:973, ../includes/form-submission/templates/partials/form-styles.php:421, ../includes/form-submission/templates/partials/form-styles.php:460
+#: ../includes/shortcode-builder/builder-options.php:955, ../includes/shortcode-builder/builder-options.php:973, ../includes/form-submission/templates/partials/form-styles.php:423, ../includes/form-submission/templates/partials/form-styles.php:462
 msgid "Left"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:959, ../includes/shortcode-builder/builder-options.php:977, ../includes/form-submission/templates/partials/form-styles.php:426
+#: ../includes/shortcode-builder/builder-options.php:959, ../includes/shortcode-builder/builder-options.php:977, ../includes/form-submission/templates/partials/form-styles.php:428
 msgid "Center"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:963, ../includes/shortcode-builder/builder-options.php:981, ../includes/form-submission/templates/partials/form-styles.php:431, ../includes/form-submission/templates/partials/form-styles.php:450
+#: ../includes/shortcode-builder/builder-options.php:963, ../includes/shortcode-builder/builder-options.php:981, ../includes/form-submission/templates/partials/form-styles.php:433, ../includes/form-submission/templates/partials/form-styles.php:452
 msgid "Right"
 msgstr ""
 
@@ -1547,7 +1547,7 @@ msgstr ""
 msgid "Style Three"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1044, ../includes/form-submission/templates/partials/form-messages.php:142, ../includes/form-submission/templates/partials/form-styles.php:46, ../includes/form-submission/templates/partials/form-styles.php:455
+#: ../includes/shortcode-builder/builder-options.php:1044, ../includes/form-submission/templates/partials/form-messages.php:142, ../includes/form-submission/templates/partials/form-styles.php:48, ../includes/form-submission/templates/partials/form-styles.php:457
 msgid "Bottom"
 msgstr ""
 
@@ -1627,7 +1627,7 @@ msgstr ""
 msgid "Hand"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1165, ../includes/shortcode-builder/page.php:52, ../includes/welcome/view.php:110
+#: ../includes/shortcode-builder/builder-options.php:1165, ../includes/shortcode-builder/page.php:54, ../includes/welcome/view.php:110
 msgid "Pro"
 msgstr ""
 
@@ -1871,11 +1871,11 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1228, ../includes/shortcode-builder/builder-options.php:1415, ../includes/shortcode-builder/builder-options.php:1421, ../includes/form-submission/templates/partials/form-styles.php:221, ../includes/form-submission/templates/partials/form-styles.php:246, ../includes/form-submission/templates/partials/form-styles.php:276, ../includes/form-submission/templates/partials/form-styles.php:340, ../includes/form-submission/templates/partials/form-styles.php:405
+#: ../includes/shortcode-builder/builder-options.php:1228, ../includes/shortcode-builder/builder-options.php:1415, ../includes/shortcode-builder/builder-options.php:1421, ../includes/form-submission/templates/partials/form-styles.php:223, ../includes/form-submission/templates/partials/form-styles.php:248, ../includes/form-submission/templates/partials/form-styles.php:278, ../includes/form-submission/templates/partials/form-styles.php:342, ../includes/form-submission/templates/partials/form-styles.php:407
 msgid "Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1229, ../includes/shortcode-builder/builder-options.php:1416, ../includes/form-submission/templates/partials/form-styles.php:251, ../includes/form-submission/templates/partials/form-styles.php:281
+#: ../includes/shortcode-builder/builder-options.php:1229, ../includes/shortcode-builder/builder-options.php:1416, ../includes/form-submission/templates/partials/form-styles.php:253, ../includes/form-submission/templates/partials/form-styles.php:283
 msgid "Hover Color"
 msgstr ""
 
@@ -1887,7 +1887,7 @@ msgstr ""
 msgid "Transform"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1232, ../includes/shortcode-builder/builder-options.php:1354, ../includes/shortcode-builder/builder-options.php:1367, ../includes/form-submission/templates/partials/form-styles.php:214, ../includes/form-submission/templates/partials/form-styles.php:333
+#: ../includes/shortcode-builder/builder-options.php:1232, ../includes/shortcode-builder/builder-options.php:1354, ../includes/shortcode-builder/builder-options.php:1367, ../includes/form-submission/templates/partials/form-styles.php:216, ../includes/form-submission/templates/partials/form-styles.php:335
 msgid "Style"
 msgstr ""
 
@@ -1915,7 +1915,7 @@ msgstr ""
 msgid "Reviewer"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1241, ../includes/shortcode-builder/builder-options.php:1540, ../includes/form-submission/templates/gstm-form-switcher.php:11, ../includes/form-submission/templates/partials/form-editor.php:272
+#: ../includes/shortcode-builder/builder-options.php:1241, ../includes/shortcode-builder/builder-options.php:1540, ../includes/form-submission/templates/gstm-form-switcher.php:13, ../includes/form-submission/templates/partials/form-editor.php:274
 msgid "Email"
 msgstr ""
 
@@ -2195,7 +2195,7 @@ msgstr ""
 msgid "Select specific authors to hide that specific authors testimonials."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1322, ../includes/shortcode-builder/page.php:14
+#: ../includes/shortcode-builder/builder-options.php:1322, ../includes/shortcode-builder/page.php:16
 msgid "Preferences"
 msgstr ""
 
@@ -2323,7 +2323,7 @@ msgstr ""
 msgid "Copy Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1365, ../includes/form-submission/templates/gstm-form-template.php:46
+#: ../includes/shortcode-builder/builder-options.php:1365, ../includes/form-submission/templates/gstm-form-template.php:48
 msgid "Copy"
 msgstr ""
 
@@ -2343,7 +2343,7 @@ msgstr ""
 msgid "Save Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1373, ../includes/shortcode-builder/page.php:73
+#: ../includes/shortcode-builder/builder-options.php:1373, ../includes/shortcode-builder/page.php:75
 msgid "Back To WP"
 msgstr ""
 
@@ -2606,7 +2606,7 @@ msgstr ""
 msgid "Plain CSS only. It is added with the plugin styles on every page that shows a testimonial shortcode."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1471, ../includes/shortcode-builder/page.php:18
+#: ../includes/shortcode-builder/builder-options.php:1471, ../includes/shortcode-builder/page.php:20
 msgid "Bulk Import"
 msgstr ""
 
@@ -2759,11 +2759,11 @@ msgstr ""
 msgid "Mobile"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1521, ../includes/shortcode-builder/builder-options.php:1541, ../includes/form-submission/templates/gstm-form-switcher.php:12, ../includes/form-submission/templates/partials/form-editor.php:327
+#: ../includes/shortcode-builder/builder-options.php:1521, ../includes/shortcode-builder/builder-options.php:1541, ../includes/form-submission/templates/gstm-form-switcher.php:14, ../includes/form-submission/templates/partials/form-editor.php:329
 msgid "Address"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1522, ../includes/form-submission/templates/partials/form-editor.php:602
+#: ../includes/shortcode-builder/builder-options.php:1522, ../includes/form-submission/templates/partials/form-editor.php:604
 msgid "Website URL"
 msgstr ""
 
@@ -2775,7 +2775,7 @@ msgstr ""
 msgid "Social Icons"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1526, ../includes/shortcode-builder/builder-options.php:1537, ../includes/form-submission/templates/gstm-form-switcher.php:15, ../includes/form-submission/templates/partials/form-editor.php:492
+#: ../includes/shortcode-builder/builder-options.php:1526, ../includes/shortcode-builder/builder-options.php:1537, ../includes/form-submission/templates/gstm-form-switcher.php:17, ../includes/form-submission/templates/partials/form-editor.php:494
 msgid "Company Name"
 msgstr ""
 
@@ -2915,7 +2915,7 @@ msgstr ""
 msgid "Preference saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-repository.php:470
+#: ../includes/shortcode-builder/builder-repository.php:526
 msgid "No shortcode found"
 msgstr ""
 
@@ -2923,39 +2923,39 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:10
+#: ../includes/shortcode-builder/page.php:12
 msgid "Create New"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:22
+#: ../includes/shortcode-builder/page.php:24
 msgid "Demo Data"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:26
+#: ../includes/shortcode-builder/page.php:28
 msgid "Export & Import"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:33, ../includes/welcome/welcome.php:51, ../includes/welcome/welcome.php:52
+#: ../includes/shortcode-builder/page.php:35, ../includes/welcome/welcome.php:51, ../includes/welcome/welcome.php:52
 msgid "Go Pro"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:47
+#: ../includes/shortcode-builder/page.php:49
 msgid "Solid Testimonials Logo"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:50, ../includes/welcome/view.php:108
+#: ../includes/shortcode-builder/page.php:52, ../includes/welcome/view.php:108
 msgid "Pro trial"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:99, ../includes/shortcode-builder/page.php:102
+#: ../includes/shortcode-builder/page.php:101, ../includes/shortcode-builder/page.php:104
 msgid "WP Menu"
 msgstr ""
 
-#: ../includes/shortcode-builder/preview.php:65
+#: ../includes/shortcode-builder/preview.php:66
 msgid "Something went wrong!"
 msgstr ""
 
-#: ../includes/shortcode-builder/preview.php:66
+#: ../includes/shortcode-builder/preview.php:67
 msgid "Data not found for preview, probably it's a bug, contact with plugin author"
 msgstr ""
 
@@ -3332,191 +3332,191 @@ msgstr ""
 msgid "Welcome"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:372, ../includes/form-submission/templates/gstm-form-preview-template.php:365, ../includes/form-submission/templates/partials/fields/gstm_company_logo.php:27, ../includes/form-submission/templates/partials/fields/gstm_company_logo.php:22
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:374, ../includes/form-submission/templates/gstm-form-preview-template.php:367, ../includes/form-submission/templates/partials/fields/gstm_company_logo.php:27, ../includes/form-submission/templates/partials/fields/gstm_company_logo.php:22
 msgid "Remove Logo"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:464, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:34
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:466, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:34
 msgid "Record Preview"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:468, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:37
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:470, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:37
 msgid "Stop Recording"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:470, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:38
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:472, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:38
 msgid "Upload Video"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:478, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:47
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:480, ../includes/form-submission/templates/partials/fields/gstm_video_url.php:47
 msgid "Start Recording"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:620, ../includes/form-submission/templates/partials/fields/gstm_image.php:27
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:622, ../includes/form-submission/templates/partials/fields/gstm_image.php:27
 msgid "Remove Image"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-preview-template.php:613, ../includes/form-submission/templates/partials/fields/gstm_image.php:22
+#: ../includes/form-submission/templates/gstm-form-preview-template.php:615, ../includes/form-submission/templates/partials/fields/gstm_image.php:22
 msgid "Remove image"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:7, ../includes/form-submission/templates/partials/form-editor.php:50
+#: ../includes/form-submission/templates/gstm-form-switcher.php:9, ../includes/form-submission/templates/partials/form-editor.php:52
 msgid "Testimonial Title"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:8, ../includes/form-submission/templates/partials/form-editor.php:106
+#: ../includes/form-submission/templates/gstm-form-switcher.php:10, ../includes/form-submission/templates/partials/form-editor.php:108
 msgid "Testimonial Content"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:13
+#: ../includes/form-submission/templates/gstm-form-switcher.php:15
 msgid "Phone"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:17
+#: ../includes/form-submission/templates/gstm-form-switcher.php:19
 msgid "Company URL"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:18, ../includes/form-submission/templates/partials/form-editor.php:657
+#: ../includes/form-submission/templates/gstm-form-switcher.php:20, ../includes/form-submission/templates/partials/form-editor.php:659
 msgid "Video URL"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:28
+#: ../includes/form-submission/templates/gstm-form-switcher.php:30
 msgid "Field visibility"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:29
+#: ../includes/form-submission/templates/gstm-form-switcher.php:31
 msgid "Choose fields for this form"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:30
+#: ../includes/form-submission/templates/gstm-form-switcher.php:32
 msgid "Enable, disable, and then drag the field cards below to control the frontend form order."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-switcher.php:43
+#: ../includes/form-submission/templates/gstm-form-switcher.php:45
 msgid "enabled"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:33
+#: ../includes/form-submission/templates/gstm-form-template.php:35
 msgid "Testimonial Form Builder"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:34
+#: ../includes/form-submission/templates/gstm-form-template.php:36
 msgid "Design the frontend submission form, control fields, messages, security, and visual style from one clean panel."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:43
+#: ../includes/form-submission/templates/gstm-form-template.php:45
 msgid "Click to copy shortcode"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:58
+#: ../includes/form-submission/templates/gstm-form-template.php:60
 msgid "Builder Menu"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:60
+#: ../includes/form-submission/templates/gstm-form-template.php:62
 msgid "Form builder sections"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:63
+#: ../includes/form-submission/templates/gstm-form-template.php:65
 msgid "Fields"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:64
+#: ../includes/form-submission/templates/gstm-form-template.php:66
 msgid "Labels, order, width"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:68, ../includes/form-submission/templates/partials/form-styles.php:16
+#: ../includes/form-submission/templates/gstm-form-template.php:70, ../includes/form-submission/templates/partials/form-styles.php:18
 msgid "Appearance"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:69
+#: ../includes/form-submission/templates/gstm-form-template.php:71
 msgid "Theme, colors, spacing"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:73, ../includes/form-submission/templates/partials/form-messages.php:7
+#: ../includes/form-submission/templates/gstm-form-template.php:75, ../includes/form-submission/templates/partials/form-messages.php:7
 msgid "Messages"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:74
+#: ../includes/form-submission/templates/gstm-form-template.php:76
 msgid "Labels, redirect, success"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:78, ../includes/form-submission/templates/partials/form-status.php:7
+#: ../includes/form-submission/templates/gstm-form-template.php:80, ../includes/form-submission/templates/partials/form-status.php:7
 msgid "Notifications"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:79
+#: ../includes/form-submission/templates/gstm-form-template.php:81
 msgid "Status and emails"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:83, ../includes/form-submission/templates/partials/form-spam.php:7
+#: ../includes/form-submission/templates/gstm-form-template.php:85, ../includes/form-submission/templates/partials/form-spam.php:7
 msgid "Security"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:84
+#: ../includes/form-submission/templates/gstm-form-template.php:86
 msgid "reCAPTCHA, limits, uploads"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:91
+#: ../includes/form-submission/templates/gstm-form-template.php:93
 msgid "Quick tip"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:92
+#: ../includes/form-submission/templates/gstm-form-template.php:94
 msgid "Drag fields to reorder. Enable fields, edit labels, and keep the live preview open while designing."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:101
+#: ../includes/form-submission/templates/gstm-form-template.php:103
 msgid "You have unsaved changes."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:102
+#: ../includes/form-submission/templates/gstm-form-template.php:104
 msgid "Save Now"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:114
+#: ../includes/form-submission/templates/gstm-form-template.php:116
 msgid "Live form preview"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:115
+#: ../includes/form-submission/templates/gstm-form-template.php:117
 msgid "Close preview"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:119
+#: ../includes/form-submission/templates/gstm-form-template.php:121
 msgid "Frontend form preview"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:120
+#: ../includes/form-submission/templates/gstm-form-template.php:122
 msgid "Preview updates after saving the form."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:122
+#: ../includes/form-submission/templates/gstm-form-template.php:124
 msgid "Preview device size"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:131
+#: ../includes/form-submission/templates/gstm-form-template.php:133
 msgid "Loading preview..."
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:156
+#: ../includes/form-submission/templates/gstm-form-template.php:158
 msgid "Form actions"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:159
+#: ../includes/form-submission/templates/gstm-form-template.php:161
 msgid "Unsaved"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:163
+#: ../includes/form-submission/templates/gstm-form-template.php:165
 msgid "Preview"
 msgstr ""
 
-#: ../includes/form-submission/templates/gstm-form-template.php:167
+#: ../includes/form-submission/templates/gstm-form-template.php:169
 msgid "Save Changes"
 msgstr ""
 
-#: ../includes/integrations/beaver/beaver-widget-gstm.php:12
+#: ../includes/integrations/beaver/beaver-widget-gstm.php:14
 msgid "GS Plugins"
 msgstr ""
 
-#: ../includes/integrations/beaver/beaver-widget-gstm.php:13
+#: ../includes/integrations/beaver/beaver-widget-gstm.php:15
 msgid "Basic"
 msgstr ""
 
@@ -3524,59 +3524,59 @@ msgstr ""
 msgid "I agree to publish the testimonial on the website."
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:33
+#: ../includes/form-submission/templates/partials/form-editor.php:35
 msgid "Field settings"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:34
+#: ../includes/form-submission/templates/partials/form-editor.php:36
 msgid "Edit labels, placeholders, requirements, and width"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:36
+#: ../includes/form-submission/templates/partials/form-editor.php:38
 msgid "Drag to reorder"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:57, ../includes/form-submission/templates/partials/form-editor.php:113, ../includes/form-submission/templates/partials/form-editor.php:168, ../includes/form-submission/templates/partials/form-editor.php:224, ../includes/form-submission/templates/partials/form-editor.php:279, ../includes/form-submission/templates/partials/form-editor.php:334, ../includes/form-submission/templates/partials/form-editor.php:389, ../includes/form-submission/templates/partials/form-editor.php:444, ../includes/form-submission/templates/partials/form-editor.php:499, ../includes/form-submission/templates/partials/form-editor.php:554, ../includes/form-submission/templates/partials/form-editor.php:609, ../includes/form-submission/templates/partials/form-editor.php:680, ../includes/form-submission/templates/partials/form-editor.php:700, ../includes/form-submission/templates/partials/form-editor.php:759, ../includes/form-submission/templates/partials/form-editor.php:814, ../includes/form-submission/templates/partials/form-editor.php:869
+#: ../includes/form-submission/templates/partials/form-editor.php:59, ../includes/form-submission/templates/partials/form-editor.php:115, ../includes/form-submission/templates/partials/form-editor.php:170, ../includes/form-submission/templates/partials/form-editor.php:226, ../includes/form-submission/templates/partials/form-editor.php:281, ../includes/form-submission/templates/partials/form-editor.php:336, ../includes/form-submission/templates/partials/form-editor.php:391, ../includes/form-submission/templates/partials/form-editor.php:446, ../includes/form-submission/templates/partials/form-editor.php:501, ../includes/form-submission/templates/partials/form-editor.php:556, ../includes/form-submission/templates/partials/form-editor.php:611, ../includes/form-submission/templates/partials/form-editor.php:682, ../includes/form-submission/templates/partials/form-editor.php:702, ../includes/form-submission/templates/partials/form-editor.php:761, ../includes/form-submission/templates/partials/form-editor.php:816, ../includes/form-submission/templates/partials/form-editor.php:871
 msgid "Label: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:62, ../includes/form-submission/templates/partials/form-editor.php:118, ../includes/form-submission/templates/partials/form-editor.php:173, ../includes/form-submission/templates/partials/form-editor.php:229, ../includes/form-submission/templates/partials/form-editor.php:284, ../includes/form-submission/templates/partials/form-editor.php:339, ../includes/form-submission/templates/partials/form-editor.php:394, ../includes/form-submission/templates/partials/form-editor.php:449, ../includes/form-submission/templates/partials/form-editor.php:504, ../includes/form-submission/templates/partials/form-editor.php:559, ../includes/form-submission/templates/partials/form-editor.php:614, ../includes/form-submission/templates/partials/form-editor.php:705, ../includes/form-submission/templates/partials/form-editor.php:764, ../includes/form-submission/templates/partials/form-editor.php:819, ../includes/form-submission/templates/partials/form-editor.php:874
+#: ../includes/form-submission/templates/partials/form-editor.php:64, ../includes/form-submission/templates/partials/form-editor.php:120, ../includes/form-submission/templates/partials/form-editor.php:175, ../includes/form-submission/templates/partials/form-editor.php:231, ../includes/form-submission/templates/partials/form-editor.php:286, ../includes/form-submission/templates/partials/form-editor.php:341, ../includes/form-submission/templates/partials/form-editor.php:396, ../includes/form-submission/templates/partials/form-editor.php:451, ../includes/form-submission/templates/partials/form-editor.php:506, ../includes/form-submission/templates/partials/form-editor.php:561, ../includes/form-submission/templates/partials/form-editor.php:616, ../includes/form-submission/templates/partials/form-editor.php:707, ../includes/form-submission/templates/partials/form-editor.php:766, ../includes/form-submission/templates/partials/form-editor.php:821, ../includes/form-submission/templates/partials/form-editor.php:876
 msgid "Placeholder: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:67, ../includes/form-submission/templates/partials/form-editor.php:123, ../includes/form-submission/templates/partials/form-editor.php:178, ../includes/form-submission/templates/partials/form-editor.php:234, ../includes/form-submission/templates/partials/form-editor.php:289, ../includes/form-submission/templates/partials/form-editor.php:344, ../includes/form-submission/templates/partials/form-editor.php:399, ../includes/form-submission/templates/partials/form-editor.php:454, ../includes/form-submission/templates/partials/form-editor.php:509, ../includes/form-submission/templates/partials/form-editor.php:564, ../includes/form-submission/templates/partials/form-editor.php:619, ../includes/form-submission/templates/partials/form-editor.php:710, ../includes/form-submission/templates/partials/form-editor.php:769, ../includes/form-submission/templates/partials/form-editor.php:824, ../includes/form-submission/templates/partials/form-editor.php:879
+#: ../includes/form-submission/templates/partials/form-editor.php:69, ../includes/form-submission/templates/partials/form-editor.php:125, ../includes/form-submission/templates/partials/form-editor.php:180, ../includes/form-submission/templates/partials/form-editor.php:236, ../includes/form-submission/templates/partials/form-editor.php:291, ../includes/form-submission/templates/partials/form-editor.php:346, ../includes/form-submission/templates/partials/form-editor.php:401, ../includes/form-submission/templates/partials/form-editor.php:456, ../includes/form-submission/templates/partials/form-editor.php:511, ../includes/form-submission/templates/partials/form-editor.php:566, ../includes/form-submission/templates/partials/form-editor.php:621, ../includes/form-submission/templates/partials/form-editor.php:712, ../includes/form-submission/templates/partials/form-editor.php:771, ../includes/form-submission/templates/partials/form-editor.php:826, ../includes/form-submission/templates/partials/form-editor.php:881
 msgid "Before: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:72, ../includes/form-submission/templates/partials/form-editor.php:128, ../includes/form-submission/templates/partials/form-editor.php:183, ../includes/form-submission/templates/partials/form-editor.php:239, ../includes/form-submission/templates/partials/form-editor.php:294, ../includes/form-submission/templates/partials/form-editor.php:349, ../includes/form-submission/templates/partials/form-editor.php:404, ../includes/form-submission/templates/partials/form-editor.php:459, ../includes/form-submission/templates/partials/form-editor.php:514, ../includes/form-submission/templates/partials/form-editor.php:569, ../includes/form-submission/templates/partials/form-editor.php:624, ../includes/form-submission/templates/partials/form-editor.php:715, ../includes/form-submission/templates/partials/form-editor.php:774, ../includes/form-submission/templates/partials/form-editor.php:829, ../includes/form-submission/templates/partials/form-editor.php:884
+#: ../includes/form-submission/templates/partials/form-editor.php:74, ../includes/form-submission/templates/partials/form-editor.php:130, ../includes/form-submission/templates/partials/form-editor.php:185, ../includes/form-submission/templates/partials/form-editor.php:241, ../includes/form-submission/templates/partials/form-editor.php:296, ../includes/form-submission/templates/partials/form-editor.php:351, ../includes/form-submission/templates/partials/form-editor.php:406, ../includes/form-submission/templates/partials/form-editor.php:461, ../includes/form-submission/templates/partials/form-editor.php:516, ../includes/form-submission/templates/partials/form-editor.php:571, ../includes/form-submission/templates/partials/form-editor.php:626, ../includes/form-submission/templates/partials/form-editor.php:717, ../includes/form-submission/templates/partials/form-editor.php:776, ../includes/form-submission/templates/partials/form-editor.php:831, ../includes/form-submission/templates/partials/form-editor.php:886
 msgid "After: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:77, ../includes/form-submission/templates/partials/form-editor.php:133, ../includes/form-submission/templates/partials/form-editor.php:188, ../includes/form-submission/templates/partials/form-editor.php:244, ../includes/form-submission/templates/partials/form-editor.php:299, ../includes/form-submission/templates/partials/form-editor.php:354, ../includes/form-submission/templates/partials/form-editor.php:409, ../includes/form-submission/templates/partials/form-editor.php:464, ../includes/form-submission/templates/partials/form-editor.php:519, ../includes/form-submission/templates/partials/form-editor.php:574, ../includes/form-submission/templates/partials/form-editor.php:629, ../includes/form-submission/templates/partials/form-editor.php:692, ../includes/form-submission/templates/partials/form-editor.php:720, ../includes/form-submission/templates/partials/form-editor.php:779, ../includes/form-submission/templates/partials/form-editor.php:834, ../includes/form-submission/templates/partials/form-editor.php:889
+#: ../includes/form-submission/templates/partials/form-editor.php:79, ../includes/form-submission/templates/partials/form-editor.php:135, ../includes/form-submission/templates/partials/form-editor.php:190, ../includes/form-submission/templates/partials/form-editor.php:246, ../includes/form-submission/templates/partials/form-editor.php:301, ../includes/form-submission/templates/partials/form-editor.php:356, ../includes/form-submission/templates/partials/form-editor.php:411, ../includes/form-submission/templates/partials/form-editor.php:466, ../includes/form-submission/templates/partials/form-editor.php:521, ../includes/form-submission/templates/partials/form-editor.php:576, ../includes/form-submission/templates/partials/form-editor.php:631, ../includes/form-submission/templates/partials/form-editor.php:694, ../includes/form-submission/templates/partials/form-editor.php:722, ../includes/form-submission/templates/partials/form-editor.php:781, ../includes/form-submission/templates/partials/form-editor.php:836, ../includes/form-submission/templates/partials/form-editor.php:891
 msgid "Required: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:82, ../includes/form-submission/templates/partials/form-editor.php:138, ../includes/form-submission/templates/partials/form-editor.php:193, ../includes/form-submission/templates/partials/form-editor.php:249, ../includes/form-submission/templates/partials/form-editor.php:304, ../includes/form-submission/templates/partials/form-editor.php:359, ../includes/form-submission/templates/partials/form-editor.php:414, ../includes/form-submission/templates/partials/form-editor.php:469, ../includes/form-submission/templates/partials/form-editor.php:524, ../includes/form-submission/templates/partials/form-editor.php:579, ../includes/form-submission/templates/partials/form-editor.php:634, ../includes/form-submission/templates/partials/form-editor.php:725, ../includes/form-submission/templates/partials/form-editor.php:784, ../includes/form-submission/templates/partials/form-editor.php:839, ../includes/form-submission/templates/partials/form-editor.php:894
+#: ../includes/form-submission/templates/partials/form-editor.php:84, ../includes/form-submission/templates/partials/form-editor.php:140, ../includes/form-submission/templates/partials/form-editor.php:195, ../includes/form-submission/templates/partials/form-editor.php:251, ../includes/form-submission/templates/partials/form-editor.php:306, ../includes/form-submission/templates/partials/form-editor.php:361, ../includes/form-submission/templates/partials/form-editor.php:416, ../includes/form-submission/templates/partials/form-editor.php:471, ../includes/form-submission/templates/partials/form-editor.php:526, ../includes/form-submission/templates/partials/form-editor.php:581, ../includes/form-submission/templates/partials/form-editor.php:636, ../includes/form-submission/templates/partials/form-editor.php:727, ../includes/form-submission/templates/partials/form-editor.php:786, ../includes/form-submission/templates/partials/form-editor.php:841, ../includes/form-submission/templates/partials/form-editor.php:896
 msgid "Field Width: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:382
+#: ../includes/form-submission/templates/partials/form-editor.php:384
 msgid "Phone/ Mobile"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:668
+#: ../includes/form-submission/templates/partials/form-editor.php:670
 msgid "Record Video"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:673
+#: ../includes/form-submission/templates/partials/form-editor.php:675
 msgid "Video By URL"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:684
+#: ../includes/form-submission/templates/partials/form-editor.php:686
 msgid "Record Button Text: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-editor.php:688
+#: ../includes/form-submission/templates/partials/form-editor.php:690
 msgid "Maximum Recording Time: "
 msgstr ""
 
@@ -3692,7 +3692,7 @@ msgstr ""
 msgid "Message Position"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-messages.php:137, ../includes/form-submission/templates/partials/form-styles.php:41, ../includes/form-submission/templates/partials/form-styles.php:445
+#: ../includes/form-submission/templates/partials/form-messages.php:137, ../includes/form-submission/templates/partials/form-styles.php:43, ../includes/form-submission/templates/partials/form-styles.php:447
 msgid "Top"
 msgstr ""
 
@@ -3892,167 +3892,167 @@ msgstr ""
 msgid "Switch between admin, awaiting, and approval templates. Placeholders: {name}, {email}, {title}, {content}, {rating}, {site_name}, {site_url}. Use {email} in the To field to reach the reviewer."
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-status.php:49, ../includes/form-submission/templates/partials/status/admin-notification.php:5
+#: ../includes/form-submission/templates/partials/form-status.php:49, ../includes/form-submission/templates/partials/status/admin-notification.php:6
 msgid "Admin Notification"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-status.php:50, ../includes/form-submission/templates/partials/status/awaiting-notification.php:5
+#: ../includes/form-submission/templates/partials/form-status.php:50, ../includes/form-submission/templates/partials/status/awaiting-notification.php:6
 msgid "Awaiting Notification"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-status.php:51, ../includes/form-submission/templates/partials/status/approval-notification.php:5
+#: ../includes/form-submission/templates/partials/form-status.php:51, ../includes/form-submission/templates/partials/status/approval-notification.php:6
 msgid "Approval Notification"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:17
+#: ../includes/form-submission/templates/partials/form-styles.php:19
 msgid "Design the look and feel of your form"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:18
+#: ../includes/form-submission/templates/partials/form-styles.php:20
 msgid "Control layout, typography, fields, buttons, borders, shadows, and spacing from one polished visual panel."
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:29
+#: ../includes/form-submission/templates/partials/form-styles.php:31
 msgid "Layout & Dimensions"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:35
+#: ../includes/form-submission/templates/partials/form-styles.php:37
 msgid "Form Layout: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:55
+#: ../includes/form-submission/templates/partials/form-styles.php:57
 msgid "Form Width: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:77
+#: ../includes/form-submission/templates/partials/form-styles.php:79
 msgid "Select Theme: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:89
+#: ../includes/form-submission/templates/partials/form-styles.php:91
 msgid "Clean single column"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:94
+#: ../includes/form-submission/templates/partials/form-styles.php:96
 msgid "Modern profile card"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:99
+#: ../includes/form-submission/templates/partials/form-styles.php:101
 msgid "Split review layout"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:104
+#: ../includes/form-submission/templates/partials/form-styles.php:106
 msgid "Story focused"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:109
+#: ../includes/form-submission/templates/partials/form-styles.php:111
 msgid "Bento card layout"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:114
+#: ../includes/form-submission/templates/partials/form-styles.php:116
 msgid "Multistep wizard"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:119
+#: ../includes/form-submission/templates/partials/form-styles.php:121
 msgid "Theme presets"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:142
+#: ../includes/form-submission/templates/partials/form-styles.php:144
 msgid "Reset to Preset"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:146
+#: ../includes/form-submission/templates/partials/form-styles.php:148
 msgid "Revert to Previous"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:159
+#: ../includes/form-submission/templates/partials/form-styles.php:161
 msgid "Typography"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:165
+#: ../includes/form-submission/templates/partials/form-styles.php:167
 msgid "Label Color: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:177
+#: ../includes/form-submission/templates/partials/form-styles.php:179
 msgid "Select Font: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:197
+#: ../includes/form-submission/templates/partials/form-styles.php:199
 msgid "Fields & Buttons"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:203
+#: ../includes/form-submission/templates/partials/form-styles.php:205
 msgid "Input Field: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:208, ../includes/form-submission/templates/partials/form-styles.php:328
+#: ../includes/form-submission/templates/partials/form-styles.php:210, ../includes/form-submission/templates/partials/form-styles.php:330
 msgid "Width"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:241
+#: ../includes/form-submission/templates/partials/form-styles.php:243
 msgid "Record Button Color: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:256, ../includes/form-submission/templates/partials/form-styles.php:286
+#: ../includes/form-submission/templates/partials/form-styles.php:258, ../includes/form-submission/templates/partials/form-styles.php:288
 msgid "Background"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:261, ../includes/form-submission/templates/partials/form-styles.php:291
+#: ../includes/form-submission/templates/partials/form-styles.php:263, ../includes/form-submission/templates/partials/form-styles.php:293
 msgid "Hover Background"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:271
+#: ../includes/form-submission/templates/partials/form-styles.php:273
 msgid "Submit Button Color: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:305
+#: ../includes/form-submission/templates/partials/form-styles.php:307
 msgid "Container Styles"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:311
+#: ../includes/form-submission/templates/partials/form-styles.php:313
 msgid "Form Background: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:323
+#: ../includes/form-submission/templates/partials/form-styles.php:325
 msgid "Border: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:355
+#: ../includes/form-submission/templates/partials/form-styles.php:357
 msgid "Box Shadow: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:361
+#: ../includes/form-submission/templates/partials/form-styles.php:363
 msgid "Inset"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:366
+#: ../includes/form-submission/templates/partials/form-styles.php:368
 msgid "Outset"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:380
+#: ../includes/form-submission/templates/partials/form-styles.php:382
 msgid "Box-Shadow Values: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:385
+#: ../includes/form-submission/templates/partials/form-styles.php:387
 msgid "X Offset"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:390
+#: ../includes/form-submission/templates/partials/form-styles.php:392
 msgid "Y Offset"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:395
+#: ../includes/form-submission/templates/partials/form-styles.php:397
 msgid "Blur"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:400
+#: ../includes/form-submission/templates/partials/form-styles.php:402
 msgid "Spread"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:415
+#: ../includes/form-submission/templates/partials/form-styles.php:417
 msgid "Form Alignment: "
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/form-styles.php:440
+#: ../includes/form-submission/templates/partials/form-styles.php:442
 msgid "Padding: "
 msgstr ""
 
@@ -4060,115 +4060,115 @@ msgstr ""
 msgid "Leave this field empty"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-1.php:23
+#: ../includes/form-submission/templates/theme/gstm-theme-1.php:25
 msgid "Personal Info"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-1.php:28
+#: ../includes/form-submission/templates/theme/gstm-theme-1.php:30
 msgid "Your Review"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-1.php:33, ../includes/form-submission/templates/theme/gstm-theme-4.php:51
+#: ../includes/form-submission/templates/theme/gstm-theme-1.php:35, ../includes/form-submission/templates/theme/gstm-theme-4.php:53
 msgid "Contact & Social"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:26
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:28
 msgid "Identity"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:27
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:29
 msgid "Tell us who you are."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:34
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:36
 msgid "Review"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:35
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:37
 msgid "Share your thoughts."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:43
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:45
 msgid "Media"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:44
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:46
 msgid "Add your photo."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:52
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:54
 msgid "Help others connect with you."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:107
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:109
 msgid "Almost there!"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-4.php:108
+#: ../includes/form-submission/templates/theme/gstm-theme-4.php:110
 msgid "Please confirm to publish your testimonial."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:41
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:43
 msgid "Review Details"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:42
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:44
 msgid "Share the story, title, and rating."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:48
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:50
 msgid "Reviewer Info"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:49
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:51
 msgid "Add personal and contact details."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:55
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:57
 msgid "Company & Media"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:56
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:58
 msgid "Add brand, video, and social details."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:83
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:85
 msgid "Review & Submit"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:84
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:86
 msgid "Choose a category, agree, and submit."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:93
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:95
 msgid "Form steps"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:97
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:99
 msgid "Go to step %1$d: %2$s"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:117, ../includes/form-submission/templates/theme/gstm-theme-5.php:151
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:119, ../includes/form-submission/templates/theme/gstm-theme-5.php:153
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:130
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:132
 msgid "Almost done"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:131
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:133
 msgid "Review your details and submit the testimonial."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:132
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:134
 msgid "You can go back to edit any previous step before submitting."
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:150
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:152
 msgid "Back"
 msgstr ""
 
-#: ../includes/form-submission/templates/theme/gstm-theme-5.php:152
+#: ../includes/form-submission/templates/theme/gstm-theme-5.php:154
 msgid "Next Step"
 msgstr ""
 
@@ -4176,31 +4176,31 @@ msgstr ""
 msgid "Add Social"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/admin-notification.php:6
+#: ../includes/form-submission/templates/partials/status/admin-notification.php:7
 msgid "Send an email to the site admin when a new testimonial is submitted."
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/admin-notification.php:15, ../includes/form-submission/templates/partials/status/approval-notification.php:15, ../includes/form-submission/templates/partials/status/awaiting-notification.php:16
+#: ../includes/form-submission/templates/partials/status/admin-notification.php:16, ../includes/form-submission/templates/partials/status/approval-notification.php:16, ../includes/form-submission/templates/partials/status/awaiting-notification.php:17
 msgid "To"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/admin-notification.php:20, ../includes/form-submission/templates/partials/status/approval-notification.php:20, ../includes/form-submission/templates/partials/status/awaiting-notification.php:21
+#: ../includes/form-submission/templates/partials/status/admin-notification.php:21, ../includes/form-submission/templates/partials/status/approval-notification.php:21, ../includes/form-submission/templates/partials/status/awaiting-notification.php:22
 msgid "From"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/admin-notification.php:25, ../includes/form-submission/templates/partials/status/approval-notification.php:25, ../includes/form-submission/templates/partials/status/awaiting-notification.php:26
+#: ../includes/form-submission/templates/partials/status/admin-notification.php:26, ../includes/form-submission/templates/partials/status/approval-notification.php:26, ../includes/form-submission/templates/partials/status/awaiting-notification.php:27
 msgid "Subject"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/admin-notification.php:30, ../includes/form-submission/templates/partials/status/approval-notification.php:30, ../includes/form-submission/templates/partials/status/awaiting-notification.php:31
+#: ../includes/form-submission/templates/partials/status/admin-notification.php:31, ../includes/form-submission/templates/partials/status/approval-notification.php:31, ../includes/form-submission/templates/partials/status/awaiting-notification.php:32
 msgid "Message Body"
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/approval-notification.php:6
+#: ../includes/form-submission/templates/partials/status/approval-notification.php:7
 msgid "Send an email when the testimonial is approved."
 msgstr ""
 
-#: ../includes/form-submission/templates/partials/status/awaiting-notification.php:6
+#: ../includes/form-submission/templates/partials/status/awaiting-notification.php:7
 msgid "Send a waiting or confirmation email after testimonial submission."
 msgstr ""
 
@@ -4224,7 +4224,7 @@ msgstr ""
 msgid "Only site editors see this message."
 msgstr ""
 
-#: ../templates/partials/gs-testimonial-single-meta.php:121
+#: ../templates/partials/gs-testimonial-single-meta.php:61
 msgid "Watch Video"
 msgstr ""
 
@@ -4232,23 +4232,23 @@ msgstr ""
 msgid "Testimonial navigation"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:85
+#: ../templates/pro/partials/gs-filters-header.php:87
 msgid "Average Rating"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:96
+#: ../templates/pro/partials/gs-filters-header.php:98
 msgid "out of 5 stars"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:99
+#: ../templates/pro/partials/gs-filters-header.php:101
 msgid " Based on "
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:101
+#: ../templates/pro/partials/gs-filters-header.php:103
 msgid " Reviews"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:118
+#: ../templates/pro/partials/gs-filters-header.php:120
 msgid "%s star"
 msgid_plural "%s stars"
 msgstr[0] ""

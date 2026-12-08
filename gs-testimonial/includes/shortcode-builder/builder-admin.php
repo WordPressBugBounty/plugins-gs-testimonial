@@ -136,7 +136,8 @@ trait Builder_Admin
 
     public function is_preview() {
 
-        return isset( $_REQUEST['gstm_shortcode_preview'] ) && !empty($_REQUEST['gstm_shortcode_preview']);
+        // The preview script listens for postMessage() data, so it must never load for anyone but admins.
+        return ! empty( $_REQUEST['gstm_shortcode_preview'] ) && current_user_can( 'manage_options' );
 
     }
 

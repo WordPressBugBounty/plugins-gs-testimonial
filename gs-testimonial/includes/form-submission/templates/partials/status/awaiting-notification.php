@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <div class="awaiting-notification-container gstm-hide gstm-notification-template-panel">
 
     <div class="gstm-awaiting-notification gstm-setting-row gstm-toggle-row">

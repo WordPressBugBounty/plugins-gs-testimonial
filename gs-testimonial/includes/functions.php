@@ -209,8 +209,8 @@ function gstm_read_more(  $link_type = 'none', $shortcode_id = null  ) {
     }
     return sprintf(
         '<a class="gstm-popup--link" data-mfp-src="#gstm_popup_%s_%s" aria-label="Testimonial Details Link" href="#">%s</a>',
-        get_the_ID(),
-        $shortcode_id,
+        absint( get_the_ID() ),
+        esc_attr( $shortcode_id ),
         esc_html( $gstm_read_more )
     );
 }
@@ -338,7 +338,7 @@ function wp_star_rating(  $args = array()  ) {
 }
 
 function is_preview() {
-    return isset( $_REQUEST['gstm_shortcode_preview'] ) && !empty( $_REQUEST['gstm_shortcode_preview'] );
+    return !empty( $_REQUEST['gstm_shortcode_preview'] ) && current_user_can( 'manage_options' );
 }
 
 /**
@@ -513,7 +513,7 @@ function get_terms_slugs(  $term_name = 'gs_testimonial_category', $separator = 
 }
 
 function isPreview() {
-    return isset( $_REQUEST['gstm_shortcode_preview'] ) && !empty( $_REQUEST['gstm_shortcode_preview'] );
+    return !empty( $_REQUEST['gstm_shortcode_preview'] ) && current_user_can( 'manage_options' );
 }
 
 function get_shortcodes() {

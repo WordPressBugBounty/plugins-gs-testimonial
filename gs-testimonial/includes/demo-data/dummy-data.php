@@ -1006,7 +1006,9 @@ final class Dummy_Data {
 
         $nonce = isset($_REQUEST['nonce']) ? $_REQUEST['nonce'] : null;
 
-        if ( ! wp_verify_nonce( $nonce, '_gstm_dismiss_demo_data_notice_gs_') ) {
+        $nonce = is_string( $nonce ) ? sanitize_text_field( wp_unslash( $nonce ) ) : null;
+
+        if ( ! current_user_can( 'manage_options' ) || ! wp_verify_nonce( $nonce, '_gstm_dismiss_demo_data_notice_gs_') ) {
             wp_send_json_error( __('Unauthorised Request', 'gs-testimonial'), 401 );
         }
 
