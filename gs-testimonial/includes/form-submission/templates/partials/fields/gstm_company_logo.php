@@ -6,7 +6,7 @@ $col    = $gstm_renderer->col( 'gstm_company_logo_col' );
 ?>
 <div class="gstm_company_logo gsp-form-input-wrapper gsp-col-<?php echo esc_attr( $col ); ?> <?php echo esc_attr( $hidden ); ?>">
 	<div class="gsp-form-input-label">
-		<label for="company_logo"><?php echo esc_html( $gstm_company_logo_label ); ?></label>
+		<label for="<?php echo esc_attr( $gstm_renderer->field_id( 'company_logo_file' ) ); ?>"><?php echo esc_html( $gstm_company_logo_label ); ?></label>
 		<span class="gsp-form-required-star"><?php $gstm_renderer->star( 'gstm_company_logo_checkbox' ); ?></span>
 	</div>
 	<span class="gsp-form-before-label gsp-form-beaf-label"><?php echo esc_html( $gstm_company_logo_before ); ?></span>
@@ -20,10 +20,10 @@ $col    = $gstm_renderer->col( 'gstm_company_logo_col' );
 			<?php echo wp_get_attachment_image( $image_str_id, 'full' ); ?>
 		</div>
 		<a href="#" class="rudr-remove"><?php echo esc_html__( 'Remove Logo', 'gs-testimonial' ); ?></a>
-		<input type="file" name="company_logo_file" id="company_logo_file" accept="image/*" style="display: none;">
+		<input type="file" name="company_logo_file" id="<?php echo esc_attr( $gstm_renderer->field_id( 'company_logo_file' ) ); ?>" accept="image/*" style="display: none;">
 		<input type="hidden" name="company_logo" value="<?php echo absint( $image_str_id ); ?>">
 	<?php else : ?>
-		<input type="file" name="company_logo_file" id="company_logo_file" accept="image/*">
+		<input type="file" name="company_logo_file" id="<?php echo esc_attr( $gstm_renderer->field_id( 'company_logo_file' ) ); ?>" accept="image/*">
 		<a href="#" class="rudr-remove" style="display:none"><?php esc_html_e( 'Remove Logo', 'gs-testimonial' ); ?></a>
 		<input type="hidden" name="company_logo" value="">
 	<?php endif; ?>

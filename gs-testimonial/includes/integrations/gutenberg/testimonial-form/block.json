@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gstm/testimonial-form",
+	"title": "Testimonial Form",
+	"category": "solid-testimonials",
+	"description": "Let visitors send you a testimonial with one of your testimonial forms.",
+	"keywords": [ "testimonial", "review", "submit" ],
+	"textdomain": "gs-testimonial",
+	"attributes": {
+		"formId": {
+			"type": "integer",
+			"default": 0
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"editorScript": "gs-testimonial-block",
+	"editorStyle": "gs-testimonial-block-editor"
+}

@@ -14,6 +14,7 @@ class Root {
     // Instance
     public static $instance = null;
     public $generate_css;
+    public $form_shortcode;
 
     public static function get_instance() {
     
@@ -39,9 +40,10 @@ class Root {
         include_once GSTM_PLUGIN_DIR . 'includes/form-submission/ajax-handler.php';
         include_once GSTM_PLUGIN_DIR . 'includes/form-submission/generate-css.php';
         include_once GSTM_PLUGIN_DIR . 'includes/form-submission/hooks.php';
+        include_once GSTM_PLUGIN_DIR . 'includes/form-submission/form-rest.php';
         
         $this->generate_css = new Generate_CSS();
-        new Form_Shortcode();
+        $this->form_shortcode = new Form_Shortcode();
         new Ajax_Handler();
         new Form_Scripts();
         new Hooks();            

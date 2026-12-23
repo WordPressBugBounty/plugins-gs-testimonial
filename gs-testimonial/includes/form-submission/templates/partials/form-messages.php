@@ -65,6 +65,7 @@
             <span class="dashicons dashicons-randomize"></span>
         </div>
 
+        <?php gstm_free_lock_start( __( 'Redirects and page reload settings are part of Pro.', 'gs-testimonial' ) ); ?>
         <div class="switcher-wrapper gstm-setting-row gstm-toggle-row">
             <div class="req-notice gstm-msg-label">
                 <b><?php esc_html_e( 'Ajax Submission', 'gs-testimonial' ); ?></b>
@@ -102,6 +103,7 @@
             <div class="gstm-msg-label"><b><label for=""><?php esc_html_e( 'Custom URL', 'gs-testimonial' ); ?></label></b></div>
             <div><input type="text" name="gstm_custom_url" value="<?php echo esc_attr( $gstm_custom_url ?? '' ); ?>"></div>
         </div>
+        <?php gstm_free_lock_end(); ?>
 
         <div class="success-message gstm-setting-row">
             <div class="sm-label gstm-msg-label"><b><label><?php esc_html_e( 'Success Message', 'gs-testimonial' ); ?></label></b></div>
@@ -119,29 +121,15 @@
         </div>
     </div>
 
+    <?php gstm_free_lock_start( __( 'Message position and showing the form in a popup are part of Pro.', 'gs-testimonial' ) ); ?>
     <div class="gstm-settings-card gstm-card-accent-orange">
         <div class="gstm-card-title-row">
             <div>
                 <span class="gstm-card-kicker"><?php esc_html_e( 'Display Options', 'gs-testimonial' ); ?></span>
-                <h4><?php esc_html_e( 'Message placement and popup button', 'gs-testimonial' ); ?></h4>
-                <p><?php esc_html_e( 'Control where messages appear and how popup mode is triggered.', 'gs-testimonial' ); ?></p>
+                <h4><?php esc_html_e( 'Popup', 'gs-testimonial' ); ?></h4>
+                <p><?php esc_html_e( 'Show the form on the page or in a popup, and how the popup opens.', 'gs-testimonial' ); ?></p>
             </div>
             <span class="dashicons dashicons-layout"></span>
-        </div>
-
-        <div class="form-submission gstm-setting-row">
-            <div class="gstm-msg-label"><b><label for=""><?php esc_html_e( 'Message Position', 'gs-testimonial' ); ?></label></b></div>
-            <div class="tabs">
-                <label class="tab">
-                    <input type="radio" name="tab_input" class="tab-input" <?php checked( $tab_input, 'gstm_top' ); ?> value="gstm_top">
-                    <div class="tab-box"><b><?php esc_html_e( 'Top', 'gs-testimonial' ); ?></b></div>
-                </label>
-
-                <label class="tab">
-                    <input type="radio" name="tab_input" class="tab-input" <?php checked( $tab_input, 'gstm_bottom' ); ?> value="gstm_bottom">
-                    <div class="tab-box"><b><?php esc_html_e( 'Bottom', 'gs-testimonial' ); ?></b></div>
-                </label>
-            </div>
         </div>
 
         <div class="display-mode gstm-setting-row">
@@ -179,5 +167,7 @@
             <div><input type="text" name="btn_label" value="<?php echo esc_attr( $btn_label ?? '' ); ?>"></div>
         </div>
     </div>
+
+<?php gstm_free_lock_end(); ?>
 
 </div>

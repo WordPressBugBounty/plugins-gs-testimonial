@@ -5,7 +5,7 @@ namespace GSTM;
 defined( 'ABSPATH' ) || exit;
 
 $social_links = (array) get_post_meta( get_the_ID(), 'gs_t_social_profiles', true );
-$social_links = array_filter( $social_links );
+$social_links = gstm_filter_social_links( $social_links );
 
 $get_single_visibility_class = $get_single_visibility_class ?? function () {
 	return '';

@@ -39,7 +39,7 @@ $faqs = [
     ],
     [
         'q' => __( 'Can I show star ratings?', 'gs-testimonial' ),
-        'a' => '<p>' . __( 'Yes. Give each testimonial a rating and choose which rating icon to use. You can hide ratings in any shortcode.', 'gs-testimonial' ) . '</p>',
+        'a' => '<p>' . __( 'Yes. Give each testimonial a rating and it shows as stars. You can hide ratings in any shortcode. Pro adds other rating icons, such as hearts and thumbs up.', 'gs-testimonial' ) . '</p>',
     ],
     [
         'q' => __( 'Can I add video testimonials?', 'gs-testimonial' ),
@@ -47,7 +47,7 @@ $faqs = [
     ],
     [
         'q' => __( 'Can I show different testimonials on different pages?', 'gs-testimonial' ),
-        'a' => '<p>' . __( 'Yes. Create a shortcode for each page and, in its <b>Query</b> tab, choose which categories and tags to include or exclude. For example, one for your homepage and one for each service page.', 'gs-testimonial' ) . '</p>',
+        'a' => '<p>' . __( 'Yes. Create a shortcode for each page and, in its <b>Query</b> tab, choose which categories to include or exclude. For example, one for your homepage and one for each service page. Pro can also choose by tag, author or star rating.', 'gs-testimonial' ) . '</p>',
     ],
     [
         'q' => __( 'Can I duplicate a shortcode?', 'gs-testimonial' ),
@@ -82,12 +82,12 @@ $faqs = [
     ],
     [
         'q' => __( 'What is the difference between the free and Pro versions?', 'gs-testimonial' ),
-        'a' => '<p>' . __( 'The free version gives you grid and carousel views with 3 designs, unlimited testimonials, star ratings, categories and tags, and the shortcode builder with live preview. Pro adds:', 'gs-testimonial' ) . '</p>'
+        'a' => '<p>' . __( 'The free version gives you grid, list and carousel views with 6 designs, unlimited testimonials, star ratings, categories and tags, the shortcode builder with live preview, and one testimonial form with name, email, testimonial, rating and photo fields. Pro adds:', 'gs-testimonial' ) . '</p>'
             . '<ul>'
-            . '<li>' . __( 'Masonry and filter views, and 16 more designs including popup and video popup designs.', 'gs-testimonial' ) . '</li>'
+            . '<li>' . __( 'Masonry, filter and ticker views, and 13 more designs including popup and video popup designs.', 'gs-testimonial' ) . '</li>'
             . '<li>' . __( 'Extra reviewer details, a company logo and social profile links.', 'gs-testimonial' ) . '</li>'
             . '<li>' . __( 'Author image shapes, grayscale image effects and reverse carousel direction.', 'gs-testimonial' ) . '</li>'
-            . '<li>' . __( 'Drag-and-drop custom order and Testimonial Forms for collecting new testimonials.', 'gs-testimonial' ) . '</li>'
+            . '<li>' . __( 'Drag-and-drop custom order, unlimited testimonial forms with every field, video reviews, form themes, reCAPTCHA and email notifications.', 'gs-testimonial' ) . '</li>'
             . '<li>' . __( 'Priority email support.', 'gs-testimonial' ) . '</li>'
             . '</ul>'
             . '<p><a href="' . esc_url( $product_url ) . '" target="_blank" rel="noopener">' . __( 'See Pro features and plans', 'gs-testimonial' ) . '</a></p>',
@@ -146,7 +146,7 @@ $tag_classes = [ 'added', 'improved', 'fixed', 'updated', 'removed' ];
                 <h2><?php esc_html_e( 'Let your happy customers do the selling.', 'gs-testimonial' ); ?></h2>
                 <p><?php esc_html_e( 'Add each testimonial once with the reviewer\'s photo, name, designation and star rating, then show them anywhere as a testimonial slider or grid. Pick a design in the shortcode builder, see it in the live preview, and paste one shortcode or block.', 'gs-testimonial' ); ?></p>
                 <div class="welcome-stats">
-                    <div><b><?php echo $is_pro ? 19 : 3; ?></b><?php esc_html_e( 'designs included', 'gs-testimonial' ); ?></div>
+                    <div><b><?php echo $is_pro ? 19 : 6; ?></b><?php esc_html_e( 'designs included', 'gs-testimonial' ); ?></div>
                     <div><b>7</b><?php esc_html_e( 'page builder integrations', 'gs-testimonial' ); ?></div>
                     <div><b><?php esc_html_e( 'Unlimited', 'gs-testimonial' ); ?></b><?php esc_html_e( 'testimonials', 'gs-testimonial' ); ?></div>
                 </div>
@@ -195,7 +195,7 @@ $tag_classes = [ 'added', 'improved', 'fixed', 'updated', 'removed' ];
                 <div class="usage-step">
                     <div class="num">3</div>
                     <h4><?php esc_html_e( 'Fine-tune and save', 'gs-testimonial' ); ?></h4>
-                    <p><?php echo wp_kses_post( __( 'Set the design, columns per device and carousel options in <b>General</b>, colors in <b>Style</b>, and categories, tags and order in <b>Query</b>, then save to get a shortcode like <code>[gs_testimonial id=1]</code>.', 'gs-testimonial' ) ); ?></p>
+                    <p><?php echo wp_kses_post( __( 'Set the design, columns per device and carousel options in <b>General</b>, colors in <b>Style</b>, and categories and order in <b>Query</b>, then save to get a shortcode like <code>[gs_testimonial id=1]</code>.', 'gs-testimonial' ) ); ?></p>
                 </div>
                 <div class="usage-step">
                     <div class="num">4</div>

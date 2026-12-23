@@ -225,11 +225,21 @@ class Meta_Fields {
      *
      * @since  1.0.0
      * 
+     * @param  \WP_Post|null $post The testimonial.
      * @return void
      */
-    public function get_reviewer_extra_information() {
-        ?>
-        <?php 
+    public function get_reviewer_extra_information( $post = null ) {
+        $email = ( $post ? (string) get_post_meta( $post->ID, 'gs_t_client_email_address', true ) : '' );
+        // An email sent through the testimonial form can be read here, but not edited.
+        if ( '' !== $email ) {
+            printf(
+                '<p class="gstm-reviewer-email"><strong>%1$s</strong> <a href="%2$s">%3$s</a><br><span class="description">%4$s</span></p>',
+                esc_html__( 'Email:', 'gs-testimonial' ),
+                esc_url( 'mailto:' . $email ),
+                esc_html( $email ),
+                esc_html__( 'Only shown here in the dashboard. Visitors do not see it.', 'gs-testimonial' )
+            );
+        }
         $this->pro_prompt( __( 'Show that each review is real.', 'gs-testimonial' ), __( "Add the reviewer's organization, website, video, email, phone and address. Available in Pro.", 'gs-testimonial' ), __( 'Unlock reviewer details', 'gs-testimonial' ) );
         ?>
         <div class="gstm-pro-lock">

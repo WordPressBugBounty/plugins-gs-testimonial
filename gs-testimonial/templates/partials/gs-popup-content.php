@@ -2,9 +2,13 @@
 namespace GSTM;
 defined('ABSPATH') || exit;
 
-if ( empty( $is_popup_enabled ) ) {
+// Popups loaded on demand are not printed with the card (see includes/popup.php).
+if ( empty( $is_popup_enabled ) || ! empty( $gstm_popup_on_demand ) ) {
     return;
 }
+
+// Empty when the popup hides the email on every device.
+$client_email = gstm_popup_email( $client_email ?? '', $shortcode_settings );
 
 if ( gstm_fs()->can_use_premium_code__premium_only() && ! empty( $shortcode_settings['popup_style'] ) && preg_match( '/^[a-z0-9_-]+$/', $shortcode_settings['popup_style'] ) ) {
     $popup_style_template = Template_Loader::locate_template( 'pro/popup/gs-' . $shortcode_settings['popup_style'] . '.php' );

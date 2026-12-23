@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gstm/rating-summary",
+	"title": "Rating Summary",
+	"category": "solid-testimonials",
+	"description": "Show the average rating, the number of reviews and a star breakdown of your testimonials.",
+	"keywords": [ "testimonial", "review", "stars" ],
+	"textdomain": "gs-testimonial",
+	"attributes": {
+		"layout": {
+			"type": "string",
+			"enum": [ "card", "inline" ],
+			"default": "card"
+		},
+		"categories": {
+			"type": "array",
+			"items": {
+				"type": "integer"
+			},
+			"default": []
+		},
+		"showAverage": {
+			"type": "boolean",
+			"default": true
+		},
+		"showStars": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCount": {
+			"type": "boolean",
+			"default": true
+		},
+		"showBars": {
+			"type": "boolean",
+			"default": true
+		},
+		"schema": {
+			"type": "object",
+			"default": {}
+		},
+		"starColor": {
+			"type": "string",
+			"default": ""
+		},
+		"barColor": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"color": {
+			"gradients": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"example": {},
+	"editorScript": "gs-testimonial-block",
+	"style": "gs-testimonial-rating-summary"
+}

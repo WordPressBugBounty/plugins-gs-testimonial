@@ -17,7 +17,7 @@ class Form_Shortcode
 	{
 		add_action('init', array($this, 'register_form_post_type'), 99999);
 		add_filter('views_edit-gs_testimonial_form', array($this, 'locked_list_notice'));
-		add_action('load-edit.php', array($this, 'locked_list_redirect'));
+		add_action('load-post-new.php', array($this, 'locked_list_redirect'));
 		add_action('add_meta_boxes', array($this, 'add_form'));
 		add_action('admin_init', array($this, 'publish_unpublished_saved_forms'));
 		add_action('save_post', array($this, 'save_form_data'));
@@ -93,109 +93,103 @@ class Form_Shortcode
 			'low'
 		);
 
-		if (gstm_forms_enabled()) {
-			add_meta_box(
-				'gs_testimonial_form_preview',
-				esc_html__('Live Preview', 'gs-testimonial'),
-				array($this, 'gstm_form_preview'),
-				'gs_testimonial_form',
-				'normal',
-				'high'
-			);
-		}
+		add_meta_box(
+			'gs_testimonial_form_preview',
+			esc_html__('Live Preview', 'gs-testimonial'),
+			array($this, 'gstm_form_preview'),
+			'gs_testimonial_form',
+			'normal',
+			'high'
+		);
 
 		// The field switcher and shortcode controls are now part of the modern builder panel.
 		// Keeping them out of the right sidebar gives the edit screen more room and avoids duplicate controls.
 	}
 
 	/**
-	 * Free version: the Testimonial Forms menu link opens the builder (shown locked)
-	 * instead of an empty list. Sites that still have forms from Pro keep the list.
+	 * Free version: one form. When it exists, Add New opens it instead of a second form.
 	 *
-	 * @since 3.3.11
+	 * @since 3.4.1
 	 */
 	public function locked_list_redirect()
 	{
-		if (! $this->builder_locked() || ! isset($_GET['post_type']) || 'gs_testimonial_form' !== $_GET['post_type']) {
+		if (gstm_forms_pro() || ! isset($_GET['post_type']) || 'gs_testimonial_form' !== $_GET['post_type']) {
 			return;
 		}
 
-		if ($this->has_saved_forms()) {
-			return;
+		$free_id = gstm_free_form_id();
+		if ($free_id && current_user_can('edit_post', $free_id)) {
+			wp_safe_redirect(add_query_arg('gstm_one_form', 1, get_edit_post_link($free_id, 'raw')));
+			exit;
 		}
-
-		wp_safe_redirect(admin_url('post-new.php?post_type=gs_testimonial_form'));
-		exit;
 	}
 
 	/**
-	 * Whether any form exists other than unsaved auto-drafts.
+	 * Free version: say on the Forms list that one form is included.
 	 *
-	 * @since 3.3.11
-	 *
-	 * @return bool
-	 */
-	private function has_saved_forms()
-	{
-		$counts = (array) wp_count_posts('gs_testimonial_form');
-		unset($counts['auto-draft']);
-
-		return (bool) array_sum($counts);
-	}
-
-	/**
-	 * Free version: show the upgrade card at the top of the Forms list, instead of
-	 * an empty table. Add New still opens the builder, shown locked, so users can look around.
-	 *
-	 * @since 3.3.11
+	 * @since 3.4.1
 	 *
 	 * @param array $views List table views.
 	 * @return array
 	 */
 	public function locked_list_notice($views)
 	{
-		if (! $this->builder_locked()) {
+		if (gstm_forms_pro()) {
 			return $views;
 		}
 
-		$has_forms = $this->has_saved_forms();
+		$free_id = gstm_free_form_id();
 		?>
-		<style>
-			<?php if (! $has_forms) : ?>
-			.post-type-gs_testimonial_form .subsubsub,
-			.post-type-gs_testimonial_form .tablenav,
-			.post-type-gs_testimonial_form .wp-list-table,
-			.post-type-gs_testimonial_form .search-box { display: none; }
-			<?php endif; ?>
-		</style>
-		<div class="gstm-pro-lock-card gstm-pro-lock-card--inline">
-			<span class="gstm-pro-lock-card-icon dashicons dashicons-lock" aria-hidden="true"></span>
-			<h3><?php esc_html_e('Unlock the Testimonial Form Builder', 'gs-testimonial'); ?></h3>
-			<p><?php esc_html_e('Let customers send you testimonials from a form on your site. Review and publish them in one click.', 'gs-testimonial'); ?></p>
-			<ul>
-				<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e('Drag and drop form fields', 'gs-testimonial'); ?></li>
-				<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e('Video testimonials and recording', 'gs-testimonial'); ?></li>
-				<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e('Ready-made themes and styling', 'gs-testimonial'); ?></li>
-				<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e('Email notifications and approval', 'gs-testimonial'); ?></li>
-				<li><span class="dashicons dashicons-yes" aria-hidden="true"></span><?php esc_html_e('reCAPTCHA and spam protection', 'gs-testimonial'); ?></li>
-			</ul>
-			<a class="button button-primary button-hero" target="_blank" rel="noopener" href="<?php echo esc_url(\GSTM\pricing_url('testimonial-forms')); ?>"><?php esc_html_e('Upgrade to Pro', 'gs-testimonial'); ?></a>
-			<a class="gstm-pro-lock-card-secondary" href="<?php echo esc_url(admin_url('post-new.php?post_type=gs_testimonial_form')); ?>"><?php esc_html_e('Look inside the form builder', 'gs-testimonial'); ?></a>
+		<style>.post-type-gs_testimonial_form .page-title-action { display: none; }</style>
+		<div class="gstm-free-form-note">
+			<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
+			<p>
+				<?php
+				if ($free_id) {
+					/* translators: %s: form title. */
+					printf(esc_html__('The free version shows one form: %s. Other forms stay saved and come back with Pro.', 'gs-testimonial'), '<strong>' . esc_html(get_the_title($free_id) ? get_the_title($free_id) : '#' . $free_id) . '</strong>');
+				} else {
+					esc_html_e('The free version includes one form with name, email, testimonial, rating and photo fields.', 'gs-testimonial');
+				}
+				?>
+			</p>
+			<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url(\GSTM\pricing_url('testimonial-forms')); ?>"><?php esc_html_e('Get unlimited forms', 'gs-testimonial'); ?></a>
 		</div>
 		<?php
 		return $views;
 	}
 
 	/**
-	 * Whether the form builder is locked (free version).
+	 * Settings to save. The free version keeps the saved Pro settings as they are,
+	 * so nothing is lost when Pro comes back.
 	 *
-	 * @since 3.3.11
-	 *
-	 * @return bool
+	 * @since 3.4.1
 	 */
-	private function builder_locked()
+	public function payload_to_save($post_id, $payload)
 	{
-		return ! gstm_forms_enabled();
+		$data = $this->sanitize_form_builder_payload($payload);
+
+		if (gstm_forms_pro()) {
+			return $data;
+		}
+
+		$saved     = get_post_meta($post_id, 'gstm_form_data', true);
+		$saved     = is_array($saved) ? $saved : array();
+		$is_new    = empty($saved);
+		$free_keys = array_flip(gstm_free_form_keys());
+
+		foreach ($data as $key => $value) {
+			if (isset($free_keys[$key])) {
+				continue;
+			}
+			if (array_key_exists($key, $saved)) {
+				$data[$key] = $saved[$key];
+			} elseif ($is_new && array_key_exists($key, get_default_form_switchers())) {
+				$data[$key] = '';
+			}
+		}
+
+		return $data;
 	}
 
 	public function save_form_data($post_id)
@@ -211,11 +205,6 @@ class Form_Shortcode
 			return;
 		}
 
-		// The builder is a Pro feature: the free version never stores builder settings.
-		if ($this->builder_locked()) {
-			return;
-		}
-
 		if (! isset($_POST['gstm_nonce_field']) || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['gstm_nonce_field'])), 'gstm_form_meta')) {
 			return;
 		}
@@ -226,9 +215,7 @@ class Form_Shortcode
 			}
 		}
 
-		$sanitized_data = $this->sanitize_form_builder_payload(wp_unslash($_POST));
-
-		update_post_meta( $post_id, 'gstm_form_data', $sanitized_data );
+		update_post_meta( $post_id, 'gstm_form_data', $this->payload_to_save($post_id, wp_unslash($_POST)) );
 	}
 
 
@@ -304,12 +291,6 @@ class Form_Shortcode
 	 */
 	public function ajax_save_form_builder()
 	{
-		if ($this->builder_locked()) {
-			wp_send_json_error(array(
-				'message' => esc_html__('The Testimonial Form Builder is a Pro feature. Please upgrade to use it.', 'gs-testimonial'),
-			));
-		}
-
 		$post_id = isset($_POST['post_ID']) ? absint($_POST['post_ID']) : 0;
 
 		if (! $post_id || get_post_type($post_id) !== 'gs_testimonial_form') {
@@ -346,9 +327,7 @@ class Form_Shortcode
 			wp_update_post($update);
 		}
 
-		$sanitized_data = $this->sanitize_form_builder_payload(wp_unslash($_POST));
-
-		update_post_meta($post_id, 'gstm_form_data', $sanitized_data);
+		update_post_meta($post_id, 'gstm_form_data', $this->payload_to_save($post_id, wp_unslash($_POST)));
 
 		$status_object = get_post_status_object(get_post_status($post_id));
 		$status_label  = $status_object && ! empty($status_object->label) ? $status_object->label : esc_html__('Draft', 'gs-testimonial');
@@ -368,12 +347,6 @@ class Form_Shortcode
 	 */
 	public function ajax_render_form_builder_preview()
 	{
-		if ($this->builder_locked()) {
-			wp_send_json_error(array(
-				'message' => esc_html__('The Testimonial Form Builder is a Pro feature. Please upgrade to use it.', 'gs-testimonial'),
-			));
-		}
-
 		$post_id = isset($_POST['post_ID']) ? absint($_POST['post_ID']) : 0;
 
 		if (! $post_id || get_post_type($post_id) !== 'gs_testimonial_form') {
@@ -394,7 +367,7 @@ class Form_Shortcode
 			));
 		}
 
-		$form_data = $this->sanitize_form_builder_payload(wp_unslash($_POST));
+		$form_data = gstm_free_form_limits($this->payload_to_save($post_id, wp_unslash($_POST)));
 
 		wp_send_json_success(array(
 			'html'    => $this->render_form_builder_preview_html($post_id, $form_data),
@@ -407,9 +380,9 @@ class Form_Shortcode
 	 */
 	public function ajax_duplicate_form_builder()
 	{
-		if ($this->builder_locked()) {
+		if (! gstm_forms_pro()) {
 			wp_send_json_error(array(
-				'message' => esc_html__('The Testimonial Form Builder is a Pro feature. Please upgrade to use it.', 'gs-testimonial'),
+				'message' => esc_html__('More than one form is part of Pro.', 'gs-testimonial'),
 			));
 		}
 
@@ -455,9 +428,9 @@ class Form_Shortcode
 	 */
 	public function ajax_reset_form_styles()
 	{
-		if ($this->builder_locked()) {
+		if (! gstm_forms_pro()) {
 			wp_send_json_error(array(
-				'message' => esc_html__('The Testimonial Form Builder is a Pro feature. Please upgrade to use it.', 'gs-testimonial'),
+				'message' => esc_html__('Form styling is part of Pro.', 'gs-testimonial'),
 			));
 		}
 
@@ -499,7 +472,7 @@ class Form_Shortcode
 	/**
 	 * Generate preview HTML from a temporary form settings array.
 	 */
-	private function render_form_builder_preview_html($form_id, $form_data)
+	public function render_form_builder_preview_html($form_id, $form_data)
 	{
 		$form_id = absint($form_id);
 		$css     = Root()->generate_css->generate_custom_css($form_data, $form_id);
@@ -652,19 +625,19 @@ class Form_Shortcode
 
 	public function form_render($atts)
 	{
-		// Testimonial Forms are a Pro feature: the free version renders nothing for visitors.
-		if (! gstm_forms_enabled()) {
-			if (current_user_can('edit_posts')) {
-				return '<p class="gstm-form-unpublished">' . esc_html__('Testimonial Forms is a Pro feature. Upgrade to Pro to show this form.', 'gs-testimonial') . '</p>';
-			}
-			return '';
-		}
-
 		if (empty($atts['id'])) {
 			return;
 		}
 
 		$form_id = absint( $atts['id'] );
+
+		// The free version shows one form.
+		if ( ! gstm_form_allowed( $form_id ) ) {
+			if ( current_user_can( 'edit_posts' ) && 'gs_testimonial_form' === get_post_type( $form_id ) ) {
+				return '<p class="gstm-form-unpublished">' . esc_html__( 'The free version shows one testimonial form. Upgrade to Pro to show this one too.', 'gs-testimonial' ) . '</p>';
+			}
+			return '';
+		}
 
 		if ( ! gstm_is_active_form( $form_id ) ) {
 			if ( 'gs_testimonial_form' === get_post_type( $form_id ) && current_user_can( 'edit_post', $form_id ) ) {

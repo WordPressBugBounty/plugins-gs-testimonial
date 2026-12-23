@@ -19,6 +19,7 @@ trait Builder_Repository
         if ( 'default' !== $settings['single_page_style'] && !gstm_fs()->can_use_premium_code() ) {
             $settings['single_page_style'] = 'default';
         }
+        $settings['single_page_look'] = ( 'classic' === $settings['single_page_look'] ? 'classic' : 'modern' );
         $settings['read_more_text'] = sanitize_text_field( $settings['read_more_text'] );
         $settings['gstm_custom_css'] = wp_strip_all_tags( $settings['gstm_custom_css'] );
         if ( isset( $settings['single_page_visibility_settings'] ) ) {
@@ -187,6 +188,7 @@ trait Builder_Repository
         $shortcode_settings['carousel_dots_enabled'] = wp_validate_boolean( $shortcode_settings['carousel_dots_enabled'] );
         $shortcode_settings['dynamic_dots_enabled'] = wp_validate_boolean( $shortcode_settings['dynamic_dots_enabled'] );
         $shortcode_settings['carousel_navs_style'] = sanitize_text_field( $shortcode_settings['carousel_navs_style'] );
+        $shortcode_settings['design_version'] = ( 'classic' === ($shortcode_settings['design_version'] ?? '') ? 'classic' : 'modern' );
         $shortcode_settings['carousel_dots_style'] = sanitize_text_field( $shortcode_settings['carousel_dots_style'] );
         $shortcode_settings['carousel_dots_position'] = sanitize_text_field( $shortcode_settings['carousel_dots_position'] );
         $shortcode_settings['gs_slider_nav_color'] = sanitize_text_field( $shortcode_settings['gs_slider_nav_color'] );
@@ -226,15 +228,18 @@ trait Builder_Repository
         $allowed_filters_tab_align = ['left', 'center', 'right'];
         $shortcode_settings['filters_tab_align'] = ( in_array( $shortcode_settings['filters_tab_align'], $allowed_filters_tab_align, true ) ? $shortcode_settings['filters_tab_align'] : 'center' );
         $shortcode_settings['gs_tm_details_contl'] = max( 0, absint( $shortcode_settings['gs_tm_details_contl'] ) );
+        $shortcode_settings['gs_tm_text_unit'] = ( in_array( $shortcode_settings['gs_tm_text_unit'] ?? '', ['characters', 'words'], true ) ? $shortcode_settings['gs_tm_text_unit'] : '' );
         $shortcode_settings['gs_tm_readmore'] = wp_validate_boolean( $shortcode_settings['gs_tm_readmore'] );
         $shortcode_settings['gs_tm_line_contl'] = max( 0, absint( $shortcode_settings['gs_tm_line_contl'] ) );
         $shortcode_settings['popup_visibility_settings'] = $this->validate_popup_fields_visibility_settings( $shortcode_settings['popup_visibility_settings'] ?? [], $shortcode_id );
+        $shortcode_settings['card_order'] = gstm_sanitize_card_order( $shortcode_settings['card_order'] ?? [] );
         $shortcode_settings['single_page_visibility_settings'] = $this->validate_single_page_fields_visibility_settings( $shortcode_settings['single_page_visibility_settings'] ?? [], $shortcode_id );
         $shortcode_settings['card_visibility_settings'] = $this->validate_card_fields_visibility_settings( $shortcode_settings['card_visibility_settings'], $shortcode_settings['theme'], $shortcode_id );
         $shortcode_settings['gs_filter_by'] = sanitize_text_field( $shortcode_settings['gs_filter_by'] );
-        $shortcode_settings['gs_average_ratings'] = sanitize_text_field( $shortcode_settings['gs_average_ratings'] );
+        $shortcode_settings['gs_average_ratings'] = wp_validate_boolean( $shortcode_settings['gs_average_ratings'] ?? true );
         $shortcode_settings['gs_rating_show_distribution'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_distribution'] ?? true );
         $shortcode_settings['gs_rating_show_chips'] = wp_validate_boolean( $shortcode_settings['gs_rating_show_chips'] ?? true );
+        $shortcode_settings['filter_show_count'] = wp_validate_boolean( $shortcode_settings['filter_show_count'] ?? false );
         foreach ( array(
             'typography_title',
             'typography_testimonial',
@@ -289,6 +294,7 @@ trait Builder_Repository
         if ( !in_array( $shortcode_settings['gstm_link_type'], array('popup', 'single_page', 'none'), true ) ) {
             $shortcode_settings['gstm_link_type'] = 'popup';
         }
+        $shortcode_settings = array_merge( $shortcode_settings, Pagination::sanitize( $shortcode_settings ), Review_Schema::sanitize( $shortcode_settings ) );
         return (array) $shortcode_settings;
     }
 

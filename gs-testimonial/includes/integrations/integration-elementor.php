@@ -212,6 +212,14 @@ function load_elementor_widget_class() {
 
         }
 
+        /**
+         * Never let Elementor's element cache store this widget: testimonials change, and the
+         * rating icons point to symbols that are printed once per page load.
+         */
+        protected function is_dynamic_content(): bool {
+            return true;
+        }
+
         protected function render() {
 
             $shortcode_id = $this->get_settings_for_display( 'gs_testimonial_slider_shortcode' );

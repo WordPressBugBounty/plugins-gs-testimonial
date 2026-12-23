@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 ?>
 
-<div id="gstm_popup_form_<?php echo esc_attr( $form_id ); ?>" class="gsp-form-wrapper-div <?php echo esc_attr( $preview_class ?? '' ); ?><?php echo ( isset( $display_mode ) && 'popup' === $display_mode ) ? ' mfp-hide' : ''; ?>">
+<div id="gstm_popup_form_<?php echo esc_attr( $form_id ); ?>" class="gsp-form-wrapper-div<?php echo esc_attr( gstm_form_look_class( $gstm_form_look ?? '' ) ); ?> <?php echo esc_attr( $preview_class ?? '' ); ?><?php echo ( isset( $display_mode ) && 'popup' === $display_mode ) ? ' mfp-hide' : ''; ?>">
 
     <div data-settings="<?php echo esc_attr( json_encode( $form_settings ?? array() ) ); ?>" class="gstm_form_<?php echo esc_attr( $form_id ); ?> gstm-form-wrapper gsp-form-style-03">
 
@@ -46,7 +46,7 @@ defined( 'ABSPATH' ) || exit;
                     continue;
                 }
                 $row_class = ( 'pair' === $row['type'] ) ? 'gstm-theme-3-row gstm-theme-3-row--pair' : 'gstm-theme-3-row gstm-theme-3-row--full';
-                echo '<div class="' . esc_attr( $row_class ) . '" id="gstm-theme-3-row-' . esc_attr( (string) $row_index ) . '">';
+                echo '<div class="' . esc_attr( $row_class ) . '" id="gstm-theme-3-row-' . esc_attr( $row_index . '-' . $form_id ) . '">';
                 foreach ( $visible_fields as $field ) {
                     if ( ! empty( $field_html[ $field ] ) ) {
                         echo $field_html[ $field ]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

@@ -32,6 +32,7 @@
             </select>
         </div>
 
+        <?php gstm_free_lock_start( __( 'Google reCAPTCHA is part of Pro. The hidden spam trap works in the free version.', 'gs-testimonial' ) ); ?>
         <div class="gstm-status gstm-setting-row">
             <div class="gstm-status-label gstm-msg-label">
                 <b><?php esc_html_e( 'Enable Google reCAPTCHA v3', 'gs-testimonial' ); ?></b>
@@ -57,6 +58,7 @@
                 </p>
             </div>
         </div>
+        <?php gstm_free_lock_end(); ?>
     </div>
 
     <div class="gstm-settings-card gstm-card-accent-orange">

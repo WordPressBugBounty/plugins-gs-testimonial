@@ -16,6 +16,9 @@ if ( ! class_exists( __NAMESPACE__ . '\\Template_Loader' ) ) {
         private static $theme_path = '';
 
         private static $child_theme_path = '';
+
+        // These were Pro templates before. Copies in a theme's pro/ folder still work.
+        private static $moved_from_pro = [ 'gs-grid-template-05.php', 'gs-grid-template-09.php', 'gs-grid-template-12.php' ];
         
         public function __construct() {
 
@@ -56,15 +59,20 @@ if ( ! class_exists( __NAMESPACE__ . '\\Template_Loader' ) ) {
                 }
             }
 
-            // Override default template if exist from theme
-            if ( file_exists( self::$theme_path . $template_file ) ) $path = self::$theme_path;
+            $names = [ $template_file ];
 
-            if ( is_child_theme() ) {
-                // Override default template if exist from child theme
-                if ( file_exists( self::$child_theme_path . $template_file ) ) $path = self::$child_theme_path;
+            // The old copies include files that only Pro has.
+            if ( in_array( $template_file, self::$moved_from_pro, true ) && gstm_fs()->can_use_premium_code() ) {
+                $names[] = 'pro/' . $template_file;
             }
 
-            // Return template path, it can be default or overridden by theme
+            // Override default template if exist from child theme, then from theme
+            foreach ( [ is_child_theme() ? self::$child_theme_path : '', self::$theme_path ] as $dir ) {
+                foreach ( $names as $name ) {
+                    if ( $dir && file_exists( $dir . $name ) ) return $dir . $name;
+                }
+            }
+
             return $path . $template_file;
 
         }

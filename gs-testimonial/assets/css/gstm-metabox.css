@@ -433,27 +433,64 @@
 }
 
 /* Upgrade prompt above a locked box (free version). */
+/* Upgrade prompt for a Pro feature: crown, text, Get Pro. Same look as in the blocks and the builder. */
 .gstm-pro-prompt {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 16px;
   margin: 0 0 14px;
-  padding: 12px 14px;
-  background: #f0f2fe;
-  border-left: 4px solid #6472ef;
-  border-radius: 3px;
+  padding: 12px 14px 12px 50px;
+  background: linear-gradient(135deg, #fff7fa, #f8f3ff);
+  border: 1px solid #f3d5e2;
+  border-radius: 10px;
+  text-align: left;
+}
+.gstm-pro-prompt::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(232, 134, 46, .3);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3 7l4.6 4L12 4l4.4 7L21 7l-1.7 11H4.7z'/%3E%3C/svg%3E") center / 14px no-repeat, linear-gradient(135deg, #f7b733, #e8862e);
 }
 .gstm-pro-prompt p {
-  flex: 1 1 260px;
+  flex: 1 1 220px;
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #1d2327;
+  color: #50575e;
 }
-.gstm-pro-prompt .button {
+.gstm-pro-prompt p strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #1d2327;
+  font-weight: 600;
+}
+.gstm-pro-prompt .button,
+.gstm-pro-prompt .button.button-primary {
   flex: 0 0 auto;
+  min-height: 0;
+  padding: 5px 14px;
+  background: linear-gradient(135deg, #e8386a, #a855f7);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, .25);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.gstm-pro-prompt .button:hover,
+.gstm-pro-prompt .button:focus {
+  background: linear-gradient(135deg, #e8386a, #a855f7);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, .35);
+  color: #fff;
 }
 
 /* X (Twitter) and Threads icons: see the note in dev/public/public.scss. */

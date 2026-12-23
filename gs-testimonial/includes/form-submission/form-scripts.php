@@ -34,8 +34,8 @@ class Form_Scripts
         global $post;
         $load_script = false;
 
-        // Free version: the Forms list shows the upgrade card, which needs the builder styles.
-        if ('edit.php' === $hook && ! gstm_forms_enabled() && isset($_GET['post_type']) && 'gs_testimonial_form' === $_GET['post_type']) {
+        // Free version: the Forms list shows a note about the one free form, which needs the builder styles.
+        if ('edit.php' === $hook && ! gstm_forms_pro() && isset($_GET['post_type']) && 'gs_testimonial_form' === $_GET['post_type']) {
             $builder_css = 'includes/form-submission/assets/admin/css/form-admin-builder.css';
             wp_enqueue_style('gstm-admin-builder-css', GSTM_PLUGIN_URI . '/' . $builder_css, array(), self::asset_ver($builder_css));
             return;
@@ -46,15 +46,6 @@ class Form_Scripts
             $load_script = true;
         }
         if (!$load_script) {
-            return;
-        }
-
-        // Free version: the builder is shown locked, so only its styles are needed.
-        if (! gstm_forms_enabled()) {
-            $admin_css   = 'includes/form-submission/assets/admin/css/form-admin.min.css';
-            $builder_css = 'includes/form-submission/assets/admin/css/form-admin-builder.css';
-            wp_enqueue_style('gstm-admin-css', GSTM_PLUGIN_URI . '/' . $admin_css, array(), self::asset_ver($admin_css));
-            wp_enqueue_style('gstm-admin-builder-css', GSTM_PLUGIN_URI . '/' . $builder_css, array('gstm-admin-css'), self::asset_ver($builder_css));
             return;
         }
 
@@ -77,6 +68,7 @@ class Form_Scripts
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce'   => wp_create_nonce('gstm_form_builder_power_nonce'),
             'postId'  => isset($post->ID) ? absint($post->ID) : 0,
+            'isPro'   => gstm_forms_pro(),
             'i18n'    => array(
                 'exported'          => __('Form settings exported.', 'gs-testimonial'),
                 'imported'          => __('Form settings imported. Click Save Changes to keep them.', 'gs-testimonial'),
@@ -127,10 +119,6 @@ class Form_Scripts
      */
     public function public_enqueue_scripts()
     {
-        if (! gstm_forms_enabled()) {
-            return;
-        }
-
         if (self::page_has_form()) {
             self::enqueue_public_assets();
         }
@@ -146,7 +134,7 @@ class Form_Scripts
         $load = false;
         $post = is_singular() ? get_post() : null;
 
-        if ($post instanceof \WP_Post && has_shortcode((string) $post->post_content, 'gstm_form')) {
+        if ($post instanceof \WP_Post && (has_shortcode((string) $post->post_content, 'gstm_form') || has_block('gstm/testimonial-form', $post))) {
             $load = true;
         }
 
@@ -168,18 +156,39 @@ class Form_Scripts
     }
 
     /**
+     * The styles and the star field, for the form preview in the block editor.
+     */
+    public static function enqueue_preview_assets()
+    {
+        $public_css = 'includes/form-submission/assets/public/css/form-public.min.css';
+        $themes_css = 'includes/form-submission/assets/public/css/form-themes.css';
+
+        wp_enqueue_style('gstm-star-rating', GSTM_PLUGIN_URI . '/assets/rateit-js/rateit.css', array(), GSTM_VERSION);
+        wp_enqueue_style('gs-font-awesome', GSTM_PLUGIN_URI . '/assets/libs/font-awesome/css/font-awesome.min.css', array(), GSTM_VERSION);
+        wp_enqueue_style('gstm-metabox', GSTM_PLUGIN_URI . '/assets/css/gstm-metabox.css', array(), GSTM_VERSION);
+        wp_enqueue_style('gstm-public-css', GSTM_PLUGIN_URI . '/' . $public_css, array(), self::asset_ver($public_css));
+        wp_enqueue_style('gstm-form-themes', GSTM_PLUGIN_URI . '/' . $themes_css, array('gstm-public-css'), self::asset_ver($themes_css));
+        wp_enqueue_script('gstm-star-rating', GSTM_PLUGIN_URI . '/assets/rateit-js/jquery.rateit.min.js', array('jquery'), GSTM_VERSION, true);
+    }
+
+    /**
      * Enqueue everything a front-end form needs. Safe to call more than once.
      */
     public static function enqueue_public_assets()
     {
         static $done = false;
 
-        if ($done || ! gstm_forms_enabled()) {
+        if ($done) {
             return;
         }
         $done = true;
 
-        wp_enqueue_media();
+        // The media library (and its ~80 KB of templates) only for people who may upload;
+        // the front-end form itself uses plain file inputs.
+        $can_upload = current_user_can('upload_files');
+        if ($can_upload) {
+            wp_enqueue_media();
+        }
         wp_enqueue_style('gstm-star-rating', GSTM_PLUGIN_URI . '/assets/rateit-js/rateit.css', array(), GSTM_VERSION);
         wp_enqueue_script('gstm-star-rating', GSTM_PLUGIN_URI . '/assets/rateit-js/jquery.rateit.min.js', array('jquery'), GSTM_VERSION, true);
 
@@ -187,9 +196,16 @@ class Form_Scripts
         wp_enqueue_style('gs-font-awesome', GSTM_PLUGIN_URI . '/assets/libs/font-awesome/css/font-awesome.min.css', array(), GSTM_VERSION, 'all');
 
         wp_enqueue_style('gstm-metabox', GSTM_PLUGIN_URI . '/assets/css/gstm-metabox.css', array(), GSTM_VERSION);
-        wp_enqueue_script('gstm-metabox-pro', GSTM_PLUGIN_URI . '/assets/js/gsmtm-metabox.js', array('jquery', 'gs-select2'), GSTM_VERSION, true);
+        // jquery-ui-sortable used to arrive with the media library; social rows need it to reorder.
+        // These two files are Pro only and are not in the free build, so ask for them only when they are there.
+        $has_pro_js = file_exists(GSTM_PLUGIN_DIR . 'assets/js/gsmtm-metabox.js');
+        if ($has_pro_js) {
+            wp_enqueue_script('gstm-metabox-pro', GSTM_PLUGIN_URI . '/assets/js/gsmtm-metabox.js', array('jquery', 'gs-select2', 'jquery-ui-sortable'), GSTM_VERSION, true);
+        }
 
-        wp_enqueue_script('gs-media-uploader', GSTM_PLUGIN_URI . '/assets/js/gs_custom_media_uploader.js', array('jquery', 'media-upload'), GSTM_VERSION, true);
+        if ($can_upload && file_exists(GSTM_PLUGIN_DIR . 'assets/js/gs_custom_media_uploader.js')) {
+            wp_enqueue_script('gs-media-uploader', GSTM_PLUGIN_URI . '/assets/js/gs_custom_media_uploader.js', array('jquery', 'media-upload'), GSTM_VERSION, true);
+        }
         wp_enqueue_script('gs-select2', GSTM_PLUGIN_URI . '/assets/libs/select2/select2.min.js', array('jquery'), GSTM_VERSION, true);
 
         wp_enqueue_style('gs-magnific-popup', GSTM_PLUGIN_URI . '/includes/form-submission/assets/libs/magnific-popup/magnific-popup.min.css', array(), GSTM_VERSION);

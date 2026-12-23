@@ -16,10 +16,10 @@ defined( 'ABSPATH' ) || exit;
 	<?php if ( 'aligned' === $gstm_field_layout ) : ?>
 		<div class="gsp-fst-alignment">
 			<div class="gsp-form-input-label">
-				<label for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $label_text ); ?></label>
+				<label for="<?php echo esc_attr( $gstm_renderer->field_id( $input_id ) ); ?>"><?php echo esc_html( $label_text ); ?></label>
 				<span class="gsp-form-required-star"><?php $gstm_renderer->star( $checkbox_key ); ?></span>
 			</div>
-			<input type="text" name="<?php echo esc_attr( $input_name ); ?>" id="<?php echo esc_attr( $input_id ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" <?php echo $gstm_renderer->req( $checkbox_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo $extra_input_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+			<input type="text" name="<?php echo esc_attr( $input_name ); ?>" id="<?php echo esc_attr( $gstm_renderer->field_id( $input_id ) ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" <?php echo $gstm_renderer->req( $checkbox_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo $extra_input_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		</div>
 		<?php if ( $before_text ) : ?>
 			<span class="gsp-form-before-label gsp-form-beaf-label"><?php echo esc_html( $before_text ); ?></span>
@@ -29,13 +29,13 @@ defined( 'ABSPATH' ) || exit;
 		<?php endif; ?>
 	<?php else : ?>
 		<div class="gsp-form-input-label">
-			<label for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $label_text ); ?></label>
+			<label for="<?php echo esc_attr( $gstm_renderer->field_id( $input_id ) ); ?>"><?php echo esc_html( $label_text ); ?></label>
 			<span class="gsp-form-required-star"><?php $gstm_renderer->star( $checkbox_key ); ?></span>
 		</div>
 		<?php if ( $before_text ) : ?>
 			<span class="gsp-form-before-label gsp-form-beaf-label"><?php echo esc_html( $before_text ); ?></span>
 		<?php endif; ?>
-		<input type="text" name="<?php echo esc_attr( $input_name ); ?>" id="<?php echo esc_attr( $input_id ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" <?php echo $gstm_renderer->req( $checkbox_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo $extra_input_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<input type="text" name="<?php echo esc_attr( $input_name ); ?>" id="<?php echo esc_attr( $gstm_renderer->field_id( $input_id ) ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" <?php echo $gstm_renderer->req( $checkbox_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo $extra_input_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 		<?php if ( $after_text ) : ?>
 			<span class="gsp-form-after-label gsp-form-beaf-label"><?php echo esc_html( $after_text ); ?></span>
 		<?php endif; ?>

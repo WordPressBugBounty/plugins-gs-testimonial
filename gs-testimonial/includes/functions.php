@@ -123,6 +123,147 @@ function get_featured_image(  $postId  ) {
     }
 }
 
+/**
+ * Whether this request may read reviewers' email addresses.
+ *
+ * Pro has a show/hide setting for the email. The free version has none, so there the address is
+ * only for people who work with testimonials in the dashboard (and for WP-CLI and cron).
+ *
+ * @return bool
+ */
+function gstm_can_read_reviewer_email() {
+    if ( gstm_fs()->can_use_premium_code() || wp_doing_cron() || defined( 'WP_CLI' ) && WP_CLI ) {
+        return true;
+    }
+    // admin-ajax.php counts as the dashboard for visitors too, so check the user as well.
+    return is_admin() && current_user_can( 'edit_posts' );
+}
+
+/**
+ * Whether the visibility settings hide a field on every device. Such an email is left out of the
+ * page code, because the hide classes only hide it on screen.
+ *
+ * @param string $key      Field key.
+ * @param array  $settings Visibility settings of the card, popup or single page.
+ * @return bool
+ */
+function gstm_is_hidden_everywhere(  $key, $settings  ) {
+    $map = ( is_array( $settings ) ? $settings[$key] ?? [] : [] );
+    if ( empty( $map ) || !is_array( $map ) ) {
+        return false;
+        // No setting means it is shown.
+    }
+    return empty( $map['desktop'] ) && empty( $map['tablet'] ) && empty( $map['mobile_landscape'] ) && empty( $map['mobile'] );
+}
+
+/**
+ * Get or set whether the cards being printed right now must not get the reviewer's email.
+ *
+ * @param bool|null $hide New value, or null to only read it.
+ * @return bool The value before this call.
+ */
+function gstm_card_email_is_off(  $hide = null  ) {
+    static $off = false;
+    $before = $off;
+    if ( null !== $hide ) {
+        $off = (bool) $hide;
+    }
+    return $before;
+}
+
+/**
+ * Whether the cards of a shortcode or block can be printed without the reviewer's email.
+ *
+ * Card templates read the email once, for the card and for a popup printed inside it. The plugin's
+ * popup files read it again (gstm_popup_email), but a theme's own copy of them may not, so then the
+ * email is only left out when the popup does not need it.
+ *
+ * @param array $settings     Validated shortcode settings.
+ * @param bool  $inline_popup Whether popups are printed with the cards.
+ * @return bool
+ */
+function gstm_can_drop_card_email(  $settings, $inline_popup  ) {
+    if ( !gstm_is_hidden_everywhere( 'gstm_card_email', $settings['card_visibility_settings'] ?? [] ) ) {
+        return false;
+    }
+    if ( !$inline_popup || gstm_is_hidden_everywhere( 'gstm_email', $settings['popup_visibility_settings'] ?? [] ) ) {
+        return true;
+    }
+    foreach ( ['partials/gs-popup-content.php', 'pro/popup/gs-' . sanitize_key( $settings['popup_style'] ?? '' ) . '.php'] as $file ) {
+        $path = Template_Loader::locate_template( $file );
+        if ( !is_wp_error( $path ) && 0 !== strpos( $path, GSTM_PLUGIN_DIR ) ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+/**
+ * The reviewer's email for a popup, which has its own visibility setting.
+ *
+ * @param string $email    Email the card template read.
+ * @param array  $settings Validated shortcode settings.
+ * @return string
+ */
+function gstm_popup_email(  $email, $settings  ) {
+    if ( gstm_is_hidden_everywhere( 'gstm_email', $settings['popup_visibility_settings'] ?? [] ) ) {
+        return '';
+    }
+    // The card is printed without it, so read it for the popup.
+    if ( gstm_card_email_is_off( false ) ) {
+        $email = get_post_meta( get_the_ID(), 'gs_t_client_email_address', true );
+        gstm_card_email_is_off( true );
+    }
+    return $email;
+}
+
+/**
+ * Keep the reviewer's email out of cards that hide it on every device and, in the free version,
+ * out of everything visitors get (cards, popups, single pages, REST). It is done where the value is
+ * read, so template copies in themes are covered too.
+ *
+ * @param mixed  $value    Null, or a value from another filter.
+ * @param int    $post_id  Post ID.
+ * @param string $meta_key Meta key, or '' when all the meta is read.
+ * @param bool   $single   Whether one value was asked for.
+ * @return mixed
+ */
+function gstm_hide_reviewer_email(
+    $value,
+    $post_id,
+    $meta_key,
+    $single
+) {
+    $email_key = 'gs_t_client_email_address';
+    if ( '' !== (string) $meta_key && $email_key !== $meta_key || 'gs_testimonial' !== get_post_type( $post_id ) || gstm_can_read_reviewer_email() && !gstm_card_email_is_off() ) {
+        return $value;
+    }
+    if ( $email_key === $meta_key ) {
+        return ( $single ? '' : [] );
+    }
+    // All the meta at once: the same list without the email.
+    remove_filter( 'get_post_metadata', __NAMESPACE__ . '\\gstm_hide_reviewer_email', 99 );
+    $all = get_post_meta( $post_id );
+    add_filter(
+        'get_post_metadata',
+        __NAMESPACE__ . '\\gstm_hide_reviewer_email',
+        99,
+        4
+    );
+    if ( !is_array( $all ) ) {
+        return $value;
+    }
+    unset($all[$email_key]);
+    return ( $single ? [$all] : $all );
+    // WordPress takes the first item when $single is true.
+}
+
+add_filter(
+    'get_post_metadata',
+    __NAMESPACE__ . '\\gstm_hide_reviewer_email',
+    99,
+    4
+);
 function gstm_is_single_page_enabled() {
     return wp_validate_boolean( plugin()->builder->get( 'enable_single_page', false ) );
 }
@@ -174,7 +315,12 @@ function gstm_is_details_link_enabled(  $link_type  ) {
     return in_array( $link_type, array('popup', 'single_page'), true );
 }
 
-function get_description(  $max_length = 100, $link_type = 'none', $shortcode_id = null  ) {
+function get_description(
+    $max_length = 100,
+    $link_type = 'none',
+    $shortcode_id = null,
+    $unit = ''
+) {
     $max_length = absint( $max_length );
     $content = get_the_content();
     $content = strip_shortcodes( (string) $content );
@@ -182,6 +328,23 @@ function get_description(  $max_length = 100, $link_type = 'none', $shortcode_id
     $content = trim( preg_replace( '/\\s+/', ' ', $content ) );
     if ( $content === '' ) {
         return '';
+    }
+    // By words: keep the first $max_length words.
+    if ( 'words' === $unit && $max_length > 0 ) {
+        $words = preg_split(
+            '/\\s+/u',
+            $content,
+            -1,
+            PREG_SPLIT_NO_EMPTY
+        );
+        if ( count( $words ) > $max_length ) {
+            $description = '<span class="gstm-description">' . esc_html( rtrim( implode( ' ', array_slice( $words, 0, $max_length ) ), " \t,.;:!?-" ) ) . '...</span>';
+            if ( gstm_is_details_link_enabled( $link_type ) && $shortcode_id ) {
+                $description .= gstm_read_more( $link_type, $shortcode_id );
+            }
+            return $description;
+        }
+        return '<span class="gstm-description">' . esc_html( $content ) . '</span>';
     }
     if ( $max_length > 0 && gstm_str_length( $content ) > $max_length ) {
         $description = gstm_safe_excerpt( $content, $max_length );
@@ -207,10 +370,12 @@ function gstm_read_more(  $link_type = 'none', $shortcode_id = null  ) {
             esc_html( $gstm_read_more )
         );
     }
+    // data-gstm-post/key let the popup be fetched on demand (see includes/popup.php).
     return sprintf(
-        '<a class="gstm-popup--link" data-mfp-src="#gstm_popup_%s_%s" aria-label="Testimonial Details Link" href="#">%s</a>',
+        '<a class="gstm-popup--link" data-mfp-src="#gstm_popup_%1$s_%2$s" data-gstm-post="%1$s" data-gstm-key="%3$s" aria-label="Testimonial Details Link" href="#">%4$s</a>',
         absint( get_the_ID() ),
         esc_attr( $shortcode_id ),
+        esc_attr( gstm_popup_key( get_the_ID(), $shortcode_id ) ),
         esc_html( $gstm_read_more )
     );
 }
@@ -419,6 +584,31 @@ function can_preview_pro_option() {
 }
 
 /**
+ * Card designs of the free version. All the others are Pro.
+ *
+ * @return string[]
+ */
+function free_themes() {
+    return [
+        'grid_style1',
+        'grid_style2',
+        'grid_style3',
+        'grid_style5',
+        'grid_style9',
+        'grid_style12'
+    ];
+}
+
+/**
+ * Views of the free version. All the others are Pro.
+ *
+ * @return string[]
+ */
+function free_view_types() {
+    return ['grid', 'list', 'carousel'];
+}
+
+/**
  * Retrives option value.
  * 
  * @since  1.0.0
@@ -461,7 +651,8 @@ function get_carousel_settings(  $settings, $is_ticker = false  ) {
     if ( can_preview_pro_option() ) {
         $getDatas['reverseDirection'] = wp_validate_boolean( $settings['reverse_direction'] );
     }
-    if ( $settings['allow_html'] && can_preview_pro_option() ) {
+    // Masonry used to show the whole text; lines apply there once a unit is set.
+    if ( $settings['allow_html'] && can_preview_pro_option() && ('masonry' !== ($settings['view_type'] ?? '') || !empty( $settings['gs_tm_text_unit'] )) ) {
         $getDatas['gs_tm_line_contl'] = intval( $settings['gs_tm_line_contl'] );
     }
     return $getDatas;
@@ -833,11 +1024,13 @@ function gstm_get_style_for_elements(  $elements, $section_id, $device = ''  ) {
 }
 
 function gstm_get_visibility_class(  $key, $card_visibility_settings  ) {
+    // Names the part, so its place can be changed (see gstm_reorder_card_parts).
+    $part = ( 0 === strpos( $key, 'gstm_card_' ) ? 'gstm-part-' . substr( $key, 10 ) : '' );
     if ( empty( $card_visibility_settings[$key] ) ) {
-        return '';
+        return $part;
     }
     $map = $card_visibility_settings[$key];
-    $classes = [];
+    $classes = ( $part ? [$part] : [] );
     $classes[] = ( !empty( $map['desktop'] ) ? 'gstm-show-desktop' : 'gstm-hide-desktop' );
     $classes[] = ( !empty( $map['tablet'] ) ? 'gstm-show-tablet' : 'gstm-hide-tablet' );
     $classes[] = ( !empty( $map['mobile_landscape'] ) ? 'gstm-show-mobile-landscape' : 'gstm-hide-mobile-landscape' );
@@ -952,6 +1145,30 @@ function gstm_resolve_social_icon_style_suffix(  $social_icon_style  ) {
 /**
  * Render a single social icon anchor.
  */
+/**
+ * Social profiles that have a real address. Empty values and placeholders such as "#"
+ * would print icons that only jump to the top of the page, so they are left out.
+ */
+function gstm_filter_social_links(  $links  ) {
+    $clean = [];
+    foreach ( (array) $links as $icon => $url ) {
+        $url = trim( (string) $url );
+        if ( '' === $url || '#' === $url || 0 === strpos( $url, '#' ) ) {
+            continue;
+        }
+        if ( in_array( strtolower( $url ), [
+            'http://',
+            'https://',
+            'mailto:',
+            'tel:'
+        ], true ) ) {
+            continue;
+        }
+        $clean[$icon] = $url;
+    }
+    return apply_filters( 'gstm_social_links', $clean, $links );
+}
+
 function gstm_render_social_icon_anchor(
     $linkclass,
     $url,
@@ -963,17 +1180,24 @@ function gstm_render_social_icon_anchor(
     $icon = trim( (string) $icon );
     $url = (string) $url;
     $extra_attrs = trim( (string) $extra_attrs );
+    // Icon-only link: give screen readers the network's name.
+    $label = ucwords( str_replace( ['-', '_'], ' ', preg_replace( '/-(f|square|alt)$/', '', $linkclass ) ) );
     return sprintf(
-        '<a class="%s gstm-social-btn" href="%s" target="_blank" itemprop="sameAs"%s><i class="%s"></i></a>',
+        '<a class="%s gstm-social-btn" href="%s" target="_blank" rel="noopener noreferrer" itemprop="sameAs" aria-label="%s"%s><i class="%s" aria-hidden="true"></i></a>',
         esc_attr( $linkclass ),
         esc_url( $url ),
+        esc_attr( $label ),
         ( $extra_attrs ? ' ' . $extra_attrs : '' ),
         esc_attr( $icon )
     );
 }
 
 function gs_wp_star_rating(  $args = array(), $icon_name = 'star'  ) {
-    ?>
+    // Layout fix for the admin list column, printed once instead of with every rating.
+    static $admin_style_done = false;
+    if ( is_admin() && !$admin_style_done ) {
+        $admin_style_done = true;
+        ?>
     <style>
         .column-gs_t_client_rating .gs-star-rating {
             width: 50%;
@@ -981,6 +1205,7 @@ function gs_wp_star_rating(  $args = array(), $icon_name = 'star'  ) {
         }
     </style>
 <?php 
+    }
     $defaults = array(
         'rating' => 0,
         'type'   => 'rating',
@@ -1018,11 +1243,17 @@ function gs_wp_star_rating(  $args = array(), $icon_name = 'star'  ) {
         $title = sprintf( __( '%s rating', 'gs-testimonial' ), number_format_i18n( $rating, 1 ) );
     }
     $icons = gs_ratings_svg_icons( $icon_name );
-    $output = '<div class="gs-star-rating ' . esc_attr( $parsed_args['class'] ) . '">';
+    if ( !$icons ) {
+        $icon_name = 'star';
+        $icons = gs_ratings_svg_icons( 'star' );
+    }
+    // Each icon is printed once per page as a <symbol> and reused (see gstm_svg_use()).
+    $key = 'rating-' . sanitize_key( $icon_name );
+    $output = '<div class="gs-star-rating ' . esc_attr( $parsed_args['class'] ) . '" data-gstm-rating="' . esc_attr( number_format_i18n( $rating, 1 ) ) . '">';
     $output .= '<span class="screen-reader-text">' . $title . '</span>';
-    $output .= str_repeat( $icons['full'], $full_stars );
-    $output .= str_repeat( $icons['half'], $half_stars );
-    $output .= str_repeat( $icons['empty'], $empty_stars );
+    $output .= str_repeat( gstm_svg_use( $key . '-full', $icons['full'] ), $full_stars );
+    $output .= str_repeat( gstm_svg_use( $key . '-half', $icons['half'] ), $half_stars );
+    $output .= str_repeat( gstm_svg_use( $key . '-empty', $icons['empty'] ), $empty_stars );
     $output .= '</div>';
     if ( $parsed_args['echo'] ) {
         echo $output;
@@ -1384,4 +1615,195 @@ if ( !function_exists( __NAMESPACE__ . '\\pricing_url' ) ) {
         return apply_filters( 'gs_testimonial_pricing_url', $url, $medium );
     }
 
+}
+/**
+ * Reusable SVG icons.
+ *
+ * Rating icons used to be printed in full for every star of every testimonial (hundreds of
+ * KB on a big page, and the same clipPath id repeated). On normal page loads each icon is
+ * now printed once as a <symbol> in the footer and every star is a short <use> reference.
+ * AJAX, REST and admin output keep the full inline SVG, since no footer follows them.
+ */
+function gstm_svg_sprites_enabled() {
+    if ( is_admin() || wp_doing_ajax() || wp_is_json_request() || defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+        return false;
+    }
+    // Too late to add symbols once the footer has started.
+    if ( did_action( 'wp_footer' ) ) {
+        return false;
+    }
+    return (bool) apply_filters( 'gstm_svg_sprites', true );
+}
+
+/**
+ * Symbols collected for this page: id => svg.
+ */
+function gstm_svg_registry(  $id = null, $svg = null  ) {
+    static $items = [];
+    if ( null !== $id && !isset( $items[$id] ) ) {
+        $items[$id] = $svg;
+    }
+    return $items;
+}
+
+function gstm_svg_view_box(  $svg  ) {
+    return ( preg_match( '/\\bviewBox="([^"]+)"/i', $svg, $m ) ? $m[1] : '0 0 24 24' );
+}
+
+/**
+ * Markup for one icon: a <use> reference when sprites are on, otherwise the SVG itself.
+ */
+function gstm_svg_use(  $key, $svg  ) {
+    if ( !$svg || !gstm_svg_sprites_enabled() ) {
+        return $svg;
+    }
+    $id = 'gstm-svg-' . sanitize_key( $key );
+    gstm_svg_registry( $id, $svg );
+    return sprintf( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="%1$s" width="100%%" height="100%%" aria-hidden="true" focusable="false"><use href="#%2$s"></use></svg>', esc_attr( gstm_svg_view_box( $svg ) ), esc_attr( $id ) );
+}
+
+/**
+ * Print the symbols once, hidden but not display:none (clip paths inside it must still work).
+ */
+function gstm_print_svg_sprite() {
+    $items = gstm_svg_registry();
+    if ( empty( $items ) ) {
+        return;
+    }
+    echo '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="gstm-svg-sprite" style="position:absolute;width:0;height:0;overflow:hidden">';
+    foreach ( $items as $id => $svg ) {
+        printf(
+            '<symbol id="%1$s" viewBox="%2$s">%3$s</symbol>',
+            esc_attr( $id ),
+            esc_attr( gstm_svg_view_box( $svg ) ),
+            $svg
+        );
+        // phpcs:ignore WordPress.Security.EscapeOutput -- static plugin SVG.
+    }
+    echo '</svg>';
+}
+
+add_action( 'wp_footer', __NAMESPACE__ . '\\gstm_print_svg_sprite', 1 );
+/**
+ * Card parts that can change place, by group. A part only moves among the parts of its own group
+ * that sit in the same box, so every design keeps its shape.
+ */
+function gstm_card_order_groups() {
+    return [
+        'text'   => ['gstm_card_title', 'gstm_card_description', 'gstm_card_ratings'],
+        'person' => [
+            'gstm_card_reviewer_name',
+            'gstm_card_reviewer_designation',
+            'gstm_card_company_name',
+            'gstm_card_mobile',
+            'gstm_card_email'
+        ],
+    ];
+}
+
+/**
+ * Keep only known movable parts, each once.
+ */
+function gstm_sanitize_card_order(  $order  ) {
+    $allowed = array_merge( ...array_values( gstm_card_order_groups() ) );
+    $clean = [];
+    foreach ( (array) $order as $key ) {
+        if ( is_string( $key ) && in_array( $key, $allowed, true ) && !in_array( $key, $clean, true ) ) {
+            $clean[] = $key;
+        }
+    }
+    return $clean;
+}
+
+/**
+ * Put the parts of printed cards in the picked order.
+ *
+ * The parts really move in the page, so screen readers read them in the new order too.
+ * With no order picked the cards are returned untouched.
+ *
+ * @param string $html  The printed cards.
+ * @param array  $order Card part keys, in the wanted order.
+ * @return string
+ */
+function gstm_reorder_card_parts(  $html, $order  ) {
+    $order = gstm_sanitize_card_order( $order );
+    if ( count( $order ) < 2 || false === strpos( $html, 'gstm-part-' ) || !class_exists( 'DOMDocument' ) ) {
+        return $html;
+    }
+    $doc = new \DOMDocument();
+    $previous = libxml_use_internal_errors( true );
+    $loaded = $doc->loadHTML( '<?xml encoding="utf-8"?><div id="gstm-order-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+    libxml_clear_errors();
+    libxml_use_internal_errors( $previous );
+    if ( !$loaded ) {
+        return $html;
+    }
+    $xpath = new \DOMXPath($doc);
+    $changed = false;
+    $place = static function ( $node ) {
+        $i = 0;
+        while ( $node = $node->previousSibling ) {
+            $i++;
+        }
+        return $i;
+    };
+    foreach ( gstm_card_order_groups() as $keys ) {
+        $wanted = array_values( array_intersect( $order, $keys ) );
+        if ( count( $wanted ) < 2 ) {
+            continue;
+        }
+        $rank = array_flip( $wanted );
+        // The group's parts, gathered by the box they sit in.
+        $boxes = [];
+        foreach ( $keys as $key ) {
+            $class = 'gstm-part-' . substr( $key, 10 );
+            foreach ( $xpath->query( '//*[contains(concat(" ", normalize-space(@class), " "), " ' . $class . ' ")]' ) as $node ) {
+                $boxes[$node->parentNode->getNodePath()][] = [
+                    'key'  => $key,
+                    'node' => $node,
+                    'at'   => $place( $node ),
+                ];
+            }
+        }
+        foreach ( $boxes as $parts ) {
+            if ( count( $parts ) < 2 ) {
+                continue;
+            }
+            // Their places now, and the order they should take those places in.
+            usort( $parts, static function ( $a, $b ) {
+                return $a['at'] <=> $b['at'];
+            } );
+            $next = $parts;
+            usort( $next, static function ( $a, $b ) use($rank) {
+                $ra = $rank[$a['key']] ?? PHP_INT_MAX;
+                $rb = $rank[$b['key']] ?? PHP_INT_MAX;
+                return ( $ra === $rb ? $a['at'] <=> $b['at'] : $ra <=> $rb );
+            } );
+            if ( array_column( $next, 'key' ) === array_column( $parts, 'key' ) ) {
+                continue;
+            }
+            // Mark each place, take the parts out, and put them back in the new order.
+            $marks = [];
+            foreach ( $parts as $part ) {
+                $mark = $doc->createComment( 'gstm' );
+                $part['node']->parentNode->insertBefore( $mark, $part['node'] );
+                $marks[] = $mark;
+            }
+            foreach ( $parts as $part ) {
+                $part['node']->parentNode->removeChild( $part['node'] );
+            }
+            foreach ( $marks as $i => $mark ) {
+                $mark->parentNode->replaceChild( $next[$i]['node'], $mark );
+            }
+            $changed = true;
+        }
+    }
+    if ( !$changed ) {
+        return $html;
+    }
+    $out = '';
+    foreach ( $doc->getElementById( 'gstm-order-root' )->childNodes as $child ) {
+        $out .= $doc->saveHTML( $child );
+    }
+    return $out;
 }

@@ -10,7 +10,11 @@ $saved_form_data = shortcode_atts( allow_defauls(), $saved_form_data );
 
 // Brand-new forms: enable default visible fields until the builder is saved once.
 if ( ! is_array( $raw_form_meta ) || empty( $raw_form_meta ) ) {
-	$saved_form_data = wp_parse_args( get_default_form_switchers(), $saved_form_data );
+	$gstm_new_switchers = get_default_form_switchers();
+	if ( ! gstm_forms_pro() ) {
+		$gstm_new_switchers = array_intersect_key( $gstm_new_switchers, array_flip( gstm_free_form_fields() ) );
+	}
+	$saved_form_data = wp_parse_args( $gstm_new_switchers, $saved_form_data );
 }
 
 extract( $saved_form_data );
@@ -22,8 +26,9 @@ $form_status    = get_post_status( $form_id );
 $status_label   = $form_status ? get_post_status_object( $form_status ) : null;
 $status_text    = $status_label && ! empty( $status_label->label ) ? $status_label->label : __( 'Draft', 'gs-testimonial' );
 
-// The form builder is a pro feature: the free version shows it locked.
-$gstm_builder_locked = ! gstm_forms_enabled();
+// The free version uses the builder with one form and five fields; the rest shows locked.
+$gstm_builder_locked = false;
+$gstm_free_id        = gstm_forms_pro() ? 0 : gstm_free_form_id();
 ?>
 
 <div class="gstm-form-wrapper gstm-modern-builder">
@@ -49,6 +54,25 @@ $gstm_builder_locked = ! gstm_forms_enabled();
 			</div>
 		</div>
 	</div>
+
+	<?php if ( $gstm_free_id && $gstm_free_id !== (int) $form_id ) : ?>
+	<div class="gstm-free-form-note is-warning">
+		<span class="dashicons dashicons-warning" aria-hidden="true"></span>
+		<p>
+			<?php
+			/* translators: %s: title of the form the free version shows. */
+			printf( esc_html__( 'The free version shows one form, %s. This form is kept, but visitors will not see it until you upgrade.', 'gs-testimonial' ), '<a href="' . esc_url( get_edit_post_link( $gstm_free_id ) ) . '">' . esc_html( get_the_title( $gstm_free_id ) ? get_the_title( $gstm_free_id ) : '#' . $gstm_free_id ) . '</a>' );
+			?>
+		</p>
+		<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( \GSTM\pricing_url( 'testimonial-forms' ) ); ?>"><?php esc_html_e( 'Get unlimited forms', 'gs-testimonial' ); ?></a>
+	</div>
+	<?php elseif ( ! gstm_forms_pro() && ! empty( $_GET['gstm_one_form'] ) ) : ?>
+	<div class="gstm-free-form-note">
+		<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
+		<p><?php esc_html_e( 'The free version includes one form, so here it is. More forms are part of Pro.', 'gs-testimonial' ); ?></p>
+		<a class="button button-primary" target="_blank" rel="noopener" href="<?php echo esc_url( \GSTM\pricing_url( 'testimonial-forms' ) ); ?>"><?php esc_html_e( 'Get unlimited forms', 'gs-testimonial' ); ?></a>
+	</div>
+	<?php endif; ?>
 
 	<?php if ( $gstm_builder_locked ) : ?>
 	<div class="gstm-pro-lock gstm-pro-lock-builder">

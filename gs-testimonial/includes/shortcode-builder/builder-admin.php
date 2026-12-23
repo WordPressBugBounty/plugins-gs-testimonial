@@ -62,7 +62,8 @@ trait Builder_Admin
             ),
             'ajaxurl'  => admin_url('admin-ajax.php'),
             'adminurl' => admin_url(),
-            'siteurl'  => home_url()
+            'siteurl'  => home_url(),
+            'images_url' => GSTM_PLUGIN_URI . '/assets/img/'
         );
         $data['shortcode_settings'] = $this->get_shortcode_default_settings();
         $data['shortcode_options']  = $this->get_shortcode_default_options();

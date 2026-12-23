@@ -117,6 +117,8 @@ trait Builder_Usage
         if (preg_match_all('/<!-- wp:gstm\/shortcodes(?:\s+(\{.*?\}))?\s*\/?-->/s', $content, $blocks)) {
             foreach ($blocks[1] as $attributes) {
                 $attributes = json_decode($attributes, true);
+                // Designed in the editor: no saved shortcode involved.
+                if ('custom' === ($attributes['source'] ?? '')) continue;
                 $ids[]      = ! empty($attributes['shortcode']) ? $attributes['shortcode'] : $this->default_usage_shortcode_id();
             }
         }
@@ -162,7 +164,8 @@ trait Builder_Usage
 
         return [
             'id'       => $post_id,
-            'title'    => get_the_title($post_id) ?: __('(no title)', 'gs-testimonial'),
+            // The list prints it as text, so turn entities such as &#038; back into characters.
+            'title'    => html_entity_decode(get_the_title($post_id), ENT_QUOTES, get_bloginfo('charset')) ?: __('(no title)', 'gs-testimonial'),
             'type'     => $type ? $type->labels->singular_name : '',
             'edit_url' => get_edit_post_link($post_id, 'raw'),
         ];

@@ -507,6 +507,11 @@ class Scripts {
             if ( !isset( $wp_scripts->registered[$handle] ) ) {
                 return;
             }
+            // A page's saved list can name a Pro script after Pro is gone. One missing dependency
+            // makes WordPress skip the whole script, so keep only the ones this site has.
+            $scripts = array_filter( $scripts, function ( $script ) use($wp_scripts) {
+                return isset( $wp_scripts->registered[$script] );
+            } );
             $wp_scripts->registered[$handle]->deps = array_unique( array_merge( $wp_scripts->registered[$handle]->deps, $scripts ) );
         } );
     }

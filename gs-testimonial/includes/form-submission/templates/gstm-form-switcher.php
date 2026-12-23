@@ -49,16 +49,29 @@ $gstm_switcher_fields = array(
     <div class="gstm-filed-lists gstm-field-switcher-grid">
         <ul>
             <?php foreach ($gstm_switcher_fields as $field_name => $field) : ?>
-                <?php $is_checked = (isset(${$field_name}) && ${$field_name} === 'on'); ?>
+                <?php
+                $is_locked  = ! gstm_forms_pro() && ! in_array($field_name, gstm_free_form_fields(), true);
+                $is_checked = ! $is_locked && (isset(${$field_name}) && ${$field_name} === 'on');
+                ?>
                 <li>
-                    <label class="gstm-field-toggle-card <?php echo $is_checked ? 'is-enabled' : ''; ?>">
+                    <label class="gstm-field-toggle-card <?php echo $is_checked ? 'is-enabled' : ''; ?> <?php echo $is_locked ? 'is-locked' : ''; ?>">
                         <span class="dashicons <?php echo esc_attr($field['icon']); ?>"></span>
                         <span class="gstm-field-toggle-title"><?php echo esc_html($field['label']); ?></span>
-                        <input type="checkbox" name="<?php echo esc_attr($field_name); ?>" value="on" <?php checked($is_checked); ?>>
-                        <span class="gstm-toggle-ui" aria-hidden="true"></span>
+                        <?php if ($is_locked) : ?>
+                            <span class="gstm-free-lock__pill"><span class="dashicons dashicons-lock" aria-hidden="true"></span>PRO</span>
+                        <?php else : ?>
+                            <input type="checkbox" name="<?php echo esc_attr($field_name); ?>" value="on" <?php checked($is_checked); ?>>
+                            <span class="gstm-toggle-ui" aria-hidden="true"></span>
+                        <?php endif; ?>
                     </label>
                 </li>
             <?php endforeach; ?>
+            <?php if (! gstm_forms_pro()) : ?>
+                <li class="gstm-field-switcher-note">
+                    <?php esc_html_e('Name, email, testimonial, rating and photo are free. The other fields are part of Pro.', 'gs-testimonial'); ?>
+                    <a target="_blank" rel="noopener" href="<?php echo esc_url(\GSTM\pricing_url('testimonial-forms')); ?>"><?php esc_html_e('Upgrade', 'gs-testimonial'); ?></a>
+                </li>
+            <?php endif; ?>
         </ul>
     </div>
 </div>

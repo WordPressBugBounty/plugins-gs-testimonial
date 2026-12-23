@@ -24,11 +24,6 @@ class Ajax_Handler {
 
 	public function gstm_form_submit() {
 
-		// Testimonial Forms are a Pro feature.
-		if ( ! gstm_forms_enabled() ) {
-			wp_send_json_error( array( 'message' => esc_html__( 'Testimonial submissions are not available.', 'gs-testimonial' ) ), 403 );
-		}
-
 		$status = check_ajax_referer( 'gstm_form_submission_nonce', '_wpnonce', false );
 
 		$form_id = isset( $_POST['form_id'] ) ? absint( $_POST['form_id'] ) : 0;
@@ -68,7 +63,8 @@ class Ajax_Handler {
 	}
 
 	public function handle_video_upload() {
-		if ( ! gstm_forms_enabled() ) {
+		// Video testimonials are part of Pro.
+		if ( ! gstm_forms_pro() ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Video uploads are not available.', 'gs-testimonial' ) ), 403 );
 		}
 

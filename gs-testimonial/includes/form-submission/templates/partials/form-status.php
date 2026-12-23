@@ -11,6 +11,8 @@
         <span class="gstm-tab-hero-icon dashicons dashicons-email-alt2"></span>
     </div>
 
+    <?php gstm_free_lock_start( __( 'Email notifications and the default status are part of Pro. New testimonials wait for your review.', 'gs-testimonial' ) ); ?>
+
     <div class="gstm-settings-card gstm-card-accent-teal gstm-submission-status-card">
         <div class="gstm-card-title-row">
             <div>
@@ -63,5 +65,7 @@
             <?php include_once GSTM_PLUGIN_DIR . 'includes/form-submission/templates/partials/status/approval-notification.php'; ?>
         </div>
     </div>
+
+<?php gstm_free_lock_end(); ?>
 
 </div>

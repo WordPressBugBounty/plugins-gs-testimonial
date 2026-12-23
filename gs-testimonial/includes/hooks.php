@@ -19,6 +19,11 @@ class Hooks {
         add_filter( 'body_class', [ $this, 'single_body_class' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'single_enqueue_shortcode_assets' ], 10001 );
 
+        // The scripts a page needs differ between Free and Pro, so build the saved lists again.
+        gstm_fs()->add_action( 'after_license_change', function () {
+            gsTestimonialAssetGenerator()->assets_purge_all();
+        } );
+
         register_activation_hook( GSTM_PLUGIN_FILE, [ $this, 'plugin_activate' ] );
         add_action( 'admin_init', [ $this, 'maybe_redirect_to_welcome' ] );
         add_action( 'current_screen', [ $this, 'set_hidden_page_title' ] );
@@ -62,6 +67,8 @@ class Hooks {
         if ( is_singular( 'gs_testimonial' ) && gstm_is_single_page_enabled() ) {
             $classes[] = 'gstm-single-testimonial-page';
             $classes[] = 'gstm-single-style-' . sanitize_html_class( gstm_get_active_single_page_style() );
+            // Single page look: the refreshed design unless Preferences keep the original one.
+            $classes[] = ( 'classic' === plugin()->builder->get( 'single_page_look', 'modern' ) ) ? 'gstm-single-classic' : 'gstm-single-modern';
 
             if ( ! empty( $_GET['gstm_single_preview'] ) ) {
                 $classes[] = 'gstm-single-preview-page';

@@ -18,6 +18,6 @@ if ($allow_html && can_preview_pro_option()) : ?>
 
 <?php else: ?>
 
-    <div class="box-content"><?php echo wpautop(get_description($gs_tm_details_contl, $gstm_link_type ?? 'popup', $shortcode_id)); ?></div>
+    <div class="box-content"><?php echo wpautop(get_description($gs_tm_details_contl, $gstm_link_type ?? 'popup', $shortcode_id, $gs_tm_text_unit ?? '')); ?></div>
 
 <?php endif; ?>

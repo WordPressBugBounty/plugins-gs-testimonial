@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "gstm/shortcodes",
+	"title": "Testimonials",
+	"category": "solid-testimonials",
+	"description": "Show customer testimonials in a grid, slider and more, designed right in the editor.",
+	"keywords": [ "testimonial", "review", "slider" ],
+	"textdomain": "gs-testimonial",
+	"attributes": {
+		"source": {
+			"type": "string",
+			"enum": [ "saved", "custom" ],
+			"default": "saved"
+		},
+		"shortcode": {
+			"type": "string",
+			"default": ""
+		},
+		"setup": {
+			"type": "boolean"
+		},
+		"settings": {
+			"type": "object",
+			"default": {}
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"html": false,
+		"color": {
+			"text": false,
+			"background": true,
+			"gradients": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"example": {
+		"viewportWidth": 1100,
+		"attributes": {
+			"source": "custom",
+			"settings": {
+				"count": 3
+			}
+		}
+	},
+	"editorScript": "gs-testimonial-block",
+	"editorStyle": "gs-testimonial-block-editor"
+}

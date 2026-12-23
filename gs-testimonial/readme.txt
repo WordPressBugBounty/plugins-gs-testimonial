@@ -2,18 +2,18 @@
 Contributors: gsplugins, itszaman, samdani, freemius
 Donate link: https://www.paypal.com/donate/?hosted_button_id=K7K8YF4U3SCNQ
 Tags: testimonials, testimonial slider, customer reviews, social proof, testimonial showcase
-Requires at least: 6.0
-Tested up to: 7.1
+Requires at least: 6.2
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.0
+Stable tag: 3.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Show customer testimonials and reviews with photos, star ratings and company details in a testimonial slider or grid. No coding needed.
+Show customer testimonials and reviews with photos, job titles and star ratings in a testimonial slider, grid or list. No coding needed.
 
 == Description ==
 
-**Solid Testimonials** shows what your customers say about you. Add each testimonial once with the reviewer's photo, name, company, job title and star rating, then display them anywhere as a testimonial slider or grid. Pick a design in the shortcode builder, see it in the live preview, and paste one shortcode or block.
+**Solid Testimonials** shows what your customers say about you. Add each testimonial once with the reviewer's photo, name, job title and star rating, then display them anywhere as a testimonial slider, grid or list. Pick a design in the shortcode builder, see it in the live preview, and paste one shortcode or block.
 
 Real reviews from real customers are one of the easiest ways to build trust on a homepage, landing page, pricing page or product page.
 
@@ -31,24 +31,30 @@ Real reviews from real customers are one of the easiest ways to build trust on a
 ### Why site owners choose Solid Testimonials
 
 * **Set up in minutes:** a dedicated Testimonials menu, a shortcode builder with live preview, and one-click demo data.
-* **Everything a review needs:** reviewer photo, name, company, job title, star rating, company logo, website, video URL and social links.
+* **The details that build trust:** reviewer photo, name, job title and star rating. Pro adds company, company logo, website, video and social links.
 * **Looks right on every screen:** set the number of columns for desktop, tablet and mobile.
 * **Fast:** scripts and styles load only on pages that show testimonials.
-* **Works with your builder:** Gutenberg block, Elementor, Divi, WPBakery, Beaver Builder, Oxygen, Flatsome UX Builder, the Newspaper theme and the Genesis Framework.
+* **Built for the block editor:** design testimonials right in the editor with a live preview, start from 16 ready-made sections, and add a rating summary, a single testimonial or a testimonial form as blocks.
+* **Works with your builder:** Elementor, Divi, WPBakery, Beaver Builder, Oxygen, Flatsome UX Builder, the Newspaper theme and the Genesis Framework.
 
 ### Free features
 
-* **Grid and carousel views** with 3 ready-made designs.
+* **Grid, list and carousel views** with 6 ready-made designs, in a Modern or Classic card look.
+* **Gutenberg blocks:** Testimonials, Rating Summary, Single Testimonial and Testimonial Form, with a template library of 11 free ready-made sections and a Section panel for background, space, corners, shadow and hide by screen.
+* **Review schema (JSON-LD)** so search engines can read your reviews.
+* **Load more button** under your testimonials.
 * **Shortcode builder with live preview:** create, edit, clone and delete testimonial shortcodes.
 * **Carousel controls:** speed, autoplay, autoplay delay, pause on hover, arrows, dots and how many testimonials move per slide.
 * **Responsive columns** for desktop, tablet and mobile.
-* **Show or hide** the reviewer image, job title, company and star rating.
-* **Review length control** with a "Read more" link, or allow full HTML formatting.
-* **Star ratings** with a choice of rating icons.
-* **Categories and tags:** include or exclude them to choose which testimonials appear.
+* **Show or hide** the reviewer image, name, job title and star rating.
+* **Review length control** by words or characters, with a "Read more" link.
+* **Per-screen parts:** hide the title, rating, photo or any other part on desktop, tablet or phone, and change their order on the card.
+* **Star ratings** from 1 to 5 in the color you choose.
+* **Categories:** include or exclude them to choose which testimonials appear. You can also add tags to organize your testimonials.
 * **Sorting** by ID, title, date or random.
 * **Unlimited testimonials.**
-* **Reviewer details:** name, company, job title, email, address, phone, website, video URL, company logo and 40 social profile icons with drag-and-drop order.
+* **Reviewer details:** photo, name, job title and star rating.
+* **One testimonial form:** let visitors send you a testimonial with their name, email, text, rating and photo. New ones wait for your approval, the email address is only shown to you in the dashboard, and a hidden honeypot field helps stop spam.
 * **Export and import** testimonials, plus one-click demo data.
 * **Single testimonial pages** that you can turn on or off.
 * **Custom CSS** and **template overrides** in your child theme.
@@ -58,8 +64,18 @@ Real reviews from real customers are one of the easiest ways to build trust on a
 
 [Solid Testimonials Pro](https://www.gsplugins.com/product/gs-testimonial-slider/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=pro-section) adds:
 
-* **Masonry and filter views:** a masonry wall of reviews, or tabs that let visitors filter testimonials by category, tag or rating.
-* **16 more designs,** including slider designs with a popup and video popup.
+* **Card Builder block:** build your own testimonial card from small blocks.
+* **5 more ready-made sections** in the template library, and more Section panel options: show by login or dates, entrance animation, hover effects and wave or curve edges.
+* **Page numbers and infinite scroll,** and more review schema item types.
+* **Masonry, filter and ticker views:** a masonry wall of reviews, tabs that let visitors filter testimonials by category, tag or rating, or a continuous ticker.
+* **13 more designs,** including slider designs with a popup and video popup.
+* **More reviewer details:** company, company logo, email, phone, address, website, video URL and social profiles with more than 400 icons.
+* **More testimonial forms:** as many forms as you need, with extra fields, video, form themes, reCAPTCHA and email notifications.
+* **More ways to choose testimonials:** include or exclude by tag, author or star rating.
+* **More rating icons,** such as hearts, thumbs up and trophies.
+* **HTML formatting in reviews:** bold text, links and line breaks.
+* **More styling:** gradient card backgrounds, plus fonts and colors for the review text and reviewer details.
+* **Bulk import from CSV.**
 * **Author image shapes:** square, circle and rounded, each with or without a shadow.
 * **Grayscale image modes:** always gray, gray on hover, or gray to color.
 * **Custom order:** drag and drop testimonials into the exact order you want.
@@ -70,15 +86,15 @@ Plans start at $49 per year, with a 7-day money-back guarantee. [Compare Pro pla
 
 ### How it works
 
-1. Go to **Solid Testimonials > Add New**. Add the testimonial text, the reviewer's photo as the featured image, and their name, company, job title and rating.
+1. Go to **Solid Testimonials > Add New**. Add the testimonial text, the reviewer's photo as the featured image, and their name, job title and rating.
 2. Go to **Solid Testimonials > Shortcode**, create a shortcode and pick a view and design. The live preview updates as you change settings.
 3. Copy the shortcode, for example `[gs_testimonial id=1]`, into any page or post, or use the Solid Testimonials block or widget in your page builder.
 
 Each shortcode has three tabs:
 
-* **General:** view, design, image size and style, columns per device, which details to show, review length and carousel settings.
-* **Style:** colors for the box, text, reviewer details, ratings and "Read more" links, plus carousel arrows and dots.
-* **Query:** how many testimonials to show, sorting, and which categories, tags and authors to include or exclude.
+* **General:** view, design, image size, columns per device, which details to show, review length and carousel settings.
+* **Style:** colors for the box, title and ratings, plus carousel arrows and dots. Pro adds fonts and colors for the other text.
+* **Query:** how many testimonials to show, sorting, and which categories to include or exclude. Pro adds tags, authors and star ratings.
 
 Under **Preferences** you can change the "Read more" text and add custom CSS.
 
@@ -133,7 +149,7 @@ Then add `[gs_testimonial id=#]` where you want the testimonials to show. See th
 == Frequently Asked Questions ==
 
 = How do I add a new testimonial? =
-Go to **Solid Testimonials > Add New**. Enter a title and the testimonial text, set the reviewer's photo as the featured image, then fill in the reviewer's name, company, job title, rating and any other details you want. Assign a category if you like and publish. See [Add a new testimonial](https://docs.gsplugins.com/gs-testimonial-slider/manage-the-testimonials/add-new-testimonial/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-add) for a step-by-step guide.
+Go to **Solid Testimonials > Add New**. Enter a title and the testimonial text, set the reviewer's photo as the featured image, then fill in the reviewer's name, job title and rating. Assign a category if you like and publish. Pro adds fields for company, email, phone, address, website, video URL, company logo and social profiles. See [Add a new testimonial](https://docs.gsplugins.com/gs-testimonial-slider/manage-the-testimonials/add-new-testimonial/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-add) for a step-by-step guide.
 
 = How many testimonials can I add? =
 As many as you need. There is no limit in the free version.
@@ -142,16 +158,19 @@ As many as you need. There is no limit in the free version.
 300 × 300 pixels works well. WordPress creates smaller sizes automatically, and you can pick thumbnail, medium or large in the shortcode settings.
 
 = Can I add video testimonials? =
-Yes. Each testimonial has a Video URL field. Pro includes designs that play the video in a popup.
+Yes, with Pro. Each testimonial gets a Video URL field, and Pro includes designs that play the video in a popup.
 
 = Can I show star ratings? =
-Yes. Give each testimonial a rating and choose which rating icon to use. You can hide ratings in any shortcode.
+Yes. Give each testimonial a rating and it shows as stars. You can change their color or hide ratings in any shortcode. Pro adds other rating icons, such as hearts and thumbs up.
 
 = Can I add social media links for each reviewer? =
-Yes. There are 40 social profile icons, including LinkedIn, Facebook, X (Twitter), Instagram and YouTube. Drag and drop to change their order, or hide them.
+Yes, with Pro. There are more than 400 icons, including LinkedIn, Facebook, X (Twitter), Instagram and YouTube. Drag and drop to change their order, or hide them.
+
+= Can customers send me their own testimonials? =
+Yes. The free version includes one form with name, email, testimonial, rating and photo fields. Each new testimonial stays pending until you publish it, and visitors never see the email address. Pro lets you choose whether to show it, and adds more forms, extra fields, video, form themes, reCAPTCHA and email notifications.
 
 = Can I show different testimonials on different pages? =
-Yes. Create a shortcode for each page and choose which categories, tags or authors it includes. For example, one for your homepage and one for each service page.
+Yes. Create a shortcode for each page and choose which categories it includes. For example, one for your homepage and one for each service page. Pro can also choose by tag, author or star rating.
 
 = Does it work with Elementor, Divi and other page builders? =
 Yes. It has a Gutenberg block and native widgets or modules for Elementor, Divi, WPBakery, Beaver Builder, Oxygen and the Newspaper theme. In Flatsome UX Builder or any other builder, paste the shortcode into an HTML or shortcode element. See the [page builder guides](https://docs.gsplugins.com/gs-testimonial-slider/page-builder-support/gutenberg/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-builders).
@@ -169,21 +188,21 @@ Yes. Click **Clone** next to any shortcode to copy it with all its settings, the
 Yes. Copy a template to your child theme to override it. See [template override](https://docs.gsplugins.com/gs-testimonial-slider/template-override/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-templates).
 
 = What is the difference between the free and Pro versions? =
-The free version gives you grid and carousel views with 3 designs and unlimited testimonials. Pro adds masonry and filter views, 16 more designs including popup and video popup designs, author image shapes, grayscale effects, drag-and-drop custom order, reverse carousel direction and priority support. See the [Pro features and plans](https://www.gsplugins.com/product/gs-testimonial-slider/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-pro).
+The free version gives you grid, list and carousel views with 6 designs, unlimited testimonials, star ratings and one testimonial form. Pro adds masonry, filter and ticker views, 13 more designs including popup and video popup designs, company, contact and social details for each reviewer, more forms with extra fields and video, more rating icons, filtering by tag, author and rating, author image shapes, grayscale effects, drag-and-drop custom order, reverse carousel direction and priority support. See the [Pro features and plans](https://www.gsplugins.com/product/gs-testimonial-slider/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=gs-testimonial-slider&utm_content=faq-pro).
 
 = How many testimonials should I show on a page? =
-Enough to show a pattern, without burying the best ones. Three to six short, specific testimonials with a name, photo and company usually work well on a homepage or pricing page. Put a longer list on a dedicated reviews page.
+Enough to show a pattern, without burying the best ones. Three to six short, specific testimonials with a name, photo and job title usually work well on a homepage or pricing page. Put a longer list on a dedicated reviews page.
 
 == Screenshots ==
 1. Slider design 1 with popup.
-2. Slider design 6 with popup.
+2. Slider design 6 with popup (Pro).
 3. Slider design 9 with popup.
 4. Slider design 12. See the demo for more slider designs.
-5. Slider design 18 with video popup.
-6. Grid design 4 in multiple colors.
-7. Filter view. See the demo for more filter designs.
-8. Masonry view. See the demo for more masonry designs.
-9. Custom order: drag and drop testimonials, then in the shortcode's Query tab set Order By to Custom Order.
+5. Slider design 18 with video popup (Pro).
+6. Grid design 4 in multiple colors (Pro).
+7. Filter view (Pro). See the demo for more filter designs.
+8. Masonry view (Pro). See the demo for more masonry designs.
+9. Custom order (Pro): drag and drop testimonials, then in the shortcode's Query tab set Order By to Custom Order.
 10. Adding a new testimonial.
 11. All testimonials list.
 12. List of saved shortcodes.
@@ -193,6 +212,22 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 16. Query settings tab.
 
 == Changelog ==
+
+= Version 3.4.1 - Dec 23, 2026 =
+* [Added]: Rebuilt Gutenberg blocks with a live preview and every shortcode builder setting.
+* [Added]: Template library with 16 ready-made sections.
+* [Added]: Rating Summary, Single Testimonial, Testimonial Form and Card Builder (Pro) blocks.
+* [Added]: Section settings for blocks: background, spacing, border, shadow and visibility.
+* [Added]: Modern card look for all designs, with a Classic option.
+* [Added]: Reorder card parts and hide them per screen size.
+* [Added]: Load more button. Pro adds page numbers and infinite scroll.
+* [Added]: Review schema (JSON-LD) for search engines.
+* [Added]: Native Divi 5 module.
+* [Added]: Free version: 6 designs, a List view and a basic testimonial form.
+* [Updated]: Faster pages: popups load only when they are opened.
+* [Updated]: Requires WordPress 6.2 or newer.
+* [Fixed]: Reviewer emails stay hidden in the free version, plus form, slider, popup, filter and mobile layout fixes.
+* [Note]: Existing cards switch to the Modern look. Choose Classic in Card Look to keep the old one.
 
 = Version 3.4.0 - Dec 8, 2026 =
 * [Fixed]: Security fixes for the shortcode preview, settings, imports and forms.
@@ -489,6 +524,9 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 * Initial release
 
 == Upgrade Notice ==
+
+= 3.4.1 =
+New Gutenberg blocks, a template library and a Modern card look. Existing cards switch to the Modern look after the update; choose Classic in Card Look to keep the old one. Now requires WordPress 6.2 or newer.
 
 = 3.4.0 =
 Security release: fixes a cross-site scripting issue in the shortcode preview and hardens settings, imports and forms. Please update as soon as possible.

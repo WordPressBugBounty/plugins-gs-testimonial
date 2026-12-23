@@ -132,6 +132,8 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
         $selector_divi = '#et-boc .et-l div ' . $selector;
         $popupSelector = '.gstm_popup_shortcode_' . $shortCodeId;
         $singleSelector = '#gstm_single_testimonial';
+        echo Card_Gap::css( $selector, $settings );
+        // phpcs:ignore WordPress.Security.EscapeOutput -- numbers only.
         if ( !empty( $settings['item_bg_color'] ) ) {
             $this->generateStyle(
                 $selector,
@@ -198,6 +200,14 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
                 $selector,
                 $selector_divi,
                 ' .gs-star-rating',
+                '--star-rating',
+                $settings['ratings_color']
+            );
+            // The rating filter chips tint themselves with the rating color too
+            $this->generateStyle(
+                $selector,
+                $selector_divi,
+                ' .gstm-filter-rats',
                 '--star-rating',
                 $settings['ratings_color']
             );

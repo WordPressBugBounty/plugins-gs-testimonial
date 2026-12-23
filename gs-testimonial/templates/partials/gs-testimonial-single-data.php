@@ -24,3 +24,9 @@ $shortcode_settings       = is_array( $single_shortcode_context ) ? ( $single_sh
 $icon_style_suffix        = gstm_resolve_social_icon_style_suffix( $shortcode_settings['social_icon_style'] ?? 'default' );
 
 include Template_Loader::locate_template( 'partials/gs-testimonial-single-visibility.php' );
+
+// The email needs a shortcode whose settings show it. A direct link, or one with an unknown
+// shortcode, has none. Hidden on every device: leave it out of the page code too.
+if ( ! $single_shortcode_context || gstm_is_hidden_everywhere( 'gstm_email', $single_visibility_settings ?? array() ) ) {
+	$client_email = '';
+}

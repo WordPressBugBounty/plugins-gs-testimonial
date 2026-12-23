@@ -24,7 +24,7 @@ $get_visibility_class = function( $key ) use ( $popup_visibility_orders ) {
 };
 
 $social_links = (array) get_post_meta( get_the_ID(), 'gs_t_social_profiles', true );
-$social_links = array_filter( $social_links );
+$social_links = gstm_filter_social_links( $social_links );
 
 if ( empty( $social_links ) ) {
 	return;

@@ -11,6 +11,7 @@ trait Builder_Options
         return [
             'enable_single_page' => false,
             'single_page_style'  => 'default',
+            'single_page_look'   => 'modern',
             'read_more_text'     => 'Read More',
             'gstm_custom_css'    => ''
         ];
@@ -29,6 +30,7 @@ trait Builder_Options
         $defaults = [
             'count'                     => -1,
             'theme'                     => 'grid_style1',
+            'design_version'            => 'modern',
             'border_style'              => 'none',
             'view_type'                 => 'grid',
             'popup_style'               => 'popup-style-default',
@@ -69,6 +71,7 @@ trait Builder_Options
             'gs_slider_dot_hover_color'       => '',
             'filters_tab_style'                 => 'style-one',
             'filters_tab_align'                 => 'center',
+            'filter_show_count'                 => false,
             'filter_color'                      => '',
             'filter_color_hover'                => '',
             'filter_bg_color'                   => '',
@@ -93,6 +96,7 @@ trait Builder_Options
             'categories'                      => [],
             'tags'                            => [],
             'gs_tm_details_contl'             => 200,
+            'gs_tm_text_unit'                 => '',
             'gs_tm_readmore'                  => true,
             'gs_tm_line_contl'                => 5,
             'reverse_direction'               => false,
@@ -105,6 +109,8 @@ trait Builder_Options
             'popup_visibility_settings'       => $this->get_popup_visibility_defaults($shortcode_id),
             'single_page_visibility_settings' => $this->get_single_page_visibility_defaults($shortcode_id),
             'card_visibility_settings'        => $this->get_card_visibility_defaults('',$shortcode_id),
+            // Empty keeps each design's own order. Set only when someone changes the order.
+            'card_order'                      => [],
             'gs_filter_by'                    => 'cats',
             'gs_average_ratings'              => true,
             'gs_rating_show_distribution'     => true,
@@ -130,7 +136,7 @@ trait Builder_Options
             'gs_slider_move_items'               => '1',
         ];
 
-        return $defaults;
+        return array_merge( $defaults, Card_Gap::defaults(), Pagination::defaults(), Review_Schema::defaults() );
     }
 
      public function gs_box_bg_color_option()
@@ -162,18 +168,21 @@ trait Builder_Options
 
             'view_types'                => $this->get_view_types(),
             'gstm_link_type'            => $this->get_link_types(),
+            'gs_tm_text_unit'           => $this->get_text_units(),
             'popup_style'               => $this->get_popup_styles(),
             'social_icon_style'         => $this->get_social_icon_style(),
             'themes'                    => $this->_themes(),
             'image_styles'              => $this->get_image_styles(),
             'orderby'                   => $this->get_order_by(),
             'order'                     => $this->_get_order(),
+            'pagination'                => Pagination::modes(),
             'imageModes'                => $this->get_image_modes(),
             'imageSizes'                => $this->get_possible_thumbnail_sizes(),
 
             // responsive
             'columns'                   => $this->get_columns_all(),
 
+            'design_version'            => $this->get_design_versions(),
             'carousel_navs_style'       => $this->get_carousel_nav_styles(),
             'carousel_dots_style'       => $this->get_carousel_dot_styles(),
             'carousel_dots_position'    => $this->get_carousel_dot_positions(),
@@ -187,6 +196,9 @@ trait Builder_Options
             'gs_filter_by'              => $this->gs_filter_by(),
             'filters_rats_tab_style'    => $this->get_filters_rats_tab_styles(),
             'gs_box_bg_color'           => $this->gs_box_bg_color_option(),
+
+            'schema_type'               => Review_Schema::types(),
+            'schema_fields'             => Review_Schema::field_options(),
 
         ];
 
@@ -430,7 +442,7 @@ trait Builder_Options
         return [
             'theme'        => [
                 'title'  => __('This design is part of Pro.', 'gs-testimonial'),
-                'text'   => __('Get 16 more designs, including a video popup design, and masonry, filter and ticker views.', 'gs-testimonial'),
+                'text'   => __('Get 13 more designs, including a video popup design, and masonry, filter and ticker views.', 'gs-testimonial'),
                 'button' => __('Unlock Pro designs', 'gs-testimonial'),
                 'url'    => pricing_url('shortcode-builder'),
             ],
@@ -454,7 +466,7 @@ trait Builder_Options
             ],
             'popup'        => [
                 'title'  => __('More popup designs are part of Pro.', 'gs-testimonial'),
-                'text'   => __('Open each full testimonial in one of 3 extra popup layouts. The free version uses the Default popup.', 'gs-testimonial'),
+                'text'   => __('Open each full testimonial in one of 3 extra popup layouts. The free version uses the Centered popup.', 'gs-testimonial'),
                 'button' => __('Unlock popup styles', 'gs-testimonial'),
                 'url'    => pricing_url('shortcode-builder'),
             ],
@@ -488,6 +500,12 @@ trait Builder_Options
                 'button' => __('Unlock typography', 'gs-testimonial'),
                 'url'    => pricing_url('shortcode-builder'),
             ],
+            'pagination'   => [
+                'title'  => '',
+                'text'   => __('Let visitors browse with page numbers, or load testimonials as they scroll. Available in Pro. The Load more button is free.', 'gs-testimonial'),
+                'button' => __('Unlock more paging', 'gs-testimonial'),
+                'url'    => pricing_url('shortcode-builder'),
+            ],
             'query'        => [
                 'title'  => '',
                 'text'   => __('Show or hide testimonials by tag, reviewer or star rating. Available in Pro.', 'gs-testimonial'),
@@ -498,6 +516,12 @@ trait Builder_Options
                 'title'  => __('Social profile icons are part of Pro.', 'gs-testimonial'),
                 'text'   => __("Link each reviewer's social profiles and show them in one of 11 icon styles.", 'gs-testimonial'),
                 'button' => __('Unlock social profiles', 'gs-testimonial'),
+                'url'    => pricing_url('shortcode-builder'),
+            ],
+            'schema'       => [
+                'title'  => '',
+                'text'   => __('Add reviews of software, courses, books and events to your page data, with image, price, brand and more. Available in Pro.', 'gs-testimonial'),
+                'button' => __('Unlock all item types', 'gs-testimonial'),
                 'url'    => pricing_url('shortcode-builder'),
             ],
             'image'        => [
@@ -531,6 +555,7 @@ trait Builder_Options
     {
         return array(
             'single_page_style' => $this->get_single_page_styles(),
+            'single_page_look'  => $this->get_design_versions(),
         );
     }
 
@@ -562,6 +587,15 @@ trait Builder_Options
         }
 
         return $styles;
+    }
+
+    /** What the text length counts. Empty is the old way: characters, and Masonry shows the whole text. */
+    public function get_text_units()
+    {
+        return array(
+            array( 'label' => __( 'Characters', 'gs-testimonial' ), 'value' => 'characters' ),
+            array( 'label' => __( 'Words', 'gs-testimonial' ), 'value' => 'words' ),
+        );
     }
 
     public function get_link_types()
@@ -599,7 +633,7 @@ trait Builder_Options
     {
         $free = [
             [
-                'label' => __('Default', 'gs-testimonial'),
+                'label' => __('Centered', 'gs-testimonial'),
                 'value' => 'popup-style-default'
             ],
         ];
@@ -608,15 +642,15 @@ trait Builder_Options
         // Styles 4 to 9 have empty template files, so they are not offered.
         $pro = [
             [
-                'label' => __('Style 1', 'gs-testimonial'),
+                'label' => __('Photo by the name', 'gs-testimonial'),
                 'value' => 'popup-style-1'
             ],
             [
-                'label' => __('Style 2', 'gs-testimonial'),
+                'label' => __('Photo on the right', 'gs-testimonial'),
                 'value' => 'popup-style-2'
             ],
             [
-                'label' => __('Style 3', 'gs-testimonial'),
+                'label' => __('Big photo on top', 'gs-testimonial'),
                 'value' => 'popup-style-3'
             ],
         ];
@@ -645,6 +679,10 @@ trait Builder_Options
             [
                 'label' => __('Grid', 'gs-testimonial'),
                 'value' => 'grid'
+            ],
+            [
+                'label' => __('List', 'gs-testimonial'),
+                'value' => 'list'
             ],
             [
                 'label' => __('Carousel', 'gs-testimonial'),
@@ -687,99 +725,106 @@ trait Builder_Options
      */
     public function _themes()
     {
-        $freeThemes = array(
+        $themes = array(
             [
-                'label' => __('Style 1', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 1', 'gs-testimonial'), __('Brand Badge', 'gs-testimonial') ),
                 'value' => 'grid_style1'
             ],
             [
-                'label' => __('Style 2', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 2', 'gs-testimonial'), __('Avatar Drop', 'gs-testimonial') ),
                 'value' => 'grid_style2'
             ],
             [
-                'label' => __('Style 3', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 3', 'gs-testimonial'), __('Corner Pop', 'gs-testimonial') ),
                 'value' => 'grid_style3'
-            ]
-
-        );
-
-        $proThemes = array(
+            ],
             [
-                'label' => __('Style 4', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 4', 'gs-testimonial'), __('Spectrum', 'gs-testimonial') ),
                 'value' => 'grid_style4'
             ],
             [
-                'label' => __('Style 5', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 5', 'gs-testimonial'), __('Clean Columns', 'gs-testimonial') ),
                 'value' => 'grid_style5'
             ],
             [
-                'label' => __('Style 6', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 6', 'gs-testimonial'), __('Soft Card', 'gs-testimonial') ),
                 'value' => 'grid_style6'
             ],
             [
-                'label' => __('Style 7', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 7', 'gs-testimonial'), __('Video Reel', 'gs-testimonial') ),
                 'value' => 'grid_style7'
             ],
             [
-                'label' => __('Style 8', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 8', 'gs-testimonial'), __('Center Stage', 'gs-testimonial') ),
                 'value' => 'grid_style8'
             ],
             [
-                'label' => __('Style 9', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 9', 'gs-testimonial'), __('Classic Profile', 'gs-testimonial') ),
                 'value' => 'grid_style9'
             ],
             [
-                'label' => __('Style 10', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 10', 'gs-testimonial'), __('Brand Story', 'gs-testimonial') ),
                 'value' => 'grid_style10'
             ],
             [
-                'label' => __('Style 11', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 11', 'gs-testimonial'), __('Sunset', 'gs-testimonial') ),
                 'value' => 'grid_style11'
             ],
             [
-                'label' => __('Style 12', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 12', 'gs-testimonial'), __('Quote Mark', 'gs-testimonial') ),
                 'value' => 'grid_style12'
             ],
             [
-                'label' => __('Style 13', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 13', 'gs-testimonial'), __('Open Air', 'gs-testimonial') ),
                 'value' => 'grid_style13'
             ],
             [
-                'label' => __('Style 14', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 14', 'gs-testimonial'), __('Quote Badge', 'gs-testimonial') ),
                 'value' => 'grid_style14'
             ],
             [
-                'label' => __('Style 15', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 15', 'gs-testimonial'), __('Social Profile', 'gs-testimonial') ),
                 'value' => 'grid_style15'
             ],
             [
-                'label' => __('Style 16', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 16', 'gs-testimonial'), __('Side Portrait', 'gs-testimonial') ),
                 'value' => 'grid_style16'
             ],
             [
-                'label' => __('Style 17', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 17', 'gs-testimonial'), __('Big Quote', 'gs-testimonial') ),
                 'value' => 'grid_style17'
             ],
             [
-                'label' => __('Style 18', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Style 18', 'gs-testimonial'), __('Spotlight', 'gs-testimonial') ),
                 'value' => 'grid_style18'
             ],
             [
-                'label' => __('Carousel Style 1', 'gs-testimonial'),
+                'label' => sprintf( '%s – %s', __('Carousel Style 1', 'gs-testimonial'), __('Showcase', 'gs-testimonial') ),
                 'value' => 'carousel_style_1'
             ],
         );
 
         if (!gstm_fs()->can_use_premium_code()) {
 
-            $proThemes = array_map(function ($item) {
+            $freeThemes = [];
+            $proThemes  = [];
+
+            // The free designs come first.
+            foreach ( $themes as $item ) {
+                if ( in_array( $item['value'], free_themes(), true ) ) {
+                    $freeThemes[] = $item;
+                    continue;
+                }
+
                 $item['label'] = $item['label'] . ' (Pro)';
-                $item['pro'] = true;
-                return $item;
-            }, $proThemes);
+                $item['pro']   = true;
+                $proThemes[]   = $item;
+            }
+
+            $themes = array_merge( $freeThemes, $proThemes );
         }
 
-        return array_merge($freeThemes, $proThemes);
+        return $themes;
     }
 
     /**
@@ -984,6 +1029,23 @@ trait Builder_Options
         ];
     }
 
+    /**
+     * Card look: the refreshed design, or the original one for sites that want to keep it.
+     */
+    public function get_design_versions()
+    {
+        return [
+            [
+                'label' => __('Modern', 'gs-testimonial'),
+                'value' => 'modern'
+            ],
+            [
+                'label' => __('Classic', 'gs-testimonial'),
+                'value' => 'classic'
+            ],
+        ];
+    }
+
     public function get_carousel_nav_styles()
     {
 
@@ -1081,6 +1143,18 @@ trait Builder_Options
             [
                 'label' => __('Style Five', 'gs-testimonial'),
                 'value' => 'style-five'
+            ],
+            [
+                'label' => __('Style Six (Rainbow Chips)', 'gs-testimonial'),
+                'value' => 'style-six'
+            ],
+            [
+                'label' => __('Style Seven (Highlighter)', 'gs-testimonial'),
+                'value' => 'style-seven'
+            ],
+            [
+                'label' => __('Style Eight (Folder Tabs)', 'gs-testimonial'),
+                'value' => 'style-eight'
             ]
 
         ];
@@ -1165,9 +1239,11 @@ trait Builder_Options
             'pro' => __('Pro', 'gs-testimonial'),
             'shortcode-name__note' => __('A name to find this shortcode later in the Shortcodes list. Visitors never see it.', 'gs-testimonial'),
             'theme__note' => __('The card design for each testimonial. The live preview updates as you change it.', 'gs-testimonial'),
-            'view_type__note' => __('How testimonials are laid out: a grid or a sliding carousel. Masonry, filter tabs and a scrolling ticker are in Pro.', 'gs-testimonial'),
+            'view_type__note' => __('How testimonials are laid out: a grid, a list with one testimonial per row, or a sliding carousel. Masonry, filter tabs and a scrolling ticker are in Pro.', 'gs-testimonial'),
             'columns__note' => __('How many testimonials sit side by side. Use the device icon to set desktop, tablet and phone separately.', 'gs-testimonial'),
-            'popup_style__note' => __('The design of the popup that opens when a visitor clicks Read More. Styles 1 to 3 are in Pro.', 'gs-testimonial'),
+            'popup_style__note' => __('The design of the popup that opens when a visitor clicks Read More. Only Centered is in the free version.', 'gs-testimonial'),
+            'show_all' => __('Show all %d', 'gs-testimonial'),
+            'show_less' => __('Show less', 'gs-testimonial'),
             'social_icon_style__note' => __('The shape of the reviewer\'s social profile icons. Social profiles and these styles are in Pro.', 'gs-testimonial'),
             'gstm_social_icon_bg_color__note' => __('The background color behind the social profile icons.', 'gs-testimonial'),
             'gs_filter_by__note' => __('What the filter tabs sort by: categories, tags or star ratings.', 'gs-testimonial'),
@@ -1223,6 +1299,9 @@ trait Builder_Options
             'card_fields' => __('Card Fields', 'gs-testimonial'),
             'popup_fields' => __('Popup Fields', 'gs-testimonial'),
             'drag' => __('Drag', 'gs-testimonial'),
+            'card_order_help' => __('Parts with arrows can change place inside their own group: title, text and rating together, and name, job title, company, phone and email together. Other parts keep the place the design gives them.', 'gs-testimonial'),
+            'move_up' => __('Move up', 'gs-testimonial'),
+            'move_down' => __('Move down', 'gs-testimonial'),
             'typo_family' => __('Family', 'gs-testimonial'),
             'typo_size' => __('Size', 'gs-testimonial'),
             'typo_color' => __('Color', 'gs-testimonial'),
@@ -1259,6 +1338,8 @@ trait Builder_Options
             'filter_all_text'               => __('Filter All Text', 'gs-testimonial'),
             'filter_all_text__details'      => __('The label of the tab that shows every testimonial, such as All.', 'gs-testimonial'),
             'details-control'              => __('Details Control', 'gs-testimonial'),
+            'gs_tm_text_unit'              => __('Count By', 'gs-testimonial'),
+            'gs_tm_text_unit__help'        => __('Shorten each testimonial by characters or by whole words. Set Details Control to 0 to show the whole text.', 'gs-testimonial'),
             'details-control__help'       => __('About how many characters of each testimonial to show before Read More. The text is cut at a whole word, so it can be a little shorter.', 'gs-testimonial'),
             'define-max-number'           => __('Define Max Number', 'gs-testimonial'),
             'autoplay'                   => __('Enable Autoplay', 'gs-testimonial'),
@@ -1298,9 +1379,19 @@ trait Builder_Options
             'columns_mobile'               => __('Mobile Columns', 'gs-testimonial'),
             'columns_small_mobile'         => __('Small Mobile Columns', 'gs-testimonial'),
             'theme'                        => __('Theme', 'gs-testimonial'),
+            'design_version'               => __('Card Look', 'gs-testimonial'),
+            'design_version__note'         => __('Modern is the refreshed design with soft shadows, clean type and hover motion. Choose Classic to keep the original look of the cards.', 'gs-testimonial'),
             'speed'                        => __('Carousel Speed', 'gs-testimonial'),
             'count'                        => __('Count', 'gs-testimonial'),
             'count--help'                  => __('How many testimonials to show. Use -1 to show all of them.', 'gs-testimonial'),
+            'pagination'                   => __('Pagination', 'gs-testimonial'),
+            'pagination--help'             => __('Show the testimonials in pages. Works in the Grid, List and Masonry views. Count is still the total number of testimonials.', 'gs-testimonial'),
+            'per_page'                     => __('Per Page', 'gs-testimonial'),
+            'per_page--help'               => __('How many testimonials to show at a time.', 'gs-testimonial'),
+            'load_more_text'               => __('Button Text', 'gs-testimonial'),
+            'load_more_text--help'         => __('Text of the button. Leave empty for "Load more".', 'gs-testimonial'),
+            'pagination_color'             => __('Pagination Color', 'gs-testimonial'),
+            'pagination_color--help'       => __('Color of the button or the current page number.', 'gs-testimonial'),
             'orderby'                      => __('OrderBy', 'gs-testimonial'),
             'orderby--help'                => __('What to sort testimonials by. Custom Order follows the order you set on the Sort Order page (Pro).', 'gs-testimonial'),
             'order'                        => __('Order', 'gs-testimonial'),
@@ -1326,6 +1417,8 @@ trait Builder_Options
             'enable_single_page-details'   => __('Creates a public URL for each testimonial (e.g. /gs-testimonial/name/). Required for Single Page link type.', 'gs-testimonial'),
             'single_page_style'            => __('Single Page Style', 'gs-testimonial'),
             'single_page_style-details'    => __('Default layout for all testimonial single pages.', 'gs-testimonial'),
+            'single_page_look'             => __('Single Page Look', 'gs-testimonial'),
+            'single_page_look-details'     => __('Modern is the refreshed design. Choose Classic to keep the original look of the single pages.', 'gs-testimonial'),
             'single_page_fields'           => __('Single Page Fields', 'gs-testimonial'),
             'single_page_fields-details'   => __('Control which fields appear on testimonial single pages for this shortcode.', 'gs-testimonial'),
             'gstm_link_type'               => __('Details Link Type', 'gs-testimonial'),
@@ -1367,6 +1460,15 @@ trait Builder_Options
             'style-settings-short'          => __('Style', 'gs-testimonial'),
             'query-settings-short'          => __('Query', 'gs-testimonial'),
             'visibility-settings-short'     => __('Visibility', 'gs-testimonial'),
+            'schema-settings-short'         => __('SEO', 'gs-testimonial'),
+            'schema_enabled'                => __('Review schema', 'gs-testimonial'),
+            'schema_enabled__details'       => __('Adds the reviews shown here to the page data search engines read (JSON-LD). Leave it off if another plugin already adds review schema for the same item.', 'gs-testimonial'),
+            'schema_type'                   => __('Reviews are about', 'gs-testimonial'),
+            'schema_type__details'          => __('Pick the kind of item your customers reviewed.', 'gs-testimonial'),
+            'schema_self_note'              => __('Google does not show stars for reviews about your own business on your own site. The data is still valid and other services can read it.', 'gs-testimonial'),
+            'schema_stars_note'             => __('Google decides if and when stars show up in search results. Only reviews with a star rating are used, and only real ones are allowed.', 'gs-testimonial'),
+            'schema_missing'                => __('Nothing is added to the page until you fill in:', 'gs-testimonial'),
+            'schema_required'               => __('required', 'gs-testimonial'),
             'visibility-settings'           => __('Visibility', 'gs-testimonial'),
             'name-of-the-shortcode'         => __('Name of the Shortcode', 'gs-testimonial'),
             'save-shortcode'                => __('Save Shortcode', 'gs-testimonial'),
@@ -1402,6 +1504,8 @@ trait Builder_Options
             'filters_tab_style'             => __('Filter Tab Style', 'gs-testimonial'),
             'filters_tab_style__details'    => __('The design of the filter tabs.', 'gs-testimonial'),
             'filters_tab_align'             => __('Tab alignment', 'gs-testimonial'),
+            'filter_show_count'             => __('Show item counts', 'gs-testimonial'),
+            'filter_show_count__details'    => __('Show how many testimonials each filter tab holds, in a small badge next to its label.', 'gs-testimonial'),
             'filters_tab_align__details'    => __('Align the filter tab row to the left, center, or right.', 'gs-testimonial'),
 
             'filter_appearance'             => __('Filter appearance', 'gs-testimonial'),

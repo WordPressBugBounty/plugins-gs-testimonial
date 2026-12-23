@@ -2,14 +2,197 @@
 namespace GSTMFORM;
 
 /**
- * Whether Testimonial Forms can be used. Forms are a Pro feature.
+ * Whether Testimonial Forms can be used. The free version has one form with five
+ * fields (see gstm_free_form_limits()); Pro has every form, field and setting.
  *
  * @since 3.3.11
  *
  * @return bool
  */
 function gstm_forms_enabled() {
+	return true;
+}
+
+/**
+ * Whether the full form builder can be used.
+ *
+ * @since 3.4.1
+ *
+ * @return bool
+ */
+function gstm_forms_pro() {
 	return (bool) \gstm_fs()->can_use_premium_code();
+}
+
+/**
+ * Free version: start a locked part of the builder. Its settings stay visible but
+ * cannot be changed; the saved values are kept (see Form_Shortcode::payload_to_save()).
+ *
+ * @since 3.4.1
+ *
+ * @param string $text What the locked part does.
+ */
+function gstm_free_lock_start( $text ) {
+	if ( gstm_forms_pro() ) {
+		return;
+	}
+	?>
+	<div class="gstm-free-lock">
+		<div class="gstm-free-lock__bar">
+			<span class="gstm-free-lock__pill"><span class="dashicons dashicons-lock" aria-hidden="true"></span>PRO</span>
+			<span><?php echo esc_html( $text ); ?></span>
+			<a target="_blank" rel="noopener" href="<?php echo esc_url( \GSTM\pricing_url( 'testimonial-forms' ) ); ?>"><?php esc_html_e( 'Upgrade', 'gs-testimonial' ); ?></a>
+		</div>
+		<div class="gstm-free-lock__body" inert>
+	<?php
+}
+
+/**
+ * Free version: end a locked part of the builder.
+ *
+ * @since 3.4.1
+ */
+function gstm_free_lock_end() {
+	if ( ! gstm_forms_pro() ) {
+		echo '</div></div>';
+	}
+}
+
+/**
+ * Fields the free form can show.
+ *
+ * @since 3.4.1
+ *
+ * @return string[]
+ */
+function gstm_free_form_fields() {
+	return array( 'gstm_name', 'gstm_email', 'gstm_content', 'gstm_rating', 'gstm_image' );
+}
+
+/**
+ * Settings the free version can change: the free fields' own settings, the
+ * success and error messages, and the spam and upload protection.
+ *
+ * @since 3.4.1
+ *
+ * @return string[]
+ */
+function gstm_free_form_keys() {
+	$keys = array_merge(
+		gstm_free_form_fields(),
+		array(
+			'gstm_field_order', 'toggle_switch', 'notice_label', 'notice_sub_label', 'gstm_char_counter',
+			'sm_label', 'em_label', 'gs_submit_text',
+			'gstm_enable_honeypot', 'gstm_enable_rate_limit', 'gstm_submission_limit', 'gstm_limit_duration',
+			'gstm_max_file_size', 'gstm_allowed_file_types',
+		)
+	);
+
+	foreach ( array( 'gstm_reviewer', 'gstm_email', 'gstm_content', 'gstm_rating', 'gstm_reviewer_img' ) as $prefix ) {
+		foreach ( array( '_label', '_lebel', '_placeholder', '_before', '_after', '_checkbox' ) as $suffix ) {
+			$keys[] = $prefix . $suffix;
+		}
+	}
+
+	foreach ( gstm_free_form_fields() as $field ) {
+		$keys[] = $field . '_col';
+	}
+
+	return $keys;
+}
+
+/**
+ * The one form the free version shows: the oldest form that is not in the trash.
+ *
+ * @since 3.4.1
+ *
+ * @return int Form ID, or 0 when there is none yet.
+ */
+function gstm_free_form_id() {
+	$cached = wp_cache_get( 'free_form_id', 'gstm' );
+	if ( false !== $cached ) {
+		return absint( $cached );
+	}
+
+	$ids = get_posts(
+		array(
+			'post_type'        => 'gs_testimonial_form',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'orderby'          => 'ID',
+			'order'            => 'ASC',
+			'numberposts'      => 1,
+			'fields'           => 'ids',
+			'suppress_filters' => true,
+		)
+	);
+
+	$id = $ids ? absint( $ids[0] ) : 0;
+	wp_cache_set( 'free_form_id', $id, 'gstm' );
+
+	return $id;
+}
+
+/**
+ * Forget the free form when a form is added, trashed or deleted.
+ */
+function gstm_forget_free_form_id( $post_id ) {
+	if ( 'gs_testimonial_form' === get_post_type( $post_id ) ) {
+		wp_cache_delete( 'free_form_id', 'gstm' );
+	}
+}
+add_action( 'save_post', __NAMESPACE__ . '\gstm_forget_free_form_id' );
+add_action( 'trashed_post', __NAMESPACE__ . '\gstm_forget_free_form_id' );
+add_action( 'untrashed_post', __NAMESPACE__ . '\gstm_forget_free_form_id' );
+add_action( 'before_delete_post', __NAMESPACE__ . '\gstm_forget_free_form_id' );
+add_action( 'deleted_post', __NAMESPACE__ . '\gstm_forget_free_form_id' );
+
+/**
+ * Whether this form can be shown and used here.
+ *
+ * @since 3.4.1
+ *
+ * @param int $form_id Form ID.
+ * @return bool
+ */
+function gstm_form_allowed( $form_id ) {
+	$form_id = absint( $form_id );
+	return $form_id && ( gstm_forms_pro() || gstm_free_form_id() === $form_id );
+}
+
+/**
+ * Settings as the free version uses them: Pro settings go back to their defaults,
+ * so the form shows the five free fields in the default theme, and new
+ * testimonials wait for review. The saved Pro values are kept for when Pro is back.
+ *
+ * @since 3.4.1
+ *
+ * @param array $settings Form settings.
+ * @return array
+ */
+function gstm_free_form_limits( $settings ) {
+	if ( gstm_forms_pro() ) {
+		return $settings;
+	}
+
+	$defaults  = allow_defauls();
+	$free_keys = array_flip( gstm_free_form_keys() );
+
+	foreach ( $settings as $key => $value ) {
+		if ( ! isset( $free_keys[ $key ] ) && array_key_exists( $key, $defaults ) ) {
+			$settings[ $key ] = $defaults[ $key ];
+		}
+	}
+
+	foreach ( array_keys( get_default_form_switchers() ) as $field ) {
+		if ( ! in_array( $field, gstm_free_form_fields(), true ) ) {
+			$settings[ $field ] = '';
+		}
+	}
+
+	$settings['gstm_status_options'] = 'pending';
+	$settings['ajax_toggle']         = 'on';
+
+	return $settings;
 }
 
 /**
@@ -133,7 +316,7 @@ function gstm_get_client_ip() {
 function gstm_is_active_form( $form_id ) {
 	$form_id = absint( $form_id );
 	// Testimonial Forms are a Pro feature: no form is active without it (covers AJAX and non-AJAX submits).
-	return gstm_forms_enabled() && $form_id && 'gs_testimonial_form' === get_post_type( $form_id ) && 'publish' === get_post_status( $form_id );
+	return gstm_form_allowed( $form_id ) && 'gs_testimonial_form' === get_post_type( $form_id ) && 'publish' === get_post_status( $form_id );
 }
 
 /**
@@ -145,6 +328,48 @@ function gstm_is_active_form( $form_id ) {
 function gstm_get_valid_form_theme( $theme ) {
 	$theme = sanitize_key( (string) $theme );
 	return array_key_exists( $theme, gstm_get_theme_presets() ) ? $theme : 'theme-default';
+}
+
+/**
+ * Whether a form uses the Modern look. Forms saved before the setting existed are Modern too.
+ *
+ * @param string $look Saved gstm_form_look value.
+ * @return bool
+ */
+function gstm_is_modern_form_look( $look ) {
+	return 'classic' !== $look;
+}
+
+/**
+ * Wrapper class for the chosen form look.
+ *
+ * @param string $look Saved gstm_form_look value.
+ * @return string
+ */
+function gstm_form_look_class( $look ) {
+	return gstm_is_modern_form_look( $look ) ? ' gstm-form-modern' : ' gstm-form-classic';
+}
+
+/**
+ * Drop style values that only repeat the theme preset, so the Modern look shows through.
+ * Values the user changed are kept.
+ *
+ * @param array $settings Form settings.
+ * @return array
+ */
+function gstm_strip_preset_styles( $settings ) {
+	$theme   = gstm_get_valid_form_theme( $settings['gstm_form_theme'] ?? '' );
+	$presets = gstm_get_theme_presets();
+	$styles  = $presets[ $theme ]['styles'] ?? array();
+	foreach ( $styles as $key => $preset_value ) {
+		if ( ! isset( $settings[ $key ] ) || is_array( $settings[ $key ] ) ) {
+			continue;
+		}
+		if ( strtolower( trim( (string) $settings[ $key ] ) ) === strtolower( trim( (string) $preset_value ) ) ) {
+			$settings[ $key ] = '';
+		}
+	}
+	return $settings;
 }
 
 /**
@@ -222,7 +447,9 @@ function select_builder( $name, $options, $selected = '', $selecttext = '', $cla
 
 	if ( is_array( $options ) ) {
 
-		$select_html = sprintf( '<select name="%1$s" id="%1$s" class="%2$s">', esc_attr( $name ), esc_attr( $class ) );
+		// Array names (e.g. repeater rows) repeat on the page, so they get no id.
+		$id_attr     = false === strpos( $name, '[' ) ? sprintf( ' id="%s"', esc_attr( $name ) ) : '';
+		$select_html = sprintf( '<select name="%1$s"%3$s class="%2$s">', esc_attr( $name ), esc_attr( $class ), $id_attr );
 
 		if ( $selecttext ) {
 			$select_html .= sprintf( '<option value="">%s</option>', esc_html( $selecttext ) );
@@ -419,6 +646,7 @@ function allow_defauls() {
 		'gstm_inp_width'                => '',
 		'gstm_input_type'               => '',
 		'gstm_form_theme'				=> '',
+		'gstm_form_look'                => 'modern',
 		'gstm_input_color'              => '',
 		'gstm_bg_color'                 => '',
 		'gstm_radius_width'             => '',
@@ -581,7 +809,7 @@ function get_form_settings( $form_id ) {
 		$settings['gstm_category_lebel'] = preg_replace( '/cate[a-z]ories/i', 'Categories', $settings['gstm_category_lebel'] );
 	}
 
-	return $settings;
+	return gstm_free_form_limits( $settings );
 }
 
 /**
@@ -988,6 +1216,31 @@ function gstm_get_social_icons() {
 		$icons = array();
 	}
 	return $icons;
+}
+
+/**
+ * The social icon <option> list, printed once per page in a <template>.
+ *
+ * Every social row on a front-end form used to carry all ~470 icon options (about 23 KB per
+ * row, two rows per form). Rows now print only the placeholder option and gsmtm-metabox.js
+ * copies these options in when the select is opened.
+ *
+ * @return string Template markup the first time it is asked for, then ''.
+ */
+function gstm_social_icon_options_template() {
+	static $printed = false;
+
+	if ( $printed ) {
+		return '';
+	}
+	$printed = true;
+
+	$options = '';
+	foreach ( gstm_get_social_icons() as $icon ) {
+		$options .= sprintf( '<option value="%1$s">%1$s</option>', esc_attr( $icon ) );
+	}
+
+	return '<template id="gstm-social-icon-options">' . $options . '</template>';
 }
 
 function gstm_normalize_submission_status( $status ) {

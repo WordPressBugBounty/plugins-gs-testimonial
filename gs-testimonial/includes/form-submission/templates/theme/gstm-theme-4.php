@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 ?>
 
-<div id="gstm_popup_form_<?php echo esc_attr( $form_id ); ?>" class="gsp-form-wrapper-div <?php echo esc_attr( $preview_class ?? '' ); ?><?php echo ( isset( $display_mode ) && 'popup' === $display_mode ) ? ' mfp-hide' : ''; ?>">
+<div id="gstm_popup_form_<?php echo esc_attr( $form_id ); ?>" class="gsp-form-wrapper-div<?php echo esc_attr( gstm_form_look_class( $gstm_form_look ?? '' ) ); ?> <?php echo esc_attr( $preview_class ?? '' ); ?><?php echo ( isset( $display_mode ) && 'popup' === $display_mode ) ? ' mfp-hide' : ''; ?>">
 
     <div data-settings="<?php echo esc_attr( json_encode( $form_settings ?? array() ) ); ?>" class="gstm_form_<?php echo esc_attr( $form_id ); ?> gstm-form-wrapper gsp-form-style-04">
 
@@ -67,7 +67,7 @@ defined( 'ABSPATH' ) || exit;
                 if ( empty( $visible_fields ) ) {
                     continue;
                 }
-                echo '<' . $dv . ' class="gstm-theme-4-card ' . esc_attr( $card['class'] ) . '" id="gstm-theme-4-' . esc_attr( $card['key'] ) . '">';
+                echo '<' . $dv . ' class="gstm-theme-4-card ' . esc_attr( $card['class'] ) . '" id="gstm-theme-4-' . esc_attr( $card['key'] . '-' . $form_id ) . '">';
                 if ( ! empty( $card['decor'] ) ) {
                     echo '<span class="gstm-theme-4-card-quote" aria-hidden="true">&ldquo;</span>';
                 }

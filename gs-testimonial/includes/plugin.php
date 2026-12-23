@@ -50,6 +50,7 @@ class Plugin {
         new Welcome();
         
         require_once GSTM_PLUGIN_DIR . 'includes/functions.php';
+        require_once GSTM_PLUGIN_DIR . 'includes/popup.php';
         require_once GSTM_PLUGIN_DIR . 'includes/asset-generator/gs-load-assets-generator.php';
         require_once GSTM_PLUGIN_DIR . 'includes/gs-common-pages/gs-testimonial-common-pages.php';
         require_once GSTM_PLUGIN_DIR . 'includes/form-submission/root.php';

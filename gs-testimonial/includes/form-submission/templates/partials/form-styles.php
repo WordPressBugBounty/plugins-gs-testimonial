@@ -22,6 +22,8 @@ $fonts = $shortcode_builder->get_fonts_list();
         <span class="gstm-tab-hero-icon dashicons dashicons-admin-customizer"></span>
     </div>
 
+    <?php gstm_free_lock_start( __( 'Themes, colors, fonts, borders and spacing are part of Pro. The free form uses the default look.', 'gs-testimonial' ) ); ?>
+
     <!-- =========================================================
          SECTION: Layout & Dimensions
     ========================================================== -->
@@ -29,26 +31,6 @@ $fonts = $shortcode_builder->get_fonts_list();
         <div class="gstm-style-section-header">
             <span class="dashicons dashicons-layout"></span>
             <label><?php esc_html_e('Layout & Dimensions', 'gs-testimonial'); ?></label>
-        </div>
-
-        <!-- Form Layout (radio tabs) -->
-        <div class="gstm-style-row gstm-form-layout">
-            <div class="gstm-field-label">
-                <?php esc_html_e('Form Layout: ', 'gs-testimonial'); ?>
-            </div>
-            <div class="gstm-field-control">
-                <div class="gstm-layout-tabs">
-                    <label class="gstm-layout-tab">
-                        <input type="radio" name="gstm_layout" <?php checked($gstm_layout, 'gstm_top'); ?> value="gstm_top">
-                        <span><?php esc_html_e('Top', 'gs-testimonial'); ?></span>
-                    </label>
-
-                    <label class="gstm-layout-tab">
-                        <input type="radio" name="gstm_layout" <?php checked($gstm_layout, 'gstm_bottom'); ?> value="gstm_bottom">
-                        <span><?php esc_html_e('Bottom', 'gs-testimonial'); ?></span>
-                    </label>
-                </div>
-            </div>
         </div>
 
         <!-- Form Width (number + unit tabs) -->
@@ -74,6 +56,19 @@ $fonts = $shortcode_builder->get_fonts_list();
         </div>
 
         <!-- Select Theme (dropdown) -->
+        <div class="gstm-style-row gstm-row-form-look">
+            <div class="gstm-field-label">
+                <?php esc_html_e('Form Look: ', 'gs-testimonial'); ?>
+            </div>
+            <div class="gstm-field-control">
+                <select name="gstm_form_look" id="gstm_form_look">
+                    <option value="modern" <?php selected( gstm_is_modern_form_look( $gstm_form_look ?? '' ) ); ?>><?php esc_html_e('Modern', 'gs-testimonial'); ?></option>
+                    <option value="classic" <?php selected( $gstm_form_look ?? '', 'classic' ); ?>><?php esc_html_e('Classic', 'gs-testimonial'); ?></option>
+                </select>
+                <p class="description"><?php esc_html_e('Modern is the refreshed design. Choose Classic to keep the original look of the theme.', 'gs-testimonial'); ?></p>
+            </div>
+        </div>
+
         <div class="gstm-style-row gstm-row-form-theme">
             <div class="gstm-field-label">
                 <?php echo esc_html__('Select Theme: ', 'gs-testimonial'); ?>
@@ -466,6 +461,8 @@ $fonts = $shortcode_builder->get_fonts_list();
             </div>
         </div>
     </div>
+
+<?php gstm_free_lock_end(); ?>
 
 </div>
 

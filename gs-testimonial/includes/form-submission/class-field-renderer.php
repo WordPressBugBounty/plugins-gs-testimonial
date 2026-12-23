@@ -35,6 +35,12 @@ class Field_Renderer {
 	/** @var string|int */
 	private $form_id;
 
+	/** @var string Unique suffix for this rendered form, so element ids never repeat on a page. */
+	private $uid;
+
+	/** @var int Forms rendered so far in this request. */
+	private static $instances = 0;
+
 	/**
 	 * @param array $config  layout, form_id.
 	 * @param array $scope   Extracted form settings from theme template.
@@ -60,6 +66,20 @@ class Field_Renderer {
 		$this->scope   = wp_parse_args( $scope, $base );
 		$this->layout  = isset( $config['layout'] ) ? $config['layout'] : 'stacked';
 		$this->form_id = $form_id ? $form_id : ( isset( $scope['form_id'] ) ? absint( $scope['form_id'] ) : 0 );
+
+		// The same page can show several forms, or one form twice.
+		++self::$instances;
+		$this->uid = absint( $this->form_id ) . '-' . self::$instances;
+	}
+
+	/**
+	 * Element id that is unique on the page for this form.
+	 *
+	 * @param string $base Field name, e.g. "title".
+	 * @return string
+	 */
+	public function field_id( $base ) {
+		return 'gstm-' . sanitize_key( $base ) . '-' . $this->uid;
 	}
 
 	/**

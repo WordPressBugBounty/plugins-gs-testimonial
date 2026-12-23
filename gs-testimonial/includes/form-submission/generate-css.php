@@ -26,11 +26,66 @@ class Generate_CSS {
 
     }
 
+    /**
+     * Custom properties read by the Modern form look.
+     */
+    private function modern_vars( $selector, $settings ) {
+        $vars = array();
+        $px   = function ( $key ) use ( $settings ) {
+            return ( isset( $settings[ $key ] ) && '' !== (string) $settings[ $key ] ) ? (float) $settings[ $key ] . 'px' : '';
+        };
+        $map = array(
+            '--gstm-mf-label'          => $settings['gstm_label_color'] ?? '',
+            '--gstm-mf-input-border'   => $settings['gstm_input_color'] ?? '',
+            '--gstm-mf-input-bg'       => $settings['gstm_bg_color'] ?? '',
+            '--gstm-mf-input-radius'   => $px( 'gstm_radius_width' ),
+            '--gstm-mf-card-bg'        => $settings['gstm_form_background'] ?? '',
+            '--gstm-mf-card-radius'    => $px( 'gstm_border_radius' ),
+            '--gstm-mf-accent'         => $settings['gstm_submit_btn_bg'] ?? '',
+            '--gstm-mf-btn-bg'         => $settings['gstm_submit_btn_bg'] ?? '',
+            '--gstm-mf-btn-bg-hover'   => $settings['gstm_submit_btn_bg_hover'] ?? '',
+            '--gstm-mf-btn-color'      => $settings['gstm_submit_button'] ?? '',
+            '--gstm-mf-btn-color-hover'=> $settings['gstm_submit_btn_hover'] ?? '',
+            '--gstm-mf-star'           => $settings['gstm_star_color'] ?? '',
+            '--gstm-mf-star-empty'     => $settings['gstm_empty_color'] ?? '',
+        );
+        if ( gstm_should_emit_border_style( $settings, 'gstm_border_width' ) && ! empty( $settings['gstm_border_color'] ) ) {
+            $type = ! empty( $settings['gstm_border_type'] ) && 'none' !== $settings['gstm_border_type'] ? $settings['gstm_border_type'] : 'solid';
+            $map['--gstm-mf-card-border'] = (float) $settings['gstm_border_width'] . 'px ' . $type . ' ' . $settings['gstm_border_color'];
+        }
+        $font = gstm_sanitize_font_family( $settings['gstm_font_family'] ?? '' );
+        if ( '' !== $font && 'inherit' !== strtolower( $font ) ) {
+            $map['--gstm-mf-font'] = '"' . $font . '"';
+        }
+        if ( gstm_should_emit_box_shadow( $settings ) ) {
+            $inset = 'inset' === $settings['box_shadow'] ? ' inset' : '';
+            $map['--gstm-mf-card-shadow'] = (float) $settings['gstm_x_offset'] . 'px ' . (float) $settings['gstm_y_offset'] . 'px ' . (float) $settings['gstm_shadow_blur'] . 'px ' . (float) $settings['gstm_shadow_spread'] . 'px ' . $settings['gstm_box_shadow_color'] . $inset;
+        }
+        foreach ( array( 'top', 'right', 'bottom', 'left' ) as $side ) {
+            if ( gstm_should_emit_padding_style( $settings, 'gstm_padding_' . $side ) ) {
+                $map[ '--gstm-mf-pad-' . $side ] = $px( 'gstm_padding_' . $side );
+            }
+        }
+        foreach ( $map as $name => $value ) {
+            $value = trim( (string) $value );
+            if ( '' !== $value && false === strpbrk( $value, '{};<>' ) ) {
+                $vars[] = $name . ':' . $value;
+            }
+        }
+        return $vars ? $selector . '{' . implode( ';', $vars ) . '}' : '';
+    }
+
     public function generate_custom_css( $settings, $shortcode_id ) {
 
         $parent_selector =  '.gstm_form_' . $shortcode_id;
 
         ob_start();
+
+        // Modern look: preset values are not printed, and the user's own values reach the modern styles as variables.
+        if ( gstm_is_modern_form_look( $settings['gstm_form_look'] ?? '' ) ) {
+            $settings = gstm_strip_preset_styles( $settings );
+            echo wp_strip_all_tags( $this->modern_vars( $parent_selector, $settings ) );
+        }
 
         // Enqueue Google Font via @import if selected
         $font_family = gstm_sanitize_font_family( $settings['gstm_font_family'] ?? '' );
