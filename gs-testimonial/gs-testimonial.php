@@ -12,7 +12,7 @@
  * Plugin Name:			Solid Testimonials
  * Plugin URI:			https://www.gsplugins.com/product/gs-testimonial-slider/
  * Description:       	Discover the Ultimate Responsive Testimonials Slider for Showcasing Client Testimonials and Recommendations. Easily Display Anywhere on Your Site using the Simple Shortcode [gs_testimonial id=1]. Explore <a href="https://testimonial.gsplugins.com/">Solid Testimonials Demo</a> and Comprehensive <a href="https://docs.gsplugins.com/gs-testimonial-slider/">Documentation</a>.
- * Version:           	3.4.1
+ * Version:           	3.4.2
  * Requires at least: 	6.2
  * Requires PHP:      	7.4
  * Author:       		GS Plugins
@@ -30,7 +30,7 @@ if ( !defined( 'WPINC' ) ) {
  * Defining constants
  */
 if ( !defined( 'GSTM_VERSION' ) ) {
-    define( 'GSTM_VERSION', '3.4.1' );
+    define( 'GSTM_VERSION', '3.4.2' );
 }
 if ( !defined( 'GSTM_MENU_POSITION' ) ) {
     define( 'GSTM_MENU_POSITION', 39 );
@@ -87,6 +87,21 @@ if ( function_exists( 'gstm_fs' ) ) {
         gstm_fs();
         // Signal that SDK was initiated.
         do_action( 'gstm_fs_loaded' );
+        // On a network the first page after opt-in, skip or license activation belongs to a site's
+        // dashboard. The network dashboard has no such page and showed an error.
+        function gstm_fs_first_page(  $url  ) {
+            return ( is_multisite() ? str_replace( network_admin_url( 'edit.php' ), admin_url( 'edit.php' ), $url ) : $url );
+        }
+
+        foreach ( array(
+            'after_skip_url',
+            'after_delegation_url',
+            'after_connect_url',
+            'after_pending_connect_url',
+            'after_network_activation_url'
+        ) as $gstm_fs_filter ) {
+            gstm_fs()->add_filter( $gstm_fs_filter, 'gstm_fs_first_page' );
+        }
     }
     if ( !gstm_fs()->is_paying_or_trial() ) {
         function gs_tm_free_vs_pro_page() {

@@ -38,6 +38,22 @@ function gstm_popup_on_demand( $shortcode_settings, $is_preview = false ) {
 }
 
 /**
+ * Photo size where the photo is big: Video Reel and Spotlight cards, popup styles 1 to 3. They
+ * show it at 200 to 440 pixels, so the default small thumbnail would look blurry there.
+ */
+function gstm_big_photo_size( $size ) {
+	return in_array( $size, [ '', 'thumbnail', 'medium' ], true ) ? 'large' : $size;
+}
+
+/**
+ * Photo size for the round photo in the default popup. The thumbnail size is cut square from the
+ * middle, which can take the top of the head off, so use the uncut medium size instead.
+ */
+function gstm_popup_photo_size( $size ) {
+	return in_array( $size, [ '', 'thumbnail' ], true ) ? 'medium' : $size;
+}
+
+/**
  * Key that proves this testimonial is shown by this shortcode, so the route only serves
  * popups a page could have printed. It does not depend on the visitor, so cached pages work.
  */
@@ -70,6 +86,12 @@ function gstm_render_popup( $post, $shortcode_id, $shortcode_settings ) {
 	$was_in_the_loop = $wp_query instanceof \WP_Query ? $wp_query->in_the_loop : null;
 	if ( null !== $was_in_the_loop ) {
 		$wp_query->in_the_loop = true;
+	}
+
+	// A REST request has no main query, and get_the_post_thumbnail() loops over its posts.
+	$no_main_posts = null !== $was_in_the_loop && ! is_array( $wp_query->posts );
+	if ( $no_main_posts ) {
+		$wp_query->posts = [ $post ];
 	}
 
 	ob_start();
@@ -107,6 +129,9 @@ function gstm_render_popup( $post, $shortcode_id, $shortcode_settings ) {
 
 	if ( null !== $was_in_the_loop ) {
 		$wp_query->in_the_loop = $was_in_the_loop;
+	}
+	if ( $no_main_posts ) {
+		$wp_query->posts = null;
 	}
 	wp_reset_postdata();
 

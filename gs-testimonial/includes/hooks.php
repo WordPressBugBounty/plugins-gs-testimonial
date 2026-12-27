@@ -178,6 +178,9 @@ class Hooks {
     
     // Plugin On Activation
     function plugin_activate() {
+        // Divi reads the shortcodes in this same request, so the table has to be there already
+        Builder::maybe_create_shortcodes_table();
+
         update_option( 'gstm_activation_redirect', 1 );
         plugin()->cpt->register();
         flush_rewrite_rules();

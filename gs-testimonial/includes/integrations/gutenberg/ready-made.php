@@ -164,14 +164,16 @@ class Ready_Made {
 			'intro-grid' => [
 				'category'    => 'home',
 				'title'       => __( 'Heading beside the reviews', 'gs-testimonial' ),
-				'description' => __( 'Your message and a button on the left, four quote cards on the right.', 'gs-testimonial' ),
-				'keywords'    => [ 'columns', 'intro', 'quote' ],
+				'description' => __( 'Your message and a button on the left, four short reviews on the right.', 'gs-testimonial' ),
+				'keywords'    => [ 'columns', 'intro', 'cards' ],
 				'content'     => self::section(
 					self::columns(
 						self::heading( __( 'Thousands of happy customers', 'gs-testimonial' ), false ) .
 						self::paragraph( __( 'We let our customers speak for us. Here is what a few of them said.', 'gs-testimonial' ), false ) .
-						self::button( __( 'Start today', 'gs-testimonial' ), 'left', 24 ),
-						self::testimonials( [ 'count' => 4, 'theme' => 'grid_style9' ] + $two_col ),
+						self::block( 'rating-summary', [ 'layout' => 'inline' ], 24 ) .
+						self::button( __( 'Start today', 'gs-testimonial' ), 'left', 28 ),
+						// Short texts, so the four cards are not much taller than the message beside them.
+						self::testimonials( [ 'count' => 4, 'theme' => 'grid_style1', 'gs_tm_details_contl' => 75 ] + $two_col ),
 						34
 					)
 				),

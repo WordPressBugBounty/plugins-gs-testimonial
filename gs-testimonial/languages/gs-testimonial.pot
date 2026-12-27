@@ -231,11 +231,11 @@ msgid "Testimonial Details Link"
 msgstr ""
 
 #. translators: Hidden accessibility text. %s: The rating.
-#: ../includes/functions.php:1267
+#: ../includes/functions.php:1272
 msgid "%s rating"
 msgstr ""
 
-#: ../includes/functions.php:1263
+#: ../includes/functions.php:1268
 msgid "%1$s rating based on %2$s rating"
 msgid_plural "%1$s rating based on %2$s ratings"
 msgstr[0] ""
@@ -428,7 +428,7 @@ msgstr ""
 msgid "More testimonials"
 msgstr ""
 
-#: ../includes/popup.php:138
+#: ../includes/popup.php:163
 msgid "Testimonial not found."
 msgstr ""
 
@@ -875,11 +875,11 @@ msgstr ""
 msgid "Duplicate this form now?"
 msgstr ""
 
-#: ../includes/form-submission/form-scripts.php:79, ../includes/form-submission/form-shortcode.php:420
+#: ../includes/form-submission/form-scripts.php:79, ../includes/form-submission/form-shortcode.php:423
 msgid "Form duplicated successfully."
 msgstr ""
 
-#: ../includes/form-submission/form-scripts.php:80, ../includes/form-submission/form-shortcode.php:467
+#: ../includes/form-submission/form-scripts.php:80, ../includes/form-submission/form-shortcode.php:470
 msgid "Style settings reset successfully."
 msgstr ""
 
@@ -919,7 +919,7 @@ msgstr ""
 msgid "Testimonial Forms"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:67, ../includes/form-submission/form-shortcode.php:407
+#: ../includes/form-submission/form-shortcode.php:67, ../includes/form-submission/form-shortcode.php:410
 msgid "Testimonial Form"
 msgstr ""
 
@@ -931,7 +931,7 @@ msgstr ""
 msgid "Add New Form"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:71, ../includes/integrations/integration-elementor.php:178, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder-options.php:1442
+#: ../includes/form-submission/form-shortcode.php:71, ../includes/integrations/integration-elementor.php:181, ../includes/integrations/integration-wpb-vc.php:114, ../includes/shortcode-builder/builder-options.php:1442
 msgid "Edit"
 msgstr ""
 
@@ -971,103 +971,103 @@ msgstr ""
 msgid "Live Preview"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:152
+#: ../includes/form-submission/form-shortcode.php:155
 msgid "The free version includes one form with name, email, testimonial, rating and photo fields."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:150
+#: ../includes/form-submission/form-shortcode.php:153
 msgid "The free version shows one form: %s. Other forms stay saved and come back with Pro."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:156, ../includes/form-submission/templates/gstm-form-template.php:73, ../includes/form-submission/templates/gstm-form-template.php:67
+#: ../includes/form-submission/form-shortcode.php:159, ../includes/form-submission/templates/gstm-form-template.php:73, ../includes/form-submission/templates/gstm-form-template.php:67
 msgid "Get unlimited forms"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:298, ../includes/form-submission/form-shortcode.php:354, ../includes/form-submission/form-shortcode.php:392, ../includes/form-submission/form-shortcode.php:440
+#: ../includes/form-submission/form-shortcode.php:301, ../includes/form-submission/form-shortcode.php:357, ../includes/form-submission/form-shortcode.php:395, ../includes/form-submission/form-shortcode.php:443
 msgid "Invalid testimonial form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:304, ../includes/form-submission/form-shortcode.php:360, ../includes/form-submission/form-shortcode.php:396, ../includes/form-submission/form-shortcode.php:444
+#: ../includes/form-submission/form-shortcode.php:307, ../includes/form-submission/form-shortcode.php:363, ../includes/form-submission/form-shortcode.php:399, ../includes/form-submission/form-shortcode.php:447
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:310
+#: ../includes/form-submission/form-shortcode.php:313
 msgid "You do not have permission to edit this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:333, ../includes/form-submission/templates/gstm-form-template.php:27, ../includes/form-submission/templates/partials/form-status.php:34
+#: ../includes/form-submission/form-shortcode.php:336, ../includes/form-submission/templates/gstm-form-template.php:27, ../includes/form-submission/templates/partials/form-status.php:34
 msgid "Draft"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:336
+#: ../includes/form-submission/form-shortcode.php:339
 msgid "Form settings saved successfully."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:366
+#: ../includes/form-submission/form-shortcode.php:369
 msgid "You do not have permission to preview this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:374
+#: ../includes/form-submission/form-shortcode.php:377
 msgid "Preview updated from unsaved changes."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:385
+#: ../includes/form-submission/form-shortcode.php:388
 msgid "More than one form is part of Pro."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:400
+#: ../includes/form-submission/form-shortcode.php:403
 msgid "You do not have permission to duplicate this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:407
+#: ../includes/form-submission/form-shortcode.php:410
 msgid "%s Copy"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:411
+#: ../includes/form-submission/form-shortcode.php:414
 msgid "Could not duplicate the form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:433
+#: ../includes/form-submission/form-shortcode.php:436
 msgid "Form styling is part of Pro."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:448
+#: ../includes/form-submission/form-shortcode.php:451
 msgid "You do not have permission to reset this form."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:488, ../includes/form-submission/form-shortcode.php:598
+#: ../includes/form-submission/form-shortcode.php:491, ../includes/form-submission/form-shortcode.php:601
 msgid "Please select a theme under Form Styles → Select Theme to see the live preview."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:507
+#: ../includes/form-submission/form-shortcode.php:510
 msgid "The selected form theme could not be loaded."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:518, ../includes/form-submission/templates/partials/form-status.php:28
+#: ../includes/form-submission/form-shortcode.php:521, ../includes/form-submission/templates/partials/form-status.php:28
 msgid "Testimonial Status"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:519, ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder-options.php:1435
+#: ../includes/form-submission/form-shortcode.php:522, ../includes/integrations/integration-beaver.php:36, ../includes/shortcode-builder/builder-options.php:1435
 msgid "Shortcode"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:520, ../includes/shortcode-builder/builder-options.php:907
+#: ../includes/form-submission/form-shortcode.php:523, ../includes/shortcode-builder/builder-options.php:907
 msgid "Date"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:618
+#: ../includes/form-submission/form-shortcode.php:621
 msgid "To display the Testimonial Form, copy and paste this shortcode.<br><br>"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:620
+#: ../includes/form-submission/form-shortcode.php:623
 msgid "copy"
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:637
+#: ../includes/form-submission/form-shortcode.php:640
 msgid "The free version shows one testimonial form. Upgrade to Pro to show this one too."
 msgstr ""
 
-#: ../includes/form-submission/form-shortcode.php:644
+#: ../includes/form-submission/form-shortcode.php:647
 msgid "This testimonial form is not published, so visitors cannot see it."
 msgstr ""
 
@@ -1185,31 +1185,31 @@ msgstr ""
 msgid "Select Shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:153
+#: ../includes/integrations/integration-elementor.php:156
 msgid "Content"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:161, ../includes/integrations/integration-tagdiv.php:74
+#: ../includes/integrations/integration-elementor.php:164, ../includes/integrations/integration-tagdiv.php:74
 msgid "Testimonial Shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:176, ../includes/integrations/integration-wpb-vc.php:112
+#: ../includes/integrations/integration-elementor.php:179, ../includes/integrations/integration-wpb-vc.php:112
 msgid "Edit this shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:182, ../includes/integrations/integration-wpb-vc.php:118
+#: ../includes/integrations/integration-elementor.php:185, ../includes/integrations/integration-wpb-vc.php:118
 msgid "Create new shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:184, ../includes/integrations/integration-wpb-vc.php:120
+#: ../includes/integrations/integration-elementor.php:187, ../includes/integrations/integration-wpb-vc.php:120
 msgid "Create"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:229
+#: ../includes/integrations/integration-elementor.php:232
 msgid "Please select a shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-gutenberg.php:67, ../includes/welcome/view.php:104, ../includes/integrations/gutenberg/ready-made.php:390
+#: ../includes/integrations/integration-gutenberg.php:67, ../includes/welcome/view.php:104, ../includes/integrations/gutenberg/ready-made.php:392
 msgid "Solid Testimonials"
 msgstr ""
 
@@ -1249,7 +1249,7 @@ msgstr ""
 msgid "Shortcode cloned successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-ajax.php:238, ../includes/shortcode-builder/builder-repository.php:506
+#: ../includes/shortcode-builder/builder-ajax.php:238, ../includes/shortcode-builder/builder-repository.php:534
 msgid "Shortcode ID missing"
 msgstr ""
 
@@ -3400,7 +3400,7 @@ msgstr ""
 msgid "Preference saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-repository.php:534
+#: ../includes/shortcode-builder/builder-repository.php:562
 msgid "No shortcode found"
 msgstr ""
 
@@ -4076,7 +4076,7 @@ msgstr ""
 msgid "Card slider"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:26, ../includes/integrations/gutenberg/ready-made.php:217
+#: ../includes/integrations/gutenberg/ready-made.php:26, ../includes/integrations/gutenberg/ready-made.php:219
 msgid "Long reviews in a list"
 msgstr ""
 
@@ -4084,7 +4084,7 @@ msgstr ""
 msgid "Quote cards"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:28, ../includes/integrations/gutenberg/ready-made.php:181
+#: ../includes/integrations/gutenberg/ready-made.php:28, ../includes/integrations/gutenberg/ready-made.php:183
 msgid "Speech bubbles"
 msgstr ""
 
@@ -4112,7 +4112,7 @@ msgstr ""
 msgid "Home page"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:129, ../includes/integrations/gutenberg/ready-made.php:205
+#: ../includes/integrations/gutenberg/ready-made.php:129, ../includes/integrations/gutenberg/ready-made.php:207
 msgid "Wall of Love"
 msgstr ""
 
@@ -4153,7 +4153,7 @@ msgid "Heading beside the reviews"
 msgstr ""
 
 #: ../includes/integrations/gutenberg/ready-made.php:167
-msgid "Your message and a button on the left, four quote cards on the right."
+msgid "Your message and a button on the left, four short reviews on the right."
 msgstr ""
 
 #: ../includes/integrations/gutenberg/ready-made.php:171
@@ -4164,199 +4164,199 @@ msgstr ""
 msgid "We let our customers speak for us. Here is what a few of them said."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:173
+#: ../includes/integrations/gutenberg/ready-made.php:174
 msgid "Start today"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:182
+#: ../includes/integrations/gutenberg/ready-made.php:184
 msgid "Quotes in friendly speech bubbles, with the person below each one."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:185
+#: ../includes/integrations/gutenberg/ready-made.php:187
 msgid "Kind words from kind people"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:192
+#: ../includes/integrations/gutenberg/ready-made.php:194
 msgid "Dark section"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:193
+#: ../includes/integrations/gutenberg/ready-made.php:195
 msgid "Glowing cards in many colors on a dark band. Stands out on a light page."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:196
+#: ../includes/integrations/gutenberg/ready-made.php:198
 msgid "Loved around the world"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:197
+#: ../includes/integrations/gutenberg/ready-made.php:199
 msgid "Teams of every size trust us with their work."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:206
+#: ../includes/integrations/gutenberg/ready-made.php:208
 msgid "A page full of testimonials under a heading and your average rating."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:209
+#: ../includes/integrations/gutenberg/ready-made.php:211
 msgid "Loved by our customers"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:210
+#: ../includes/integrations/gutenberg/ready-made.php:212
 msgid "Real words from people who use what we make."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:218
+#: ../includes/integrations/gutenberg/ready-made.php:220
 msgid "One testimonial under the other, with room for the whole story."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:221
+#: ../includes/integrations/gutenberg/ready-made.php:223
 msgid "Customer stories"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:222
+#: ../includes/integrations/gutenberg/ready-made.php:224
 msgid "In their own words, from start to finish."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:229
+#: ../includes/integrations/gutenberg/ready-made.php:231
 msgid "Reviews by topic"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:230
+#: ../includes/integrations/gutenberg/ready-made.php:232
 msgid "Tabs let visitors see the testimonials of one category."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:233
+#: ../includes/integrations/gutenberg/ready-made.php:235
 msgid "Find a story like yours"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:234
+#: ../includes/integrations/gutenberg/ready-made.php:236
 msgid "Pick a topic to see what customers say about it."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:240
+#: ../includes/integrations/gutenberg/ready-made.php:242
 msgid "Slider section"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:241
+#: ../includes/integrations/gutenberg/ready-made.php:243
 msgid "A testimonial slider with a heading and your average rating."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:244
+#: ../includes/integrations/gutenberg/ready-made.php:246
 msgid "Happy customers, in their own words"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:252
+#: ../includes/integrations/gutenberg/ready-made.php:254
 msgid "Colorful slider"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:253
+#: ../includes/integrations/gutenberg/ready-made.php:255
 msgid "Bright cards, each in its own color, that slide by."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:256
+#: ../includes/integrations/gutenberg/ready-made.php:258
 msgid "People are talking"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:263
+#: ../includes/integrations/gutenberg/ready-made.php:265
 msgid "Moving strip of reviews"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:264
+#: ../includes/integrations/gutenberg/ready-made.php:266
 msgid "Testimonials that scroll by under a short heading."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:267
+#: ../includes/integrations/gutenberg/ready-made.php:269
 msgid "Trusted every day"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:273
+#: ../includes/integrations/gutenberg/ready-made.php:275
 msgid "Rating next to a slider"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:274
+#: ../includes/integrations/gutenberg/ready-made.php:276
 msgid "Your star breakdown on one side, testimonials one by one on the other."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:278
+#: ../includes/integrations/gutenberg/ready-made.php:280
 msgid "Rated by real customers"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:279
+#: ../includes/integrations/gutenberg/ready-made.php:281
 msgid "Every review comes from someone who worked with us."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:288
+#: ../includes/integrations/gutenberg/ready-made.php:290
 msgid "Score above the cards"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:289
+#: ../includes/integrations/gutenberg/ready-made.php:291
 msgid "Your average score and star count up front, three reviews below it."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:292
+#: ../includes/integrations/gutenberg/ready-made.php:294
 msgid "Rated excellent"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:300
+#: ../includes/integrations/gutenberg/ready-made.php:302
 msgid "One big story"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:301
+#: ../includes/integrations/gutenberg/ready-made.php:303
 msgid "A single testimonial as a large feature, with a big photo."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:304
+#: ../includes/integrations/gutenberg/ready-made.php:306
 msgid "A customer story"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:310
+#: ../includes/integrations/gutenberg/ready-made.php:312
 msgid "Story with a photo in the corner"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:311
+#: ../includes/integrations/gutenberg/ready-made.php:313
 msgid "Two longer stories side by side, each with the photo in its corner."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:314
+#: ../includes/integrations/gutenberg/ready-made.php:316
 msgid "How our customers grew"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:323
+#: ../includes/integrations/gutenberg/ready-made.php:325
 msgid "Ask for a testimonial"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:324
+#: ../includes/integrations/gutenberg/ready-made.php:326
 msgid "A short invitation next to your testimonial form."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:328
+#: ../includes/integrations/gutenberg/ready-made.php:330
 msgid "Tell us how we did"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:329
+#: ../includes/integrations/gutenberg/ready-made.php:331
 msgid "Your words help others decide, and help us get better. It takes about a minute."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:339
+#: ../includes/integrations/gutenberg/ready-made.php:341
 msgid "Reviews, then the form"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:340
+#: ../includes/integrations/gutenberg/ready-made.php:342
 msgid "Three testimonials first, then a heading and your form to add one more."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:343
+#: ../includes/integrations/gutenberg/ready-made.php:345
 msgid "What people say about us"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:346
+#: ../includes/integrations/gutenberg/ready-made.php:348
 msgid "Share your story"
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:347
+#: ../includes/integrations/gutenberg/ready-made.php:349
 msgid "Tell us in a few words how it went. We read every one."
 msgstr ""
 
-#: ../includes/integrations/gutenberg/ready-made.php:391
+#: ../includes/integrations/gutenberg/ready-made.php:393
 msgid "Sections with your testimonials, ratings and forms."
 msgstr ""
 

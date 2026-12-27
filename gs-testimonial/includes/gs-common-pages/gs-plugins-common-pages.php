@@ -173,7 +173,8 @@ if ( ! class_exists( 'GS_Testimonial_Common_Pages' ) ) {
 				}
 			}
 
-			return (array) $plugins;
+			// The list could not be loaded: show no cards instead of an empty one
+			return is_array( $plugins ) ? $plugins : [];
 
 		}
 
@@ -388,6 +389,8 @@ if ( ! class_exists( 'GS_Testimonial_Common_Pages' ) ) {
 			$arges 	= apply_filters( "install_plugins_table_api_args_$tab", $args );
 			$api 	= plugins_api( "query_plugins", $arges );
 			
+			if ( is_wp_error( $api ) || empty( $api->plugins ) ) return [];
+
 			$plugins = $api->plugins;
 
 			set_transient( 'gsplugins_free_plugins', $plugins, WEEK_IN_SECONDS / 2 );

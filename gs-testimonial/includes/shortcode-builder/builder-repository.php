@@ -300,17 +300,37 @@ trait Builder_Repository
 
     static function maybe_create_shortcodes_table() {
         global $wpdb;
-        $gstm_db_version = '1.0';
-        if ( get_option( "{$wpdb->prefix}gstm_db_version" ) == $gstm_db_version ) {
+        // 1.1: same table as 1.0. Sites that saved 1.0 without getting the table are checked once more.
+        $gstm_db_version = '1.1';
+        $version_key = "{$wpdb->prefix}gstm_db_version";
+        if ( get_option( $version_key ) === $gstm_db_version ) {
             return;
+            // bail early
         }
-        $charset = get_charset();
-        $sql = "CREATE TABLE {$wpdb->prefix}gstm_shortcodes (\n        id BIGINT(20) unsigned NOT NULL AUTO_INCREMENT,\n            shortcode_name TEXT NOT NULL,\n            shortcode_settings LONGTEXT NOT NULL,\n            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n            PRIMARY KEY (id)\n        )" . $charset . ";";
-        if ( get_option( "{$wpdb->prefix}gstm_db_version" ) < $gstm_db_version ) {
-            require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-            dbDelta( $sql );
+        if ( !self::shortcodes_table_exists() ) {
+            $sql = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}gstm_shortcodes (\n                id BIGINT(20) unsigned NOT NULL AUTO_INCREMENT,\n                shortcode_name TEXT NOT NULL,\n                shortcode_settings LONGTEXT NOT NULL,\n                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n                PRIMARY KEY (id)\n            ) ";
+            $suppress = $wpdb->suppress_errors( true );
+            $created = $wpdb->query( $sql . get_charset() );
+            // A wrong DB_CHARSET or DB_COLLATE in wp-config.php makes MySQL refuse the table.
+            if ( false === $created ) {
+                $wpdb->query( $sql . 'DEFAULT CHARACTER SET utf8mb4' );
+            }
+            $wpdb->suppress_errors( $suppress );
+            // Save the version only once the table is there, so a failed attempt is tried again.
+            if ( !self::shortcodes_table_exists() ) {
+                return;
+            }
+            wp_cache_delete( 'gstm_shortcodes', 'gs_testimonials' );
         }
-        update_option( "{$wpdb->prefix}gstm_db_version", $gstm_db_version );
+        update_option( $version_key, $gstm_db_version );
+    }
+
+    private static function shortcodes_table_exists() {
+        global $wpdb;
+        $table = $wpdb->prefix . 'gstm_shortcodes';
+        $found = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+        // Some servers store table names in lower case.
+        return 0 === strcasecmp( (string) $found, $table );
     }
 
     public function maybe_heal_shortcodes_settings_once() {
@@ -486,11 +506,20 @@ trait Builder_Repository
         $wpdb = self::get_wpdb();
         $fields = ( $minimal ? 'id, shortcode_name' : '*' );
         $tableName = table_name();
+        $error = '';
         if ( empty( $shortcode_ids ) ) {
             $shortcodes = wp_cache_get( 'gstm_shortcodes', 'gs_testimonials' );
+            // Older versions could store the short list here: don't use it when settings are needed.
+            if ( !$minimal && !empty( $shortcodes ) && !isset( reset( $shortcodes )['shortcode_settings'] ) ) {
+                $shortcodes = false;
+            }
             if ( $shortcodes === false ) {
                 $shortcodes = $wpdb->get_results( "SELECT {$fields} FROM {$tableName} ORDER BY id DESC", ARRAY_A );
-                wp_cache_add( 'gstm_shortcodes', $shortcodes, 'gs_testimonials' );
+                $error = $wpdb->last_error;
+                // The short version has no settings, so it must not stand in for the full list.
+                if ( '' === $error && !$minimal ) {
+                    wp_cache_set( 'gstm_shortcodes', $shortcodes, 'gs_testimonials' );
+                }
             }
         } else {
             $how_many = count( $shortcode_ids );
@@ -498,10 +527,15 @@ trait Builder_Repository
             $format = implode( ', ', $placeholders );
             $query = "SELECT {$fields} FROM {$tableName} WHERE id IN({$format})";
             $shortcodes = $wpdb->get_results( $wpdb->prepare( $query, $shortcode_ids ), ARRAY_A );
+            $error = $wpdb->last_error;
         }
-        // check for database gstm_check_db_error
-        if ( $this->gstm_check_db_error() ) {
-            wp_send_json_error( sprintf( __( 'Database Error: %s' ), $wpdb->last_error ) );
+        // check for database error
+        if ( '' !== $error ) {
+            // Only the builder's own request may end here: anywhere else this would stop the whole page.
+            if ( $is_ajax ) {
+                wp_send_json_error( sprintf( __( 'Database Error: %s' ), $error ) );
+            }
+            return [];
         }
         if ( $is_ajax ) {
             wp_send_json_success( $shortcodes );

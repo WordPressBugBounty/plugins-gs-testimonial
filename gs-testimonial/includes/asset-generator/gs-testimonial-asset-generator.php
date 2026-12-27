@@ -1486,15 +1486,11 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
         $this->add_item_in_asset_list( 'scripts', 'gs-testimonial-public' );
         $_swiper_enabled = false;
         $_isotope_enabled = false;
-        $_ticker_enabled = false;
         if ( $settings['view_type'] === 'carousel' ) {
             $_swiper_enabled = true;
         }
         if ( $settings['view_type'] === 'filter' || $settings['view_type'] === 'masonry' ) {
             $_isotope_enabled = true;
-        }
-        if ( $settings['view_type'] === 'ticker' ) {
-            $_ticker_enabled = true;
         }
         if ( $settings['theme'] === 'carousel_style_1' ) {
             $_swiper_enabled = true;

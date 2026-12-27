@@ -97,18 +97,12 @@ class Scripts {
             GSTM_VERSION,
             true
         );
-        $this->add_script(
-            'gs-ticker',
-            GSTM_PLUGIN_URI . '/assets/libs/carouselTicker/carouselTicker.min.js',
-            ['jquery'],
-            GSTM_VERSION,
-            true
-        );
+        $public_js_ver = ( file_exists( GSTM_PLUGIN_DIR . 'assets/js/public.min.js' ) ? filemtime( GSTM_PLUGIN_DIR . 'assets/js/public.min.js' ) : GSTM_VERSION );
         $this->add_script(
             'gs-testimonial-public',
             GSTM_PLUGIN_URI . '/assets/js/public.min.js',
             ['jquery'],
-            GSTM_VERSION,
+            $public_js_ver,
             true
         );
     }

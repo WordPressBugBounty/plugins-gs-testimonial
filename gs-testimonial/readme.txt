@@ -5,7 +5,7 @@ Tags: testimonials, testimonial slider, customer reviews, social proof, testimon
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.1
+Stable tag: 3.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -212,6 +212,30 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 16. Query settings tab.
 
 == Changelog ==
+
+= Version 3.4.2 - Dec 27, 2026 =
+* [Updated]: The ticker (Pro) moves smoothly and slows to a gentle stop on hover.
+* [Updated]: Sharper photos in the Video Reel and Spotlight designs and in popups.
+* [Updated]: Stars and names line up across a row, and Filter cards in a row have the same height.
+* [Updated]: The "Heading beside the reviews" section is more compact and shows your average rating.
+* [Fixed]: Popups open in the center of the screen and keep heads in the photo.
+* [Fixed]: Masonry and Filter cards no longer overlap when images load late.
+* [Fixed]: The Spotlight slider shows one full card at a time.
+* [Fixed]: The Big Quote photo and long text no longer jump while the page loads.
+* [Fixed]: Words in Brand Badge titles no longer break on narrow cards.
+* [Fixed]: Free version: Add New is back on the Forms list when there is no form yet.
+* [Fixed]: PHP warnings when a popup opens.
+* [Fixed]: PHP warning on first run when a testimonial has no social profiles.
+* [Fixed]: On phones the popup close button no longer covers the photo or the title, and every popup style fits the screen.
+* [Fixed]: Spotlight and Video Reel keep the head in tall photos and look right for reviews without a photo.
+* [Fixed]: The Spotlight design works in the ticker view (Pro).
+* [Fixed]: Long names, titles, links and email addresses stay inside the card and the popup.
+* [Fixed]: Side Portrait: the text no longer breaks letter by letter on tablets and in narrow columns.
+* [Fixed]: Elementor: the Edit link opens the shortcode you picked.
+* [Fixed]: Multisite: no error page after the first setup in the network dashboard.
+* [Fixed]: No error when the plugin is activated for the first time on a site that uses Divi.
+* [Fixed]: Activation could break the site when the database character set in wp-config.php was wrong.
+* [Fixed]: Shortcodes could sometimes load without their settings.
 
 = Version 3.4.1 - Dec 23, 2026 =
 * [Added]: Rebuilt Gutenberg blocks with a live preview and every shortcode builder setting.
@@ -524,6 +548,9 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 * Initial release
 
 == Upgrade Notice ==
+
+= 3.4.2 =
+Smoother ticker, sharper photos, and fixes for popups, Masonry, Filter and slider layouts. Your shortcodes and settings stay the same.
 
 = 3.4.1 =
 New Gutenberg blocks, a template library and a Modern card look. Existing cards switch to the Modern look after the update; choose Classic in Card Look to keep the old one. Now requires WordPress 6.2 or newer.

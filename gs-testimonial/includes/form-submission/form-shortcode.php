@@ -139,8 +139,11 @@ class Form_Shortcode
 		}
 
 		$free_id = gstm_free_form_id();
+		// Without a form, Add New has to stay so the free one can be made.
 		?>
-		<style>.post-type-gs_testimonial_form .page-title-action { display: none; }</style>
+		<?php if ($free_id) : ?>
+			<style>.post-type-gs_testimonial_form .page-title-action { display: none; }</style>
+		<?php endif; ?>
 		<div class="gstm-free-form-note">
 			<span class="dashicons dashicons-info-outline" aria-hidden="true"></span>
 			<p>

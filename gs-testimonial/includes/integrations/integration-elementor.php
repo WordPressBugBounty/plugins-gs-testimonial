@@ -60,18 +60,18 @@ class Integration_Elementor {
             
             window.onload = function() {
 
-                elementor.hooks.addAction( 'panel/open_editor/widget/gs-testimonials', function( panel, model, view ) {
+                elementor.hooks.addAction( 'panel/open_editor/widget/gs-testimonial', function( panel, model, view ) {
 
-                    var $shortcode_field = jQuery('.elementor-control-gs_testimonials .elementor-control-input-wrapper select');
-                    var $edit_link = jQuery('.elementor-control-gs_testimonials .gstm-edit-link');
-                    var shortcode_id = $shortcode_field.val();
+                    var $shortcode_field = jQuery('.elementor-control-gs_testimonial_slider_shortcode .elementor-control-input-wrapper select');
+                    var $edit_link = jQuery('.elementor-control-gs_testimonial_slider_shortcode .gstm-edit-link');
+                    var shortcode_id = $shortcode_field.val() || '';
                     var href = $edit_link.attr('href');
                     href = href.substring(0, href.indexOf('/shortcode/')+11);
 
                     $edit_link.attr( 'href', href + shortcode_id );
 
                     $shortcode_field.on('change', function() {
-                        shortcode_id = jQuery(this).val();
+                        shortcode_id = jQuery(this).val() || '';
                         $edit_link.attr( 'href', href + shortcode_id );
                     });
 
@@ -126,6 +126,9 @@ class Integration_Elementor {
 }
 
 function load_elementor_widget_class() {
+    // Elementor can ask for its widgets more than once
+    if ( class_exists( __NAMESPACE__ . '\\Elementor_Widget', false ) ) return;
+
     // Elementor Widget Class
     class Elementor_Widget extends \Elementor\Widget_Base {
 

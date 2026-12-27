@@ -644,6 +644,10 @@ function get_carousel_settings(  $settings, $is_ticker = false  ) {
     $getDatas['tablet_columns'] = intval( $settings['tablet_columns'] );
     $getDatas['mobile_columns'] = intval( $settings['columns_mobile'] );
     $getDatas['columns_small_mobile'] = intval( $settings['columns_small_mobile'] );
+    // Spotlight cards are always full width, so the slider has to move one card at a time.
+    if ( 'grid_style18' === ($settings['theme'] ?? '') ) {
+        $getDatas['desktop_columns'] = $getDatas['tablet_columns'] = $getDatas['mobile_columns'] = $getDatas['columns_small_mobile'] = 12;
+    }
     $getDatas['carousel_navs_style'] = sanitize_key( $settings['carousel_navs_style'] );
     $getDatas['carousel_dots_style'] = sanitize_key( $settings['carousel_dots_style'] );
     $getDatas['carousel_dots_position'] = sanitize_key( $settings['carousel_dots_position'] );

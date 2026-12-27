@@ -92,6 +92,8 @@ trait Upgrade {
 
             $social_data = get_post_meta( $tm_id, 'gs_t_social_profiles', true );
 
+            if ( empty( $social_data ) || ! is_array( $social_data ) ) continue;
+
             $social_data_new = [];
 
             foreach ( $social_data as $social_icon => $social_link ) {

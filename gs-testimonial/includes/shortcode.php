@@ -207,6 +207,13 @@ class Shortcode {
         echo esc_attr( wp_json_encode( $carousel_settings ) );
         ?>'
 			<?php 
+        if ( !empty( $carousel_settings['gs_tm_line_contl'] ) ) {
+            ?>style="--gstm-text-lines: <?php 
+            echo absint( $carousel_settings['gs_tm_line_contl'] );
+            ?>"<?php 
+        }
+        ?>
+			<?php 
         if ( $gstm_popup_on_demand ) {
             ?>data-gstm-popup-url="<?php 
             echo esc_url( gstm_popup_url( $shortcode_id ) );
