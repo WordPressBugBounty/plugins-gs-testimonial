@@ -4,8 +4,8 @@ namespace GSTM;
 
 defined( 'ABSPATH' ) || exit;
 
-get_header();
+gstm_single_page_header();
 
 include Template_Loader::locate_template( 'partials/gs-testimonial-layout-single.php' );
 
-get_footer();
+gstm_single_page_footer();

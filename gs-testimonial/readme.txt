@@ -5,7 +5,7 @@ Tags: testimonials, testimonial slider, customer reviews, social proof, testimon
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.4.2
+Stable tag: 3.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -212,6 +212,29 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 16. Query settings tab.
 
 == Changelog ==
+
+= Version 3.4.3 - Dec 30, 2026 =
+* [Security]: Safer handling of the text visitors submit.
+* [Fixed]: Filter by Tags (Pro) shows its tabs, and the filter works with names in every language.
+* [Fixed]: The company logo sent through a form or a CSV import shows on the cards (Pro).
+* [Fixed]: Single pages show the header and footer of block themes and fit small screens.
+* [Fixed]: Cards without a reviewer photo look tidy in every design.
+* [Fixed]: Tall photos keep the head in the small round photo.
+* [Fixed]: Slider dots set to Bottom Inside no longer cover the reviewer's name, and Side Portrait cards use the full width.
+* [Fixed]: On phones, the consent text of the form no longer touches the Submit button.
+* [Fixed]: Slider arrows respond to every click, also while a slide is moving.
+* [Fixed]: Showcase with several reviews in a row keeps the review of the selected face in the middle.
+* [Fixed]: Sliders with two or three reviews show their arrows and dots on phones.
+* [Fixed]: The soft shadow of slider cards no longer ends in a grey box.
+* [Fixed]: The full review link can be read on the colored cards of the classic Spectrum and Sunset designs.
+* [Fixed]: Classic Video Reel photos no longer fill the whole screen in List view.
+* [Fixed]: Spotlight slider cards share one height, without a gap below the shorter ones.
+* [Fixed]: The demo shortcodes show three cards in a row, so words no longer break in narrow themes.
+* [Fixed]: Long words in the title no longer break in narrow cards.
+* [Fixed]: Reviews and sliders placed inside a Row, Group or Grid block keep their full width.
+* [Fixed]: The rating stars stay on one line in narrow cards.
+* [Fixed]: The form builder no longer warns about unsaved changes right after you save.
+* [Updated]: Deleting a shortcode asks for confirmation first.
 
 = Version 3.4.2 - Dec 27, 2026 =
 * [Updated]: The ticker (Pro) moves smoothly and slows to a gentle stop on hover.
@@ -548,6 +571,9 @@ Enough to show a pattern, without burying the best ones. Three to six short, spe
 * Initial release
 
 == Upgrade Notice ==
+
+= 3.4.3 =
+Contains a security fix. Please update.
 
 = 3.4.2 =
 Smoother ticker, sharper photos, and fixes for popups, Masonry, Filter and slider layouts. Your shortcodes and settings stay the same.

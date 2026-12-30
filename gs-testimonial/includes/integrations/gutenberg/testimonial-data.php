@@ -17,7 +17,7 @@ class Testimonial_Data {
 	public static function get( $post, $photo_size = 'medium' ) {
 
 		$rating = (float) str_replace( ',', '.', (string) get_post_meta( $post->ID, 'gs_t_rating', true ) );
-		$logo   = absint( get_post_meta( $post->ID, 'rudr_img', true ) );
+		$logo   = gstm_get_company_logo_id( $post->ID );
 
 		return [
 			'id'          => $post->ID,

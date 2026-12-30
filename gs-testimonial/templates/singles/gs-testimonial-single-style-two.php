@@ -61,7 +61,7 @@ $style_two_details_order = $get_single_group_order_attr(
 
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="gstm-single-card__media gstm-single-card__spotlight-media <?php echo esc_attr( $get_single_visibility_class( 'gstm_reviewer_image' ) ); ?>" style="<?php echo esc_attr( $get_single_field_order_attr( 'gstm_reviewer_image' ) ); ?>">
-				<?php the_post_thumbnail( $image_size, array( 'class' => 'gstm-single-card__avatar gstm-single-card__spotlight-avatar' ) ); ?>
+				<?php the_post_thumbnail( gstm_small_photo_size( $image_size ), array( 'class' => 'gstm-single-card__avatar gstm-single-card__spotlight-avatar' ) ); ?>
 			</div>
 		<?php endif; ?>
 

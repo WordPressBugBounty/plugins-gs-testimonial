@@ -13,11 +13,11 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../includes/columns.php:36, ../includes/cpt.php:54, ../includes/shortcode-builder/builder-options.php:1629, ../includes/shortcode-builder/builder-options.php:1638, ../includes/form-submission/templates/gstm-form-switcher.php:23, ../includes/form-submission/templates/partials/form-editor.php:864
+#: ../includes/columns.php:36, ../includes/cpt.php:54, ../includes/shortcode-builder/builder-options.php:1634, ../includes/shortcode-builder/builder-options.php:1643, ../includes/form-submission/templates/gstm-form-switcher.php:23, ../includes/form-submission/templates/partials/form-editor.php:864
 msgid "Reviewer Image"
 msgstr ""
 
-#: ../includes/columns.php:37, ../includes/shortcode-builder/builder-options.php:1621, ../includes/shortcode-builder/builder-options.php:1639, ../includes/form-submission/templates/gstm-form-switcher.php:11, ../includes/form-submission/templates/partials/form-editor.php:163
+#: ../includes/columns.php:37, ../includes/shortcode-builder/builder-options.php:1626, ../includes/shortcode-builder/builder-options.php:1644, ../includes/form-submission/templates/gstm-form-switcher.php:11, ../includes/form-submission/templates/partials/form-editor.php:163
 msgid "Reviewer Name"
 msgstr ""
 
@@ -25,7 +25,7 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
-#: ../includes/columns.php:39, ../includes/shortcode-builder/builder-options.php:1319, ../includes/shortcode-builder/builder-options.php:1632, ../includes/shortcode-builder/builder-options.php:1635, ../includes/shortcode-builder/builder-options.php:1668, ../includes/form-submission/templates/gstm-form-switcher.php:16, ../includes/form-submission/templates/partials/form-editor.php:439
+#: ../includes/columns.php:39, ../includes/shortcode-builder/builder-options.php:1319, ../includes/shortcode-builder/builder-options.php:1637, ../includes/shortcode-builder/builder-options.php:1640, ../includes/shortcode-builder/builder-options.php:1673, ../includes/form-submission/templates/gstm-form-switcher.php:16, ../includes/form-submission/templates/partials/form-editor.php:439
 msgid "Designation"
 msgstr ""
 
@@ -231,11 +231,11 @@ msgid "Testimonial Details Link"
 msgstr ""
 
 #. translators: Hidden accessibility text. %s: The rating.
-#: ../includes/functions.php:1272
+#: ../includes/functions.php:1386
 msgid "%s rating"
 msgstr ""
 
-#: ../includes/functions.php:1268
+#: ../includes/functions.php:1382
 msgid "%1$s rating based on %2$s rating"
 msgid_plural "%1$s rating based on %2$s ratings"
 msgstr[0] ""
@@ -299,7 +299,7 @@ msgstr ""
 msgid "Reviewer Extra Information"
 msgstr ""
 
-#: ../includes/meta-fields.php:62, ../includes/shortcode-builder/builder-options.php:1620, ../includes/shortcode-builder/builder-options.php:1642, ../includes/form-submission/templates/gstm-form-switcher.php:18, ../includes/form-submission/templates/partials/form-editor.php:549
+#: ../includes/meta-fields.php:62, ../includes/shortcode-builder/builder-options.php:1625, ../includes/shortcode-builder/builder-options.php:1647, ../includes/form-submission/templates/gstm-form-switcher.php:18, ../includes/form-submission/templates/partials/form-editor.php:549
 msgid "Company Logo"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Are you sure to delete this item?"
 msgstr ""
 
-#: ../includes/meta-fields.php:156, ../includes/shortcode-builder/builder-options.php:1604
+#: ../includes/meta-fields.php:156, ../includes/shortcode-builder/builder-options.php:1609
 msgid "Remove"
 msgstr ""
 
@@ -468,7 +468,7 @@ msgstr ""
 msgid "What the reviews are about, e.g. the name of your product. For a business or organization the site title is used when this is empty."
 msgstr ""
 
-#: ../includes/review-schema.php:71, ../includes/shortcode-builder/builder-options.php:1625, ../includes/shortcode-builder/builder-options.php:1645, ../includes/form-submission/templates/gstm-form-switcher.php:14, ../includes/form-submission/templates/partials/form-editor.php:329
+#: ../includes/review-schema.php:71, ../includes/shortcode-builder/builder-options.php:1630, ../includes/shortcode-builder/builder-options.php:1650, ../includes/form-submission/templates/gstm-form-switcher.php:14, ../includes/form-submission/templates/partials/form-editor.php:329
 msgid "Address"
 msgstr ""
 
@@ -476,7 +476,7 @@ msgstr ""
 msgid "Street, city and country."
 msgstr ""
 
-#: ../includes/review-schema.php:77, ../includes/shortcode-builder/builder-options.php:1622, ../includes/shortcode-builder/builder-options.php:1636
+#: ../includes/review-schema.php:77, ../includes/shortcode-builder/builder-options.php:1627, ../includes/shortcode-builder/builder-options.php:1641
 msgid "Description"
 msgstr ""
 
@@ -711,7 +711,7 @@ msgstr ""
 msgid "Add your testimonials first, then drag them into the order you want."
 msgstr ""
 
-#: ../includes/term-sort.php:404, ../includes/shortcode-builder/builder-options.php:1597, ../templates/partials/gs-layout-no-testimonial.php:48
+#: ../includes/term-sort.php:404, ../includes/shortcode-builder/builder-options.php:1602, ../templates/partials/gs-layout-no-testimonial.php:48
 msgid "Install Demo Data"
 msgstr ""
 
@@ -765,12 +765,12 @@ msgstr ""
 msgid "Unlock custom order"
 msgstr ""
 
-#: ../includes/bulk-importer/bulk-importer.php:255, ../includes/bulk-importer/bulk-importer.php:261, ../includes/bulk-importer/bulk-importer.php:267, ../includes/bulk-importer/bulk-importer.php:274, ../includes/bulk-importer/bulk-importer.php:307
+#: ../includes/bulk-importer/bulk-importer.php:254, ../includes/bulk-importer/bulk-importer.php:260, ../includes/bulk-importer/bulk-importer.php:266, ../includes/bulk-importer/bulk-importer.php:273, ../includes/bulk-importer/bulk-importer.php:306
 msgid "File is not valid"
 msgstr ""
 
 #. translators: %s: comma-separated column names
-#: ../includes/bulk-importer/bulk-importer.php:290
+#: ../includes/bulk-importer/bulk-importer.php:289
 msgid "File is not valid. Required columns: %s"
 msgstr ""
 
@@ -806,7 +806,7 @@ msgstr ""
 msgid "Invalid form."
 msgstr ""
 
-#: ../includes/form-submission/ajax-handler.php:54, ../includes/form-submission/functions.php:1358, ../includes/form-submission/hooks.php:105
+#: ../includes/form-submission/ajax-handler.php:54, ../includes/form-submission/functions.php:1355, ../includes/form-submission/hooks.php:105
 msgid "Could not save your testimonial. Please try again."
 msgstr ""
 
@@ -1075,7 +1075,7 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:894, ../includes/form-submission/functions.php:1536
+#: ../includes/form-submission/functions.php:894, ../includes/form-submission/functions.php:1533
 msgid "Thank you for your submission."
 msgstr ""
 
@@ -1137,27 +1137,27 @@ msgstr ""
 msgid "Please fill in the form before submitting."
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1566, ../includes/shortcode-builder/builder-options.php:366, ../includes/shortcode-builder/builder-options.php:566, ../includes/shortcode-builder/builder-options.php:841, ../includes/shortcode-builder/builder-options.php:1054, ../includes/shortcode-builder/builder-options.php:1080, ../includes/shortcode-builder/builder-options.php:1290, ../includes/shortcode-builder/builder-options.php:1512, ../includes/form-submission/templates/partials/form-styles.php:85
+#: ../includes/form-submission/functions.php:1563, ../includes/shortcode-builder/builder-options.php:366, ../includes/shortcode-builder/builder-options.php:566, ../includes/shortcode-builder/builder-options.php:841, ../includes/shortcode-builder/builder-options.php:1054, ../includes/shortcode-builder/builder-options.php:1080, ../includes/shortcode-builder/builder-options.php:1290, ../includes/shortcode-builder/builder-options.php:1512, ../includes/form-submission/templates/partials/form-styles.php:85
 msgid "Default"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1567, ../includes/form-submission/templates/partials/form-styles.php:90
+#: ../includes/form-submission/functions.php:1564, ../includes/form-submission/templates/partials/form-styles.php:90
 msgid "Theme 1"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1568, ../includes/form-submission/templates/partials/form-styles.php:95
+#: ../includes/form-submission/functions.php:1565, ../includes/form-submission/templates/partials/form-styles.php:95
 msgid "Theme 2"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1569, ../includes/form-submission/templates/partials/form-styles.php:100
+#: ../includes/form-submission/functions.php:1566, ../includes/form-submission/templates/partials/form-styles.php:100
 msgid "Theme 3"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1570, ../includes/form-submission/templates/partials/form-styles.php:105
+#: ../includes/form-submission/functions.php:1567, ../includes/form-submission/templates/partials/form-styles.php:105
 msgid "Theme 4"
 msgstr ""
 
-#: ../includes/form-submission/functions.php:1571, ../includes/form-submission/templates/partials/form-styles.php:110
+#: ../includes/form-submission/functions.php:1568, ../includes/form-submission/templates/partials/form-styles.php:110
 msgid "Theme 5"
 msgstr ""
 
@@ -1355,7 +1355,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:281, ../includes/shortcode-builder/builder-options.php:1404, ../includes/shortcode-builder/builder-options.php:1624, ../includes/shortcode-builder/builder-options.php:1637, ../includes/integrations/gutenberg/ready-made.php:131
+#: ../includes/shortcode-builder/builder-options.php:281, ../includes/shortcode-builder/builder-options.php:1404, ../includes/shortcode-builder/builder-options.php:1629, ../includes/shortcode-builder/builder-options.php:1642, ../includes/integrations/gutenberg/ready-made.php:131
 msgid "Ratings"
 msgstr ""
 
@@ -1848,7 +1848,7 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:899, ../includes/shortcode-builder/builder-options.php:1317, ../includes/shortcode-builder/builder-options.php:1619, ../includes/shortcode-builder/builder-options.php:1634
+#: ../includes/shortcode-builder/builder-options.php:899, ../includes/shortcode-builder/builder-options.php:1317, ../includes/shortcode-builder/builder-options.php:1624, ../includes/shortcode-builder/builder-options.php:1639
 msgid "Title"
 msgstr ""
 
@@ -2220,7 +2220,7 @@ msgstr ""
 msgid "This option is not available here."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1295, ../includes/shortcode-builder/builder-options.php:1594, ../includes/form-submission/templates/gstm-form-template.php:175
+#: ../includes/shortcode-builder/builder-options.php:1295, ../includes/shortcode-builder/builder-options.php:1599, ../includes/form-submission/templates/gstm-form-template.php:175
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -2312,7 +2312,7 @@ msgstr ""
 msgid "Reviewer"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1320, ../includes/shortcode-builder/builder-options.php:1644, ../includes/form-submission/templates/gstm-form-switcher.php:13, ../includes/form-submission/templates/partials/form-editor.php:274
+#: ../includes/shortcode-builder/builder-options.php:1320, ../includes/shortcode-builder/builder-options.php:1649, ../includes/form-submission/templates/gstm-form-switcher.php:13, ../includes/form-submission/templates/partials/form-editor.php:274
 msgid "Email"
 msgstr ""
 
@@ -2648,7 +2648,7 @@ msgstr ""
 msgid "Save Preferences"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1415, ../includes/shortcode-builder/builder-options.php:1570
+#: ../includes/shortcode-builder/builder-options.php:1415, ../includes/shortcode-builder/builder-options.php:1575
 msgid "Custom CSS"
 msgstr ""
 
@@ -3071,328 +3071,345 @@ msgstr ""
 msgid "%s selected"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1565
-msgid "Single Pages"
+#: ../includes/shortcode-builder/builder-options.php:1563
+msgid "Are you sure?"
 msgstr ""
 
+#: ../includes/shortcode-builder/builder-options.php:1564
+msgid "This deletes the shortcode. Pages that use it will no longer show its testimonials."
+msgstr ""
+
+#. translators: %s: number of selected shortcodes
 #: ../includes/shortcode-builder/builder-options.php:1566
-msgid "Give each testimonial its own page and pick its layout."
+msgid "This deletes %s shortcodes. Pages that use them will no longer show their testimonials."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1567
-msgid "Text"
+msgid "Cancel"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1568
-msgid "Words shown on the front end of every shortcode."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder-options.php:1569
-msgid "Text of the link that opens the full testimonial."
+#: ../includes/shortcode-builder/builder-options.php:1570
+msgid "Single Pages"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1571
-msgid "Your own styles for every testimonial shortcode."
+msgid "Give each testimonial its own page and pick its layout."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1572
-msgid "Plain CSS only. It is added with the plugin styles on every page that shows a testimonial shortcode."
+msgid "Text"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1575, ../includes/shortcode-builder/page.php:20
-msgid "Bulk Import"
+#: ../includes/shortcode-builder/builder-options.php:1573
+msgid "Words shown on the front end of every shortcode."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1574
+msgid "Text of the link that opens the full testimonial."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1576
-msgid "Add many testimonials at once from a CSV file."
+msgid "Your own styles for every testimonial shortcode."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1577
-msgid "Choose a .csv file or drop it here"
+msgid "Plain CSS only. It is added with the plugin styles on every page that shows a testimonial shortcode."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1578
-msgid "Reading the file…"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder-options.php:1579
-msgid "No testimonials found in this file."
-msgstr ""
-
-#: ../includes/shortcode-builder/builder-options.php:1580
-msgid "CSV Format"
+#: ../includes/shortcode-builder/builder-options.php:1580, ../includes/shortcode-builder/page.php:20
+msgid "Bulk Import"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1581
-msgid "Get the sample file from the guide so the columns match."
+msgid "Add many testimonials at once from a CSV file."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1582
-msgid "A header row with these 15 columns: title, details, reviewer_name, designation, email, phone, organization_name, address, website_url, video_url, star_ratings, image, company_logo, categories, social_profiles"
+msgid "Choose a .csv file or drop it here"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1583
-msgid "Title or reviewer name is required; leave other cells empty if unused"
+msgid "Reading the file…"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1584
-msgid "Image and company logo take a Media Library ID or URL"
+msgid "No testimonials found in this file."
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1585
-msgid "Separate several categories with commas; social profiles are icon|link"
+msgid "CSV Format"
 msgstr ""
 
 #: ../includes/shortcode-builder/builder-options.php:1586
+msgid "Get the sample file from the guide so the columns match."
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1587
+msgid "A header row with these 15 columns: title, details, reviewer_name, designation, email, phone, organization_name, address, website_url, video_url, star_ratings, image, company_logo, categories, social_profiles"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1588
+msgid "Title or reviewer name is required; leave other cells empty if unused"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1589
+msgid "Image and company logo take a Media Library ID or URL"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1590
+msgid "Separate several categories with commas; social profiles are icon|link"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder-options.php:1591
 msgid "Bulk Import Guide & Sample CSV"
 msgstr ""
 
 #. translators: %d: number of testimonials
-#: ../includes/shortcode-builder/builder-options.php:1588
+#: ../includes/shortcode-builder/builder-options.php:1593
 msgid "%d testimonials found"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1589
+#: ../includes/shortcode-builder/builder-options.php:1594
 msgid "Check the list, then start the import."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1590
+#: ../includes/shortcode-builder/builder-options.php:1595
 msgid "Import finished. Choose another file to add more testimonials."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1591
+#: ../includes/shortcode-builder/builder-options.php:1596
 msgid "Start Importing"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1592
+#: ../includes/shortcode-builder/builder-options.php:1597
 msgid "Choose Another File"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1593
+#: ../includes/shortcode-builder/builder-options.php:1598
 msgid "Bulk Import is a Pro feature. Upgrade to add testimonials from a CSV file."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1598
+#: ../includes/shortcode-builder/builder-options.php:1603
 msgid "Import the testimonials and shortcodes together to see every layout in action."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1599
+#: ../includes/shortcode-builder/builder-options.php:1604
 msgid "Import All"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1600
+#: ../includes/shortcode-builder/builder-options.php:1605
 msgid "All imported"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1601
+#: ../includes/shortcode-builder/builder-options.php:1606
 msgid "Remove All"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1602
+#: ../includes/shortcode-builder/builder-options.php:1607
 msgid "Import"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1603
+#: ../includes/shortcode-builder/builder-options.php:1608
 msgid "Imported"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1605
+#: ../includes/shortcode-builder/builder-options.php:1610
 msgid "Demo Testimonials"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1606
+#: ../includes/shortcode-builder/builder-options.php:1611
 msgid "Sample testimonials with reviewer photos and details."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1607
+#: ../includes/shortcode-builder/builder-options.php:1612
 msgid "6 testimonials"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1608
+#: ../includes/shortcode-builder/builder-options.php:1613
 msgid "6 reviewer photos"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1609
+#: ../includes/shortcode-builder/builder-options.php:1614
 msgid "6 reviewer photos and 6 company logos"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1610
+#: ../includes/shortcode-builder/builder-options.php:1615
 msgid "3 testimonial categories"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1611
+#: ../includes/shortcode-builder/builder-options.php:1616
 msgid "Premade Shortcodes"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1612
+#: ../includes/shortcode-builder/builder-options.php:1617
 msgid "Ready-made layouts to try or copy."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1613
+#: ../includes/shortcode-builder/builder-options.php:1618
 msgid "4 premade shortcodes"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1614
+#: ../includes/shortcode-builder/builder-options.php:1619
 msgid "Grid, carousel and filter layouts"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1615
+#: ../includes/shortcode-builder/builder-options.php:1620
 msgid "Processing…"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1616
+#: ../includes/shortcode-builder/builder-options.php:1621
 msgid "Please wait until the process is completed."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1623, ../includes/shortcode-builder/builder-options.php:1643, ../includes/shortcode-builder/builder-options.php:1655
+#: ../includes/shortcode-builder/builder-options.php:1628, ../includes/shortcode-builder/builder-options.php:1648, ../includes/shortcode-builder/builder-options.php:1660
 msgid "Mobile"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1626, ../includes/form-submission/templates/partials/form-editor.php:604
+#: ../includes/shortcode-builder/builder-options.php:1631, ../includes/form-submission/templates/partials/form-editor.php:604
 msgid "Website URL"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1627, ../includes/shortcode-builder/builder-options.php:1648
+#: ../includes/shortcode-builder/builder-options.php:1632, ../includes/shortcode-builder/builder-options.php:1653
 msgid "Publish Date"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1628, ../includes/shortcode-builder/builder-options.php:1649
+#: ../includes/shortcode-builder/builder-options.php:1633, ../includes/shortcode-builder/builder-options.php:1654
 msgid "Social Icons"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1630, ../includes/shortcode-builder/builder-options.php:1641, ../includes/form-submission/templates/gstm-form-switcher.php:17, ../includes/form-submission/templates/partials/form-editor.php:494
+#: ../includes/shortcode-builder/builder-options.php:1635, ../includes/shortcode-builder/builder-options.php:1646, ../includes/form-submission/templates/gstm-form-switcher.php:17, ../includes/form-submission/templates/partials/form-editor.php:494
 msgid "Company Name"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1631
+#: ../includes/shortcode-builder/builder-options.php:1636
 msgid "Email Address"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1640
+#: ../includes/shortcode-builder/builder-options.php:1645
 msgid "Reviewer Designation"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1646
+#: ../includes/shortcode-builder/builder-options.php:1651
 msgid "Quote Icon"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1647
+#: ../includes/shortcode-builder/builder-options.php:1652
 msgid "Website"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1651
+#: ../includes/shortcode-builder/builder-options.php:1656
 msgid "Filter By"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1652
+#: ../includes/shortcode-builder/builder-options.php:1657
 msgid "Desktop"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1653
+#: ../includes/shortcode-builder/builder-options.php:1658
 msgid "Tablet"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1654
+#: ../includes/shortcode-builder/builder-options.php:1659
 msgid "Mobile Landscape"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1657
+#: ../includes/shortcode-builder/builder-options.php:1662
 msgid "Rating Style"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1658
+#: ../includes/shortcode-builder/builder-options.php:1663
 msgid "Select Ratings Icon"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1659
+#: ../includes/shortcode-builder/builder-options.php:1664
 msgid "Show/Hide Average Ratings"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1660
+#: ../includes/shortcode-builder/builder-options.php:1665
 msgid "Show Rating Distribution Bars"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1661
+#: ../includes/shortcode-builder/builder-options.php:1666
 msgid "Show Rating Filter Chips"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1663
+#: ../includes/shortcode-builder/builder-options.php:1668
 msgid "Angle (°)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1664
+#: ../includes/shortcode-builder/builder-options.php:1669
 msgid "Testimonial Title "
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1665
+#: ../includes/shortcode-builder/builder-options.php:1670
 msgid "Testimonial"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1666
+#: ../includes/shortcode-builder/builder-options.php:1671
 msgid "Read More"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1667
+#: ../includes/shortcode-builder/builder-options.php:1672
 msgid "Reviewer Name "
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1669
+#: ../includes/shortcode-builder/builder-options.php:1674
 msgid "Company Name "
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1670
+#: ../includes/shortcode-builder/builder-options.php:1675
 msgid "Company Phone"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1671
+#: ../includes/shortcode-builder/builder-options.php:1676
 msgid "Company Email"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1673
+#: ../includes/shortcode-builder/builder-options.php:1678
 msgid "Box Background Type"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1674
+#: ../includes/shortcode-builder/builder-options.php:1679
 msgid "Gradient BG Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1675
+#: ../includes/shortcode-builder/builder-options.php:1680
 msgid "Move Items"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1677
+#: ../includes/shortcode-builder/builder-options.php:1682
 msgid "Social Icon Styles"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1678
+#: ../includes/shortcode-builder/builder-options.php:1683
 msgid "Icon BG Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1679
+#: ../includes/shortcode-builder/builder-options.php:1684
 msgid "Icon Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1680
+#: ../includes/shortcode-builder/builder-options.php:1685
 msgid "Icon Hover BG Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1681
+#: ../includes/shortcode-builder/builder-options.php:1686
 msgid "Icon Hover Color"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1682
+#: ../includes/shortcode-builder/builder-options.php:1687
 msgid "Icon Size"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1683
+#: ../includes/shortcode-builder/builder-options.php:1688
 msgid "Icon Width"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1684
+#: ../includes/shortcode-builder/builder-options.php:1689
 msgid "Icon Height"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder-options.php:1685
+#: ../includes/shortcode-builder/builder-options.php:1690
 msgid "Hover Icon Size"
 msgstr ""
 
@@ -4054,7 +4071,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of stars.
-#: ../includes/integrations/gutenberg/rating-summary.php:133, ../templates/pro/partials/gs-filters-header.php:141
+#: ../includes/integrations/gutenberg/rating-summary.php:133, ../templates/pro/partials/gs-filters-header.php:143
 msgid "%s star"
 msgid_plural "%s stars"
 msgstr[0] ""
@@ -5088,18 +5105,18 @@ msgstr ""
 msgid "Testimonial navigation"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:108
+#: ../templates/pro/partials/gs-filters-header.php:110
 msgid "Average Rating"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:119
+#: ../templates/pro/partials/gs-filters-header.php:121
 msgid "out of 5 stars"
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:122
+#: ../templates/pro/partials/gs-filters-header.php:124
 msgid " Based on "
 msgstr ""
 
-#: ../templates/pro/partials/gs-filters-header.php:124
+#: ../templates/pro/partials/gs-filters-header.php:126
 msgid " Reviews"
 msgstr ""

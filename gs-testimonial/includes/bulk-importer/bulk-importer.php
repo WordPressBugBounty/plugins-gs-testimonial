@@ -135,7 +135,6 @@ if (! class_exists(__NAMESPACE__ . '\\Bulk_Importer')) {
 
             $meta_input = [];
 
-            if (! empty($row['image_id']))              $meta_input['rudr_img']                   = absint($row['image_id']);
             if (! empty($row['designation']))           $meta_input['gs_t_client_design']         = sanitize_text_field($row['designation']);
             if (isset($row['star_ratings']) && $row['star_ratings'] !== '') {
                 $meta_input['gs_t_rating'] = gstm_normalize_rating($row['star_ratings']);
@@ -144,7 +143,7 @@ if (! class_exists(__NAMESPACE__ . '\\Bulk_Importer')) {
             if (! empty($row['address']))               $meta_input['gs_t_client_location']       = sanitize_text_field($row['address']);
             if (! empty($row['website_url']))           $meta_input['gs_t_website_url']           = esc_url_raw($row['website_url']);
             if (! empty($row['video_url']))             $meta_input['gs_t_video_url']             = esc_url_raw($row['video_url']);
-            if (! empty($row['company_logo_id']))       $meta_input['company_logo']               = absint($row['company_logo_id']);
+            if (! empty($row['company_logo_id']))       $meta_input['rudr_img']                   = absint($row['company_logo_id']);
             if (! empty($row['organization_name']))     $meta_input['gs_t_client_company']        = sanitize_text_field($row['organization_name']);
             if (! empty($row['reviewer_name']))         $meta_input['gs_t_client_name']           = sanitize_text_field($row['reviewer_name']);
             if (! empty($row['phone']))                 $meta_input['gs_t_client_phone']          = sanitize_text_field($row['phone']);

@@ -81,7 +81,7 @@ if (! empty($testi_title)) {
 
 
 $all_fields[] = [
-    'html'     => '<div class="box-content ' . esc_attr( $get_visibility_class('gstm_description') ) . '">' . wpautop(wp_kses_post(get_the_content())) . '</div>',
+    'html'     => '<div class="box-content ' . esc_attr( $get_visibility_class('gstm_description') ) . '">' . gstm_testimonial_html() . '</div>',
     'position' => $get_pos('gstm_description'),
 ];
 

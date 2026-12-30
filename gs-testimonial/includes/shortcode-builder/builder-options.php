@@ -1560,6 +1560,11 @@ trait Builder_Options
             'showing-shortcodes'            => __('Showing %1$s to %2$s of %3$s', 'gs-testimonial'),
             /* translators: %s: number of selected shortcodes */
             'selected-shortcodes'           => __('%s selected', 'gs-testimonial'),
+            'delete-shortcodes-title'       => __('Are you sure?', 'gs-testimonial'),
+            'delete-shortcode-confirm'      => __('This deletes the shortcode. Pages that use it will no longer show its testimonials.', 'gs-testimonial'),
+            /* translators: %s: number of selected shortcodes */
+            'delete-shortcodes-confirm'     => __('This deletes %s shortcodes. Pages that use them will no longer show their testimonials.', 'gs-testimonial'),
+            'delete-shortcodes-cancel'      => __('Cancel', 'gs-testimonial'),
 
             // Preferences cards
             'pref-card-pages'               => __('Single Pages', 'gs-testimonial'),

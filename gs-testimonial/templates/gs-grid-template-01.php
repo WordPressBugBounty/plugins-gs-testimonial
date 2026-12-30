@@ -27,7 +27,7 @@ if ( $gs_t_loop->have_posts() ) {
             "gs-col-xs-{$columns_small_mobile}",
             $box_bg_color
         ];
-        $image_id = get_post_meta( get_the_ID(), 'rudr_img', true );
+        $image_id = gstm_get_company_logo_id();
         $rating = get_post_meta( get_the_ID(), 'gs_t_rating', true );
         $testi_title = get_the_title();
         $designatin = get_post_meta( get_the_ID(), 'gs_t_client_design', true );
@@ -109,7 +109,7 @@ if ( $gs_t_loop->have_posts() ) {
             echo esc_attr( gstm_get_visibility_class( 'gstm_card_reviewer_image', $card_visibility_settings ) );
             ?>">
 							<?php 
-            the_post_thumbnail( $shortcode_settings['imageSize'] );
+            the_post_thumbnail( gstm_small_photo_size( $shortcode_settings['imageSize'] ) );
             ?>
 						</div>
 					<?php 

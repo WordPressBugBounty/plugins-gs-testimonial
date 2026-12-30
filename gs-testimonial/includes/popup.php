@@ -104,7 +104,7 @@ function gstm_render_popup( $post, $shortcode_id, $shortcode_settings ) {
 		$gstm_link_type       = 'popup';
 		$gstm_popup_on_demand = false;
 
-		$image_id       = get_post_meta( get_the_ID(), 'rudr_img', true );
+		$image_id       = gstm_get_company_logo_id();
 		$rating         = get_post_meta( get_the_ID(), 'gs_t_rating', true );
 		$testi_title    = get_the_title();
 		$designatin     = get_post_meta( get_the_ID(), 'gs_t_client_design', true );

@@ -1310,10 +1310,8 @@ function gstm_insert_post()
 
 	$client_name       = sanitize_text_field( $value( 'gstm_name', 'gstm_client_name' ) );
 	$gstm_name_title   = sanitize_text_field( $value( 'gstm_title', 'gstm_name_title' ) );
-	$gstm_name_content = wp_kses_post( $value( 'gstm_content', 'gstm_name_content' ) );
-
-	// Visitors must not be able to run shortcodes: the single page uses the_content().
-	$gstm_name_content = str_replace( array( '[', ']' ), array( '&#91;', '&#93;' ), $gstm_name_content );
+	// Simple text tags only; shortcodes and blocks do not run.
+	$gstm_name_content = \GSTM\gstm_clean_visitor_html( $value( 'gstm_content', 'gstm_name_content' ), false );
 
 	$rating_raw = $value( 'gstm_rating', 'gs_t_rating' );
 	$rating     = '' !== $rating_raw ? \GSTM\gstm_normalize_rating( $rating_raw ) : '';
@@ -1337,8 +1335,7 @@ function gstm_insert_post()
 		'gs_t_client_phone'         => sanitize_text_field( $value( 'gstm_phone', 'gstm_client_phone' ) ),
 		'gs_t_website_url'          => sanitize_url( $value( 'gstm_company_url', 'gstm_company_url_info' ) ),
 		'gs_t_video_url'            => $video_url,
-		'rudr_img'                  => $rudr_img_attach_id ? absint( $rudr_img_attach_id ) : '',
-		'company_logo'              => $company_logo_id ? absint( $company_logo_id ) : '',
+		'rudr_img'                  => $company_logo_id ? absint( $company_logo_id ) : '',
 		'gs_t_social_profiles'      => $profiles,
 		'gs_t_publish_testi'        => sanitize_text_field( gstm_post_string( 'gstm_checkbox' ) ),
 		'_gstm_form_id'             => $form_id,

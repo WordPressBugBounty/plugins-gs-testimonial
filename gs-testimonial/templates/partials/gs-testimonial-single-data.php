@@ -16,7 +16,7 @@ $client_email   = get_post_meta( $post_id, 'gs_t_client_email_address', true );
 $client_address = get_post_meta( $post_id, 'gs_t_client_location', true );
 $client_website = get_post_meta( $post_id, 'gs_t_website_url', true );
 $video_url      = get_post_meta( $post_id, 'gs_t_video_url', true );
-$image_id       = get_post_meta( $post_id, 'rudr_img', true );
+$image_id       = gstm_get_company_logo_id( $post_id );
 $image_size     = 'medium';
 
 $single_shortcode_context = gstm_get_single_page_shortcode_context();

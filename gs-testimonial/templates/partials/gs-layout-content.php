@@ -7,7 +7,7 @@ if ($allow_html && can_preview_pro_option()) : ?>
 
     <div class="box-content">
         <div class="box-content--wrapper">
-            <?php echo wpautop(wp_kses_post(get_the_content())); ?>
+            <?php echo gstm_testimonial_html(); ?>
         </div>
         <?php
 

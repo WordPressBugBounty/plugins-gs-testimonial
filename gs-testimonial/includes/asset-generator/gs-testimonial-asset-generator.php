@@ -1620,6 +1620,9 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
     public function load_fonts( $asset_fonts ) {
         if ( !empty( $asset_fonts ) && is_array( $asset_fonts ) ) {
             foreach ( $asset_fonts as $font_type => $fonts ) {
+                if ( empty( $fonts ) ) {
+                    continue;
+                }
                 $encoded_fonts = array_map( function ( $font ) {
                     return str_replace( ' ', '+', $font );
                 }, $fonts );
@@ -1635,6 +1638,9 @@ class GS_Testimonial_Asset_Generator extends GS_Asset_Generator_Base {
     }
 
     public function load_google_fonts( $google_fonts ) {
+        if ( empty( $google_fonts ) ) {
+            return;
+        }
         $encoded_fonts = [];
         foreach ( $google_fonts as $font ) {
             $encoded_fonts[] = str_replace( ' ', '+', $font );

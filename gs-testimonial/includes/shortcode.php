@@ -276,7 +276,7 @@ class Shortcode {
 		
 		<?php 
         }
-        return ob_get_clean();
+        return gstm_escape_shortcodes( ob_get_clean() );
     }
 
     /**

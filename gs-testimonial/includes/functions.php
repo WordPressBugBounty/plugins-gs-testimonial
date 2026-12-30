@@ -707,6 +707,134 @@ function get_terms_slugs(  $term_name = 'gs_testimonial_category', $separator = 
     }
 }
 
+/**
+ * Image size for the small, round or square photos of the cards. WordPress crops its
+ * "thumbnail" from the middle, which cuts the head off in a tall photo. Those use the
+ * uncropped "medium" size, and the card's own style crops it from the top.
+ */
+function gstm_small_photo_size(  $size  ) {
+    if ( 'thumbnail' !== $size ) {
+        return $size;
+    }
+    $photo = wp_get_attachment_metadata( get_post_thumbnail_id() );
+    if ( empty( $photo['width'] ) || empty( $photo['height'] ) ) {
+        return $size;
+    }
+    return ( $photo['height'] > $photo['width'] * 1.1 ? 'medium' : $size );
+}
+
+/**
+ * CSS selector for a class name. Slugs in other scripts hold % signs (and some start
+ * with a digit), which a selector only takes when they are escaped.
+ */
+function gstm_class_selector(  $class  ) {
+    $class = preg_replace( '/[^a-zA-Z0-9_\\-\\x80-\\xff]/', '\\\\$0', (string) $class );
+    $class = preg_replace_callback( '/^-?\\d/', function ( $m ) {
+        return str_replace( substr( $m[0], -1 ), '\\3' . substr( $m[0], -1 ) . ' ', $m[0] );
+    }, $class );
+    return '.' . $class;
+}
+
+/**
+ * Company logo of a testimonial. The edit screen keeps it in `rudr_img`. Up to 3.4.1 the
+ * form and the CSV import kept it in `company_logo`, with the reviewer photo in `rudr_img`.
+ */
+function gstm_get_company_logo_id(  $post_id = 0  ) {
+    $post_id = ( $post_id ? $post_id : get_the_ID() );
+    $logo = absint( get_post_meta( $post_id, 'company_logo', true ) );
+    if ( $logo ) {
+        return $logo;
+    }
+    $logo = absint( get_post_meta( $post_id, 'rudr_img', true ) );
+    // Sent through a form without a logo: this is the reviewer photo, not a logo.
+    if ( $logo && get_post_meta( $post_id, '_gstm_form_id', true ) && (int) get_post_thumbnail_id( $post_id ) === $logo ) {
+        return 0;
+    }
+    return $logo;
+}
+
+/**
+ * Markup of a block theme's header or footer. Empty for classic themes, and for block
+ * themes that ship their own header.php or footer.php.
+ */
+function gstm_block_theme_part(  $area  ) {
+    if ( !wp_is_block_theme() || file_exists( get_theme_file_path( $area . '.php' ) ) ) {
+        return '';
+    }
+    $parts = get_block_templates( [
+        'area' => $area,
+    ], 'wp_template_part' );
+    if ( !$parts ) {
+        return '';
+    }
+    // Themes may ship several; the one named after its area is the default.
+    $slugs = wp_list_pluck( $parts, 'slug' );
+    $slug = ( in_array( $area, $slugs, true ) ? $area : reset( $slugs ) );
+    return do_blocks( sprintf(
+        '<!-- wp:template-part {"slug":"%s","area":"%s","tagName":"%s"} /-->',
+        esc_attr( $slug ),
+        $area,
+        $area
+    ) );
+}
+
+/**
+ * Header of the testimonial single page. Block themes have no header.php, so
+ * get_header() would print WordPress' old fallback instead of the theme's own header.
+ */
+function gstm_single_page_header() {
+    $header = gstm_block_theme_part( 'header' );
+    if ( !$header ) {
+        get_header();
+        return;
+    }
+    // Built before wp_head(), so the styles of its blocks are printed in the head.
+    $GLOBALS['gstm_single_page_footer'] = gstm_block_theme_part( 'footer' );
+    ?><!DOCTYPE html>
+<html <?php 
+    language_attributes();
+    ?>>
+<head>
+	<meta charset="<?php 
+    bloginfo( 'charset' );
+    ?>" />
+	<?php 
+    wp_head();
+    ?>
+</head>
+<body <?php 
+    body_class();
+    ?>>
+<?php 
+    wp_body_open();
+    ?>
+<div class="wp-site-blocks">
+<?php 
+    echo $header;
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered blocks of the theme.
+    echo '<main>';
+}
+
+/**
+ * Footer that goes with gstm_single_page_header().
+ */
+function gstm_single_page_footer() {
+    if ( !isset( $GLOBALS['gstm_single_page_footer'] ) ) {
+        get_footer();
+        return;
+    }
+    echo '</main>';
+    echo $GLOBALS['gstm_single_page_footer'];
+    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered blocks of the theme.
+    ?>
+</div>
+<?php 
+    wp_footer();
+    ?>
+</body>
+</html><?php 
+}
+
 function isPreview() {
     return !empty( $_REQUEST['gstm_shortcode_preview'] ) && current_user_can( 'manage_options' );
 }
